@@ -1,0 +1,21 @@
+# Combine with compose.yaml for the configured host. Outbound remains disabled.
+services:
+  api:
+    build:
+      args:
+        AOLAB_INCLUDE_PROVIDER_VAULT: "1"
+    entrypoint: ["python", "-m", "agent_optimizer_lab.service.host"]
+    command: ["--state", "/data/aolab.sqlite3", "serve", "--host", "0.0.0.0", "--port", "8000"]
+    environment:
+      AOLAB_VAULT_MASTER_KEY_FILE: /run/secrets/aolab_vault
+    secrets: [aolab_vault]
+  worker:
+    entrypoint: ["python", "-m", "agent_optimizer_lab.service.host"]
+    command: ["--state", "/data/aolab.sqlite3", "work"]
+    environment:
+      AOLAB_VAULT_MASTER_KEY_FILE: /run/secrets/aolab_vault
+    secrets: [aolab_vault]
+
+secrets:
+  aolab_vault:
+    file: ${AOLAB_VAULT_KEY_SOURCE:?set the protected vault key file outside the repository}

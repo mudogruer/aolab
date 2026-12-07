@@ -1,0 +1,1252 @@
+{
+  "plan_sha256": "62b854c18a87404a2ab3a1add79c9bc2fbf947b29fc6b63119ac8608c9b6ae2d",
+  "source": "independent-held-out",
+  "evidence": "measured-provider",
+  "observations": [
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-b-d5590d8cba428161",
+      "receipt_sha256": "21fa0f90c37f95500ef0e344a5e79fc3a730d8852f6219e3939f302c104ab864",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000364",
+      "latency_ms": 277.07620000001043,
+      "total_tokens": 364,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-c-d5590d8cba428161",
+      "receipt_sha256": "f42cd9ccfe4743415641352314cf83eb5cf18679225243921975d3fe7ab1a0ec",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000181",
+      "latency_ms": 394.8248000087915,
+      "total_tokens": 181,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-c-258c8564f3bededb",
+      "receipt_sha256": "92ef87429c5df3de7aa8fb3460b2f64a997b02b9b2eb2fe8ec8e42109408ffee",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000184",
+      "latency_ms": 392.0345000078669,
+      "total_tokens": 184,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-b-258c8564f3bededb",
+      "receipt_sha256": "1c36ea2499d4c1097b6daf7d535605d84665a3732c1e7fa2a01be1cc85bc2bcc",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000367",
+      "latency_ms": 347.45939999993425,
+      "total_tokens": 367,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-b-565b6e4bcdcbfaa0",
+      "receipt_sha256": "7debc18d63d9c1c19575a6bdc7e2182a68b75b03d971ba15afcf43b4f7ff0aa7",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000363",
+      "latency_ms": 565.3238999948371,
+      "total_tokens": 363,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-c-565b6e4bcdcbfaa0",
+      "receipt_sha256": "577d897a6403ca442a74ba780281139dde0247fbdf98e3efb8c43766e817d178",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.000018",
+      "latency_ms": 365.45910000859294,
+      "total_tokens": 180,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-c-b2f79a71a36c2dce",
+      "receipt_sha256": "6798abafebb64861d614601f50d424749cbd466253723c840208d29e5c888913",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000183",
+      "latency_ms": 335.8857999992324,
+      "total_tokens": 183,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-b-b2f79a71a36c2dce",
+      "receipt_sha256": "f254e698783fb24101024a1fa8c4fdba56f4cd8d53cd34e7d67a7f333e0a3278",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000366",
+      "latency_ms": 329.4208999868715,
+      "total_tokens": 366,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-b-75364dd4f5bb88fb",
+      "receipt_sha256": "8661c82f7566c1399f76c91842b03a70063fddd8875fff852564dae828f04e3c",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000392",
+      "latency_ms": 313.13219999719877,
+      "total_tokens": 392,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-c-75364dd4f5bb88fb",
+      "receipt_sha256": "50bf73a96c9c929ad37cefea03fad062545323c41a5c3adc13f1cd244fb280c6",
+      "passed": false,
+      "valid_output": true,
+      "cost_usd": "0.000021",
+      "latency_ms": 304.5525999914389,
+      "total_tokens": 210,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-c-03cc1bd9ecfd4a39",
+      "receipt_sha256": "bb2c99837294c0b09ca6dea8c6822caafac7185713a760feff683e96de16979f",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000184",
+      "latency_ms": 418.6331000091741,
+      "total_tokens": 184,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-b-03cc1bd9ecfd4a39",
+      "receipt_sha256": "9964a0ea96c505daf1e3ac89cf30fe75ba8519dc6c25bf4d6beedd3a27ddfcf0",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000367",
+      "latency_ms": 315.4903000104241,
+      "total_tokens": 367,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-b-d385128fc79997e1",
+      "receipt_sha256": "070396e77adb348878d14f73048a0cbcdf7c621a16381435b019eb915ef9e9d1",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000364",
+      "latency_ms": 243.19110000215005,
+      "total_tokens": 364,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-c-d385128fc79997e1",
+      "receipt_sha256": "0aef42172cb826c9f4d52cc3f204b015b5e89655c53f92a60a08792abe5577cf",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000181",
+      "latency_ms": 304.795699994429,
+      "total_tokens": 181,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-c-64d7ed5827443ad1",
+      "receipt_sha256": "486f2ff140380d8a13db048304bbb3b2c7a0a868d28c1b98445989b970b8668f",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000189",
+      "latency_ms": 271.9756000005873,
+      "total_tokens": 189,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-b-64d7ed5827443ad1",
+      "receipt_sha256": "74dffe4007977e72d5dbbb59da7f937fb256b4caa54b4739a642b9b87bf9a02a",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000372",
+      "latency_ms": 297.07079999207053,
+      "total_tokens": 372,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-b-3e4be5b14ccb9a9e",
+      "receipt_sha256": "c58e8c96b38a414d5dc665453b891789e284b0c4816dd1303c369d4f07c6d3ca",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000369",
+      "latency_ms": 556.5827000100398,
+      "total_tokens": 369,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-c-3e4be5b14ccb9a9e",
+      "receipt_sha256": "6066e09efbde1b9f105b220cd57bb31c2d93fee33518d14b627e7c955992b65d",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000186",
+      "latency_ms": 350.03169999981765,
+      "total_tokens": 186,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-c-308847da02b881fe",
+      "receipt_sha256": "95463386c88e0c524bbff782e1b3c6e8c92fec175f1468a620f7fbff86a5e3ec",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000184",
+      "latency_ms": 349.0192000026582,
+      "total_tokens": 184,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-b-308847da02b881fe",
+      "receipt_sha256": "7a7687b18213bcaab303d49d3147f5dac32d434588bd6f13d96a683434116772",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000367",
+      "latency_ms": 928.0151999992086,
+      "total_tokens": 367,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-b-11ddf22abb8ec8d9",
+      "receipt_sha256": "5d4527839f764e18ef715c6fddb992c8741b01c707181a915270d4c32904ffc4",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000371",
+      "latency_ms": 297.3034999886295,
+      "total_tokens": 371,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-c-11ddf22abb8ec8d9",
+      "receipt_sha256": "99bf1e8e040d43e2ad0899fa8e188adae576f40778a69224bb6808d5b282cae4",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000188",
+      "latency_ms": 324.2937000031816,
+      "total_tokens": 188,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-c-7cc162903d07349e",
+      "receipt_sha256": "7c3d19b1b423f8f953cf17af5807411ff078b1b56e3cba066a66a0cacbd0cb9a",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000211",
+      "latency_ms": 280.9094000112964,
+      "total_tokens": 211,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-b-7cc162903d07349e",
+      "receipt_sha256": "d67c231411f95e9d9f8dd930b71a8110fabd14bd07d58ec6737efb87ee4ead60",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000394",
+      "latency_ms": 717.5313999905484,
+      "total_tokens": 394,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-b-6f5fc7b5c169e8cf",
+      "receipt_sha256": "6beb646b98f4a016e86eeb06da059365718874c24e329e41b181628de42b33cc",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.000037",
+      "latency_ms": 291.3552999962121,
+      "total_tokens": 370,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-c-6f5fc7b5c169e8cf",
+      "receipt_sha256": "0f263db08855433243bfdb6bed75f4e56c3465187c32d08ec3c9b32e14558ed1",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000187",
+      "latency_ms": 336.2639999977546,
+      "total_tokens": 187,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-c-4368d793032a7a42",
+      "receipt_sha256": "f9e7aa10d20d1bc09a7adea49778418ef758e6f4bca8118cacd613dd1c508d15",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000182",
+      "latency_ms": 358.1848999892827,
+      "total_tokens": 182,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-b-4368d793032a7a42",
+      "receipt_sha256": "b3c2d8b7e32b62906b160504ab750be910b1942199c1cf7d0c369158e7972d63",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000365",
+      "latency_ms": 234.5975000062026,
+      "total_tokens": 365,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-b-788089ade68656e0",
+      "receipt_sha256": "1495ed40f0df70df504f8236ec68dfcea13f95e7756958e0ce66220dcadede69",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000366",
+      "latency_ms": 333.1259999977192,
+      "total_tokens": 366,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-c-788089ade68656e0",
+      "receipt_sha256": "c336b4f25c5469f6c75af74f070dffc582d98ba16e029be0daf1ff7a47c27750",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000183",
+      "latency_ms": 340.52490000613034,
+      "total_tokens": 183,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-c-bf71c796d65d9d26",
+      "receipt_sha256": "27d36cc897e9311722f8796709a20aeafd41ab1a9549826c11ea49f29fa0c5ec",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000185",
+      "latency_ms": 1036.6216000111308,
+      "total_tokens": 185,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-b-bf71c796d65d9d26",
+      "receipt_sha256": "f9568533b0c5ee8a9b84fbc93d9c797b7a3107ecd8c880cf308b3093b7a276e5",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000368",
+      "latency_ms": 258.8638000015635,
+      "total_tokens": 368,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-b-6f4c58e21a1c9412",
+      "receipt_sha256": "e8315f7924652c6adc6dfb2d3c14ec22b35fe5f84924de2cc99e42d9ea1f325a",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000364",
+      "latency_ms": 499.7873999964213,
+      "total_tokens": 364,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-c-6f4c58e21a1c9412",
+      "receipt_sha256": "a122b79973d4ffe85255b6fdaaced44b56d1ef61a1d0b40dc3f2cb16bcdb4397",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000181",
+      "latency_ms": 311.60499999532476,
+      "total_tokens": 181,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-c-c992c8ccffd285b1",
+      "receipt_sha256": "592d7877938642eb8c25f348b8b2b01ca4b58c3adb78cff5b9728b8ab7f2ca9e",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000185",
+      "latency_ms": 285.0133000029018,
+      "total_tokens": 185,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-b-c992c8ccffd285b1",
+      "receipt_sha256": "c8a34932ae93baeb79d5ef1a643ca0317e859b09e9c954bf5a9d05a8119c081e",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000368",
+      "latency_ms": 248.20990000444,
+      "total_tokens": 368,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-b-1300ccc3cd33dbfa",
+      "receipt_sha256": "5b15a6ea47cc285895d08ab23de6e30e471760218da5b629d4a8ff5da8c9c393",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000368",
+      "latency_ms": 274.8291000025347,
+      "total_tokens": 368,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-c-1300ccc3cd33dbfa",
+      "receipt_sha256": "ce03783ea7d8436aa3a205d9533befaec7d0a897a9b5fd1573022ac42827110d",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000185",
+      "latency_ms": 525.8501999924192,
+      "total_tokens": 185,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-c-ca224a8e1dd7538a",
+      "receipt_sha256": "8e35a1b0330b4c70d6b0ccb29d48cb869cdf104fd6de3676bfb2a2c146dbabba",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000196",
+      "latency_ms": 287.5501000089571,
+      "total_tokens": 196,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-b-ca224a8e1dd7538a",
+      "receipt_sha256": "2aae949e8e768491c59f5f99c21dda3ff3ba95fa08ebdc7343191ae20377e630",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000379",
+      "latency_ms": 291.3823999988381,
+      "total_tokens": 379,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-b-067059ad74487385",
+      "receipt_sha256": "c5e62437c362a221a53f95ed19998ba3157fe6308b42cdec28e1b5ff6a08730e",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000369",
+      "latency_ms": 257.3543000034988,
+      "total_tokens": 369,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-c-067059ad74487385",
+      "receipt_sha256": "41a3f3b56f928bbd8e98ed9eeeba1d55eef504d6a878853ebbf2ade9393274f7",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000186",
+      "latency_ms": 332.327099997201,
+      "total_tokens": 186,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-c-c21ecf257d84b32f",
+      "receipt_sha256": "f95b55358f7a5b231c5feb502cc42d3be6d79b426d182bdb008d55164f787df3",
+      "passed": false,
+      "valid_output": true,
+      "cost_usd": "0.0000194",
+      "latency_ms": 560.3686999966158,
+      "total_tokens": 194,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-b-c21ecf257d84b32f",
+      "receipt_sha256": "333f2efcfbe88c14ad169bbe5a6a0715b83abece1db3e2e1a26f64adf47ccec6",
+      "passed": false,
+      "valid_output": true,
+      "cost_usd": "0.0000377",
+      "latency_ms": 275.1538000011351,
+      "total_tokens": 377,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-b-6a2f059be81b1b68",
+      "receipt_sha256": "233f69aaad947bac56f2672ff3b065c360750b216d7e03ab0badb17658faf69d",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000374",
+      "latency_ms": 519.6328999882098,
+      "total_tokens": 374,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-c-6a2f059be81b1b68",
+      "receipt_sha256": "8e4a1f8299a7149fdae7b19ae7020889cde43fa144fa9d3a6d2660eaf66ff5b9",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000191",
+      "latency_ms": 331.2960000039311,
+      "total_tokens": 191,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-c-bbc0c117ebfa0b48",
+      "receipt_sha256": "8702515749a15ac6791a8a0e5e35a33e3bc692d25594636656bf294a9f79da7a",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000188",
+      "latency_ms": 321.9285000086529,
+      "total_tokens": 188,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-b-bbc0c117ebfa0b48",
+      "receipt_sha256": "ab8838892acd54a4e7818826973d3d5c8328faec20c7b15142ec752f06acdd66",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000371",
+      "latency_ms": 543.668099999195,
+      "total_tokens": 371,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-b-4e0b4afc15e81cce",
+      "receipt_sha256": "173eff3b94880686a26e8c4ab0b6f922db7c163a827b69f2ce18adb96e5b9a57",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000372",
+      "latency_ms": 341.16479998920113,
+      "total_tokens": 372,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-c-4e0b4afc15e81cce",
+      "receipt_sha256": "e5cdb2ddf9d16b35b65b17e0b6753f8c6bc43b19af43d11a79e166caa7e4d8ca",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000189",
+      "latency_ms": 327.5897999992594,
+      "total_tokens": 189,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-c-b5603dee4cd27b06",
+      "receipt_sha256": "04ebb95270eac2953ff9debac044a4bda54bd0a1ddd69c591820f07ab4641f14",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000182",
+      "latency_ms": 347.0569000055548,
+      "total_tokens": 182,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-b-b5603dee4cd27b06",
+      "receipt_sha256": "173e1167e989f4016c1dd38a312566937df2d9461e353366e90a80c12ccd2df0",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000365",
+      "latency_ms": 879.52229999064,
+      "total_tokens": 365,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-b-6b80f3dffeccda5d",
+      "receipt_sha256": "6d6276ea6310b6d6aedff48533d891762306c19f0b9aa4469a4cc06ea9add503",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000374",
+      "latency_ms": 318.66820000868756,
+      "total_tokens": 374,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-c-6b80f3dffeccda5d",
+      "receipt_sha256": "9449a9f78036ae90948e6e7382dbdc86c45dff99ee3a5d2135011d3030924acb",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000191",
+      "latency_ms": 255.21719999960624,
+      "total_tokens": 191,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-c-d67bea5448efe359",
+      "receipt_sha256": "d5ccf6428da4b22e32011868cf423e7c9ddc38d905dd35700dcfdc58373ae6a3",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000182",
+      "latency_ms": 705.8637000009185,
+      "total_tokens": 182,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-b-d67bea5448efe359",
+      "receipt_sha256": "589104a9d028445e61262ff54545d2432b95630d054063f815a9dd15c5166eeb",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000365",
+      "latency_ms": 467.94479999516625,
+      "total_tokens": 365,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-b-e1bbf35956b218a9",
+      "receipt_sha256": "3e12ed26ea9baa5eb926c2539a6bbb9ffd14dd5b501899177b22ac84654e2f88",
+      "passed": false,
+      "valid_output": true,
+      "cost_usd": "0.0000367",
+      "latency_ms": 245.50790000648703,
+      "total_tokens": 367,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-c-e1bbf35956b218a9",
+      "receipt_sha256": "7540b945e5b55566558cabf83cec207b55206e6fd92e977522a557f45064a846",
+      "passed": false,
+      "valid_output": true,
+      "cost_usd": "0.0000184",
+      "latency_ms": 892.1731000009459,
+      "total_tokens": 184,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-c-d1bddf36db5715c3",
+      "receipt_sha256": "2e2e3e7e7f74a36435d89f25c66bb48241ad43cacf5a0a3904ef15d15ca5bb8c",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000184",
+      "latency_ms": 458.140499991714,
+      "total_tokens": 184,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-b-d1bddf36db5715c3",
+      "receipt_sha256": "f85da1bc6813a2de5f665d5e6776f5335ebf1070d955a1e4813512d9d6cdedce",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000367",
+      "latency_ms": 640.2765000093495,
+      "total_tokens": 367,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-b-934ac93e550ada1d",
+      "receipt_sha256": "5b6b5e05db0515ecc5540d49efb4f53d44f70661d65c3c0b1f5f8e0a7b2f4c66",
+      "passed": false,
+      "valid_output": true,
+      "cost_usd": "0.0000372",
+      "latency_ms": 367.13670000608545,
+      "total_tokens": 372,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-c-934ac93e550ada1d",
+      "receipt_sha256": "4d37338ace14e21b7e29331fb04d5affa952a229ba2e73c7c85cb5fe50175844",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000189",
+      "latency_ms": 314.31760000123177,
+      "total_tokens": 189,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-c-402aa95ee511ee6b",
+      "receipt_sha256": "ec7df6674db38ad3419fe31533d79a04f01654ade846dbe533877b0331d2f758",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000191",
+      "latency_ms": 428.16309999034274,
+      "total_tokens": 191,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-b-402aa95ee511ee6b",
+      "receipt_sha256": "95e9b85dd9c770cee56b9bc4724f99bf81f694018dbb080993bfaece61352c20",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000374",
+      "latency_ms": 297.20680000900757,
+      "total_tokens": 374,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-b-3b4065dc2489c3e0",
+      "receipt_sha256": "59daf0cbd5de46018a16f31e5b6304d8546469cfef1d1698e195526f50952790",
+      "passed": false,
+      "valid_output": true,
+      "cost_usd": "0.000037",
+      "latency_ms": 285.13990000647027,
+      "total_tokens": 370,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-c-3b4065dc2489c3e0",
+      "receipt_sha256": "20d0818b88ba75fa57e39a5aa993e2172dc468ff6f38f22e19dd70d491d39418",
+      "passed": false,
+      "valid_output": true,
+      "cost_usd": "0.0000187",
+      "latency_ms": 336.7990999977337,
+      "total_tokens": 187,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-c-d75737958157f5bf",
+      "receipt_sha256": "b7ec0fa7fad5dc5c306bfd460395ebb9bba6c81eadbf731be3f292976dae838c",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000194",
+      "latency_ms": 271.45699999528006,
+      "total_tokens": 194,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-b-d75737958157f5bf",
+      "receipt_sha256": "8493c204b18c435ac2ac2c762aa17d5efd2c2f0bed2723842f63f8276334d2a2",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000377",
+      "latency_ms": 796.394799996051,
+      "total_tokens": 377,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-b-2fd85c9d95e644a3",
+      "receipt_sha256": "7b62d8135a0f5c3acc81bfb6530d8cbebced70e7b7add3fcc0948e19f518609c",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000363",
+      "latency_ms": 269.29789999849163,
+      "total_tokens": 363,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-c-2fd85c9d95e644a3",
+      "receipt_sha256": "51755a16bc344a2ee22a2cd081ef5cc38e81926734c0c3caebf72435103ea8fd",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.000018",
+      "latency_ms": 347.45590000238735,
+      "total_tokens": 180,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-c-11fbd9b885f7b9e9",
+      "receipt_sha256": "6be7762b06e849cb1831373db47c34cfef7db0f91acd61f15a2a0e3c797b3646",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000182",
+      "latency_ms": 301.3312999974005,
+      "total_tokens": 182,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-b-11fbd9b885f7b9e9",
+      "receipt_sha256": "696dc11fb00afa997f30fa60882fa585b2ffaca9c0c2d92c730bf09b978c4402",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000365",
+      "latency_ms": 2292.1051000012085,
+      "total_tokens": 365,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-b-5e7b998d250abdce",
+      "receipt_sha256": "3bca454e5fad5aa1bfe5b3205f6c8fa234f536dab71f684e27fe22f6232f2fe4",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000364",
+      "latency_ms": 275.182199999108,
+      "total_tokens": 364,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-c-5e7b998d250abdce",
+      "receipt_sha256": "16fa4afcb2bea8b5513de7e720c41b473365a7ac87b9c0581d20b8fd4f414ef2",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000181",
+      "latency_ms": 330.21489999373443,
+      "total_tokens": 181,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-c-c04a75e934427b51",
+      "receipt_sha256": "0110586b707a5719041f1fb281661f6a4ac179784507ac0ff4c2cf091f3d6568",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000201",
+      "latency_ms": 249.11160000192467,
+      "total_tokens": 201,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-b-c04a75e934427b51",
+      "receipt_sha256": "794fe0337ea1976c7ad7e2219b189f006ff7b7bae2c5c492cb333df4078188f9",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000384",
+      "latency_ms": 642.3345999937737,
+      "total_tokens": 384,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-b-65bf682f623c8b1a",
+      "receipt_sha256": "0399cba62423e1d682eafe36cd2f2dbe9fd53c2da0db77fbf848ad014c44958c",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000364",
+      "latency_ms": 681.6503000009106,
+      "total_tokens": 364,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-c-65bf682f623c8b1a",
+      "receipt_sha256": "72011c5414bf2e6324ec7a70e0ff895c57c4f7bc5b277e04e6d283647cf9e414",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000181",
+      "latency_ms": 925.324100011494,
+      "total_tokens": 181,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-c-5dfeeb661228b495",
+      "receipt_sha256": "c96b1c05cf4059b1eaf9128541da91e5a24fe144e49d6523729a3fc9354df98b",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000204",
+      "latency_ms": 254.5237000013003,
+      "total_tokens": 204,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-b-5dfeeb661228b495",
+      "receipt_sha256": "798ffb506f5ab80d460e16a657ed697416248801a71512d17017afdce3ee0489",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000387",
+      "latency_ms": 265.42260000132956,
+      "total_tokens": 387,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-b-6fe71ac1d6ec88a6",
+      "receipt_sha256": "1f7909280c983844d9a906899cbf576b3395a083c73fe76f56b5f7146ac12835",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000372",
+      "latency_ms": 243.57649999728892,
+      "total_tokens": 372,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-c-6fe71ac1d6ec88a6",
+      "receipt_sha256": "057721f59e7b37335c01f5ade6ab00317bd9772abe43ec4be56b210e0e4aa9c3",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000189",
+      "latency_ms": 976.6966000024695,
+      "total_tokens": 189,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-c-d191d60a421198f3",
+      "receipt_sha256": "fa0fc58b485202cf3907c02382b3328736293dddf168a08a6e0fd0da80f25893",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000186",
+      "latency_ms": 691.4450000040233,
+      "total_tokens": 186,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-b-d191d60a421198f3",
+      "receipt_sha256": "062501c841f780c803265ae5d8ead20d1c4b48dce4e7985c54cf1d2f1d0b2a32",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000369",
+      "latency_ms": 534.7876000014367,
+      "total_tokens": 369,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-b-33275c5fad2ba940",
+      "receipt_sha256": "6e4760e529da27efcfc7e235c2a39f6c26cef85f63ed3cc7083b42ad3fd2ba81",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.000037",
+      "latency_ms": 329.4513000000734,
+      "total_tokens": 370,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-c-33275c5fad2ba940",
+      "receipt_sha256": "7db96fc804103e8d9b095fda42f4a14158ae11580d4da8b2be9c379514d6c152",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000187",
+      "latency_ms": 328.99259999976493,
+      "total_tokens": 187,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-c-7876731b7ee352fe",
+      "receipt_sha256": "e77a979ed9b64a2570ed5cd9bb512e1d50b1236836e4008aa5b244b8126a967e",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000192",
+      "latency_ms": 614.3966999952681,
+      "total_tokens": 192,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-b-7876731b7ee352fe",
+      "receipt_sha256": "ce439c7120b4874bd5e94f2854b8e07c5df9566ba2493e5cdd7e1caa7c23c303",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000375",
+      "latency_ms": 283.2405000081053,
+      "total_tokens": 375,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-b-a16d3b0ce782872e",
+      "receipt_sha256": "5b7156df9288f7fc42397895f5951286133cfc0cb611305d83b39f141f7ce159",
+      "passed": false,
+      "valid_output": true,
+      "cost_usd": "0.0000366",
+      "latency_ms": 318.95559999975376,
+      "total_tokens": 366,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-c-a16d3b0ce782872e",
+      "receipt_sha256": "4da0adff2e4cefd1785e4fbe6fd72c80b9dc49567bf84de1f4ed2a0cb2588f77",
+      "passed": false,
+      "valid_output": true,
+      "cost_usd": "0.0000183",
+      "latency_ms": 426.71250000421423,
+      "total_tokens": 183,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-c-d011c0bb87ca3410",
+      "receipt_sha256": "9b09e504ced2feff574e10c0ea921353f1005a9ad923dffbcb396dc75f86069d",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000183",
+      "latency_ms": 509.7429000015836,
+      "total_tokens": 183,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-b-d011c0bb87ca3410",
+      "receipt_sha256": "3b97952d47bd81ab223283379c6107df6992662f2a761fa1b07c6a71068ad0a9",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000366",
+      "latency_ms": 504.052899996168,
+      "total_tokens": 366,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-b-79e8c08cfef7ed43",
+      "receipt_sha256": "a64732bca48361722c429d3091f3891baf285cba6b6509519eaf6b7bc5d281f4",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000365",
+      "latency_ms": 358.97270000714343,
+      "total_tokens": 365,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-c-79e8c08cfef7ed43",
+      "receipt_sha256": "2a77b2857dc1ae5114a2019f8d6748efe7b33e3ba6961cc10d4cb7971cc524de",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000182",
+      "latency_ms": 361.77499999757856,
+      "total_tokens": 182,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-c-65a9d43f523239f8",
+      "receipt_sha256": "49daa9f191f79ee242d700f62879124758562b695f5ded929e9f3eb11dc1fe83",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000186",
+      "latency_ms": 314.15710000146646,
+      "total_tokens": 186,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-b-65a9d43f523239f8",
+      "receipt_sha256": "6ea5a771f5bb775f7b643117f3a104ef79a7667e9c01cfaf5a6630379ea55f62",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000369",
+      "latency_ms": 313.4466999908909,
+      "total_tokens": 369,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-b-a019bf46dbb87350",
+      "receipt_sha256": "177f4b5fcb2b3e47cf3bb08acccb69ac6c2f40ef17a764de9693178fb49d56dc",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.000037",
+      "latency_ms": 286.5880000026664,
+      "total_tokens": 370,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-c-a019bf46dbb87350",
+      "receipt_sha256": "df522f9f0537f35b7aa8e2f9d930bf22be5fc9e038e862484ece63e109fa6da3",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000187",
+      "latency_ms": 280.6377000088105,
+      "total_tokens": 187,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-c-4436b9595bd6dfa4",
+      "receipt_sha256": "898484d005ce59582a995df3956d5c6d4a0584b7f886ff2c6851f6c44378980a",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000185",
+      "latency_ms": 361.7089000035776,
+      "total_tokens": 185,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-b-4436b9595bd6dfa4",
+      "receipt_sha256": "f87568c2b9bf229750a593ced63d99b6e353f653787a8873f7e87401f215fa9d",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000368",
+      "latency_ms": 280.86630000325385,
+      "total_tokens": 368,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-b-8aded03a5db3cd1e",
+      "receipt_sha256": "947e9606fefaaf04e11bfefe83f9ae1d83279e13a0fd56d8ae140143ec4786de",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000363",
+      "latency_ms": 278.3043999952497,
+      "total_tokens": 363,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-c-8aded03a5db3cd1e",
+      "receipt_sha256": "080ae9c572f744c614c173ce769f87fc60a6c9496372f9825abff9cc5743e232",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.000018",
+      "latency_ms": 355.85429999628104,
+      "total_tokens": 180,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-c-5cbf8dbbce2d6f97",
+      "receipt_sha256": "e1a939442064250591966e33bc7b470f1c4a44d4180fe471521eb6ef04da501b",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.000019",
+      "latency_ms": 298.6286000086693,
+      "total_tokens": 190,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-b-5cbf8dbbce2d6f97",
+      "receipt_sha256": "3661ace19b5aa15d885df1de496bce25fa936fb936e5065b5e39623877fc9341",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000373",
+      "latency_ms": 309.66719999560155,
+      "total_tokens": 373,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-b-584ad965ca12b541",
+      "receipt_sha256": "183027eb9c3ea4bb862f821da611f6d02f87440aac156f97271956dc5be1bda9",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000373",
+      "latency_ms": 281.5297000051942,
+      "total_tokens": 373,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-c-584ad965ca12b541",
+      "receipt_sha256": "7a4136c08ac0cbf483fcfdd79e115d4647236c3f49aebba8244a94f66257a28a",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.000019",
+      "latency_ms": 286.2530999991577,
+      "total_tokens": 190,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-c-16cfeaa250145588",
+      "receipt_sha256": "e3202044210f4199fd89b08cb8976c0354ddaf034e4a8c9a4e10e86d60815888",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000183",
+      "latency_ms": 589.8195000045234,
+      "total_tokens": 183,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-b-16cfeaa250145588",
+      "receipt_sha256": "d2371603905f0fed77e41b2a833f3c33203c3f629b205bcf4126104b7ef11855",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000366",
+      "latency_ms": 325.3303999954369,
+      "total_tokens": 366,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-b-53ec30334fbee185",
+      "receipt_sha256": "2e673f276b73639f1d7f5ba9fb8087974ddacdf1a519de94eaf657d9fa1fcfc6",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000364",
+      "latency_ms": 734.9264000076801,
+      "total_tokens": 364,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-c-53ec30334fbee185",
+      "receipt_sha256": "923b2be11d8896944e1db8f8c20a868ff2977fc3cca0378ebf9f879e1bf20b49",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000181",
+      "latency_ms": 341.6601999924751,
+      "total_tokens": 181,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-c-42b8c832075191c1",
+      "receipt_sha256": "19e55996cbbd94ca33c96089a1f92d3bc0d24aaadb4cb047bb2166af71bb5b48",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000203",
+      "latency_ms": 296.41799999808427,
+      "total_tokens": 203,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-b-42b8c832075191c1",
+      "receipt_sha256": "1a3ba66eaf16ef53ca290b7bb7e31a78d787eccbd331f3cbfcd4a259dee04926",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000386",
+      "latency_ms": 255.95580000663176,
+      "total_tokens": 386,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-b-a228274b3d7fad3b",
+      "receipt_sha256": "cf765f17c6cf112d5aa50691846843180b198f51b409740203c50693611fbf26",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.000037",
+      "latency_ms": 264.8022000066703,
+      "total_tokens": 370,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-c-a228274b3d7fad3b",
+      "receipt_sha256": "5b1ee70354d5fd13515ee443ea255599aa7fec679c376f2fe535add4b9865127",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000187",
+      "latency_ms": 507.65810000302736,
+      "total_tokens": 187,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-c-c67e2ec62ef3e5b4",
+      "receipt_sha256": "1e5d802ce1fd8e3eff9cfa23f23f24ac593db133daad4d024d5bc51858c20a19",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000186",
+      "latency_ms": 314.333300004364,
+      "total_tokens": 186,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-b-c67e2ec62ef3e5b4",
+      "receipt_sha256": "20a2e51adea2deb20fdf49b2a07add2b85af4889a0b634beb636238e9b6109c8",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000369",
+      "latency_ms": 273.5430000029737,
+      "total_tokens": 369,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-b-41ced366e2bc2efe",
+      "receipt_sha256": "98f1e1b45509eebd34cb3b7c3cc9fb12fed842d01506483b403b0696e420cd03",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000365",
+      "latency_ms": 285.0007000088226,
+      "total_tokens": 365,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-c-41ced366e2bc2efe",
+      "receipt_sha256": "b04e21b971e12ab23024fc9a80dfa69817f51991bdf1a713edbfc1e6ac547854",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000182",
+      "latency_ms": 303.2853999902727,
+      "total_tokens": 182,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-c-f11ca5766da00204",
+      "receipt_sha256": "f0386b79cebe7aed6d1ef2f07714d2ba5caca42835d293500d25f6d112e510ad",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000198",
+      "latency_ms": 291.4000000018859,
+      "total_tokens": 198,
+      "status": "executed"
+    },
+    {
+      "request_id": "hold-b7418612915530643c68f0e8-b-f11ca5766da00204",
+      "receipt_sha256": "f69258edda199358819f65f11ee36d56890a829ae4a792ea284928d492967e92",
+      "passed": true,
+      "valid_output": true,
+      "cost_usd": "0.0000381",
+      "latency_ms": 313.3813999884296,
+      "total_tokens": 381,
+      "status": "executed"
+    }
+  ],
+  "baseline": {
+    "label": "baseline",
+    "strategy": {
+      "strategy_id": "baseline",
+      "version": "v1"
+    },
+    "planned": 60,
+    "evaluated": 60,
+    "coverage": 1.0,
+    "quality": 0.9166666666666666,
+    "reliability": 1.0,
+    "cost_usd": "0.0022225",
+    "latency_ms": 417.6148799999889,
+    "total_tokens": 22225
+  },
+  "candidate": {
+    "label": "candidate",
+    "strategy": {
+      "strategy_id": "cand-3-1-96a692fe2228",
+      "version": "research-candidate"
+    },
+    "planned": 60,
+    "evaluated": 60,
+    "coverage": 1.0,
+    "quality": 0.9166666666666666,
+    "reliability": 1.0,
+    "cost_usd": "0.0011246",
+    "latency_ms": 405.27107500092825,
+    "total_tokens": 11246
+  },
+  "improvements": 1,
+  "regressions": 1,
+  "ties": 58,
+  "quality_delta": 0.0,
+  "outcome": "supported",
+  "reasons": [
+    "held-out-policy-improvement"
+  ],
+  "independence": "first-use",
+  "promotion": "not-performed",
+  "limitations": [
+    "advisory-only",
+    "no-automatic-promotion",
+    "single-held-out-evaluation"
+  ]
+}

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent Optimizer Lab</title>
+  <link rel="stylesheet" href="/dashboard/assets/styles.css">
+  <script src="/dashboard/assets/app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><div>Agent Optimizer Lab<small>Measure. Optimize. Validate.</small></div></div>
+      <button id="nav-toggle" class="sign-out nav-toggle" type="button" aria-controls="navigation" aria-expanded="true">Navigation</button>
+      <nav aria-label="Workstation navigation" id="navigation">
+        <span class="nav-label">Workspace</span>
+        <button type="button" data-view="overview" aria-current="page">Overview</button>
+        <button type="button" data-view="setup">Start a research project</button>
+        <button type="button" data-view="projects">Projects</button>
+        <span class="nav-label">Research assets</span>
+        <button type="button" data-view="prompts">Prompt Studio</button>
+        <button type="button" data-view="datasets">Datasets</button>
+        <button type="button" data-view="evaluators">Evaluators</button>
+        <button type="button" data-view="registry">Execution Strategies</button>
+        <span class="nav-label">Run research</span>
+        <button type="button" data-view="optimizer">Optimizer</button>
+        <button type="button" data-view="jobs">Experiments</button>
+        <button type="button" data-view="playground">Playground</button>
+        <span class="nav-label">Results</span>
+        <button type="button" data-view="evidence">Experiment Memory</button>
+        <button type="button" data-view="analytics">Analytics</button>
+        <span class="nav-label">Administration</span>
+        <button type="button" data-view="providers">Providers &amp; Models</button>
+        <button type="button" data-view="access">Control Plane</button>
+        <button type="button" data-view="decisions">Decision Receipts</button>
+        <button type="button" data-view="system">Settings</button>
+      </nav>
+      <div class="session-footer">
+        <p id="session-role">Signed out</p>
+        <p id="session-expiry" class="session-expiry" hidden></p>
+        <div class="session-actions">
+          <button id="theme" type="button" class="sign-out">Dark theme</button>
+          <button id="sign-out" type="button" class="sign-out" disabled>Sign out</button>
+        </div>
+      </div>
+    </aside>
+    <main id="main" tabindex="-1">
+      <div class="scopebar" id="scopebar" hidden>
+        <span id="environment-mode" class="badge"></span>
+        <span id="provider-mode"></span>
+        <span id="scope-project" class="scope-project"></span>
+      </div>
+      <header class="topbar">
+        <div class="heading">
+          <p id="project-context" class="context">Project activity</p>
+          <h1 id="view-title">Overview</h1>
+          <p id="view-purpose" class="purpose"></p>
+        </div>
+        <div class="project-tools">
+          <label class="project-picker">Project and version
+            <select id="project" disabled><option>No project selected</option></select>
+          </label>
+          <button id="refresh" type="button" class="button refresh" disabled>Refresh</button>
+        </div>
+      </header>
+      <p id="status" class="notice" role="status" hidden></p>
+      <section id="overview" data-panel aria-labelledby="view-title"></section>
+      <section id="setup" data-panel aria-labelledby="view-title" hidden></section>
+      <section id="projects" data-panel aria-labelledby="view-title" hidden></section>
+      <section id="providers" data-panel aria-labelledby="view-title" hidden></section>
+      <section id="playground" data-panel aria-labelledby="view-title" hidden></section>
+      <section id="evidence" data-panel aria-labelledby="view-title" hidden>
+        <div id="research-memory"></div>
+        <div class="split"><div id="evidence-list"></div><div id="evidence-detail"></div></div>
+      </section>
+      <section id="prompts" data-panel aria-labelledby="view-title" hidden></section>
+      <section id="datasets" data-panel aria-labelledby="view-title" hidden></section>
+      <section id="evaluators" data-panel aria-labelledby="view-title" hidden></section>
+      <section id="registry" data-panel aria-labelledby="view-title" hidden></section>
+      <section id="jobs" data-panel aria-labelledby="view-title" hidden>
+        <div id="workspace-tabs"></div>
+        <div id="provider-optimization"></div>
+        <div id="studio"></div>
+        <div id="provider-study"></div>
+        <div class="split"><div id="job-list"></div><div id="job-detail"></div></div>
+        <div id="job-result"></div>
+      </section>
+      <section id="analytics" data-panel aria-labelledby="view-title" hidden></section>
+      <section id="system" data-panel aria-labelledby="view-title" hidden></section>
+      <section id="decisions" data-panel aria-labelledby="view-title" hidden>
+        <div class="panel">
+          <h2>Find an execution</h2>
+          <form id="receipt-form" class="fields" method="dialog">
+            <label>Task and version<select id="receipt-task" required disabled></select></label>
+            <label>Request ID <input id="receipt-id" required maxlength="128" spellcheck="false" autocomplete="off"></label>
+            <label>Authorization ID <span class="optional">Optional</span>
+              <input id="receipt-grant" maxlength="128" spellcheck="false" autocomplete="off">
+            </label>
+            <button class="button primary" id="find-receipt" type="submit" disabled>Find receipt</button>
+          </form>
+        </div>
+        <div id="receipt-detail"></div>
+      </section>
+      <section id="access" data-panel aria-labelledby="view-title" hidden></section>
+    </main>
+  </div>
+  <dialog id="sign-in" aria-labelledby="sign-in-title">
+    <div class="sign-in-content">
+      <div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Agent Optimizer Lab</span></div>
+      <h2 id="sign-in-title">Sign in to Control Center</h2>
+      <p>Use an API key issued for this workstation. For a CLI-managed fixture, run <code>aolab login</code> for the same profile. For other hosts, contact the host operator.</p>
+      <form id="sign-in-form" method="dialog" autocomplete="off">
+        <label for="key">API key</label>
+        <input id="key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" required maxlength="172">
+        <p id="sign-in-status" class="form-status" role="status" hidden></p>
+        <button id="connect" class="button primary" type="submit">Connect</button>
+      </form>
+    </div>
+  </dialog>
+  <noscript><p class="noscript">Enable JavaScript to use Control Center.</p></noscript>
+</body>
+</html>

@@ -1,0 +1,21 @@
+# Ordinary text uses LF across checkouts.
+* text=auto eol=lf
+
+# Research assets below have published raw-byte SHA-256 pins.
+# Keep their stored bytes, including both LF and CRLF representations.
+/src/agent_optimizer_lab/datasets/lexical_context.py -text !eol
+/src/agent_optimizer_lab/datasets/multiple_choice.py -text !eol
+/src/agent_optimizer_lab/datasets/quality.py -text !eol
+/src/agent_optimizer_lab/datasets/quality_context.py -text !eol
+
+# Source files whose stored bytes are pinned.
+/src/agent_optimizer_lab/evaluators.py -text !eol whitespace=cr-at-eol
+/src/agent_optimizer_lab/routing/acceptance.py -text !eol whitespace=cr-at-eol
+/src/agent_optimizer_lab/routing/features.py -text !eol whitespace=cr-at-eol
+/src/agent_optimizer_lab/routing/openai_route.py -text !eol whitespace=cr-at-eol
+/src/agent_optimizer_lab/strategies/contract.py -text !eol whitespace=cr-at-eol
+/src/agent_optimizer_lab/strategies/hybrid.py -text !eol whitespace=cr-at-eol
+/src/agent_optimizer_lab/strategies/inventory_extraction.py -text !eol whitespace=cr-at-eol
+/src/agent_optimizer_lab/transforms/adapter.py -text !eol whitespace=cr-at-eol
+/src/agent_optimizer_lab/transforms/contract.py -text !eol whitespace=cr-at-eol
+/src/agent_optimizer_lab/transforms/scope_context.py -text !eol whitespace=cr-at-eol

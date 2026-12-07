@@ -1,0 +1,1124 @@
+{
+  "format_version": 3,
+  "plan_sha256": "c5e1031afb2bccd52cd6b7a6f3d36a4e77d97dc3baee58c62473876de9a55581",
+  "source": "development",
+  "evidence": "measured-provider",
+  "baseline": {
+    "label": "baseline",
+    "selection_id": "cccdf7f3b84b889e70b3b5e192ab894ce05571445f6be8ea76ac884e52f55fe5",
+    "planned": 30,
+    "observed": 30,
+    "quality": 1.0,
+    "reliability": 1.0,
+    "cost_usd": "0.0011100",
+    "latency_ms": 372.8926033324872,
+    "total_tokens": 11100,
+    "case_results": [
+      {
+        "case_id": "dev-01",
+        "passed": true
+      },
+      {
+        "case_id": "dev-02",
+        "passed": true
+      },
+      {
+        "case_id": "dev-03",
+        "passed": true
+      },
+      {
+        "case_id": "dev-04",
+        "passed": true
+      },
+      {
+        "case_id": "dev-05",
+        "passed": true
+      },
+      {
+        "case_id": "dev-06",
+        "passed": true
+      },
+      {
+        "case_id": "dev-07",
+        "passed": true
+      },
+      {
+        "case_id": "dev-08",
+        "passed": true
+      },
+      {
+        "case_id": "dev-09",
+        "passed": true
+      },
+      {
+        "case_id": "dev-10",
+        "passed": true
+      },
+      {
+        "case_id": "dev-11",
+        "passed": true
+      },
+      {
+        "case_id": "dev-12",
+        "passed": true
+      },
+      {
+        "case_id": "dev-13",
+        "passed": true
+      },
+      {
+        "case_id": "dev-14",
+        "passed": true
+      },
+      {
+        "case_id": "dev-15",
+        "passed": true
+      },
+      {
+        "case_id": "dev-16",
+        "passed": true
+      },
+      {
+        "case_id": "dev-17",
+        "passed": true
+      },
+      {
+        "case_id": "dev-18",
+        "passed": true
+      },
+      {
+        "case_id": "dev-19",
+        "passed": true
+      },
+      {
+        "case_id": "dev-20",
+        "passed": true
+      },
+      {
+        "case_id": "dev-21",
+        "passed": true
+      },
+      {
+        "case_id": "dev-22",
+        "passed": true
+      },
+      {
+        "case_id": "dev-23",
+        "passed": true
+      },
+      {
+        "case_id": "dev-24",
+        "passed": true
+      },
+      {
+        "case_id": "dev-25",
+        "passed": true
+      },
+      {
+        "case_id": "dev-26",
+        "passed": true
+      },
+      {
+        "case_id": "dev-27",
+        "passed": true
+      },
+      {
+        "case_id": "dev-28",
+        "passed": true
+      },
+      {
+        "case_id": "dev-29",
+        "passed": true
+      },
+      {
+        "case_id": "dev-30",
+        "passed": true
+      }
+    ],
+    "receipts": [
+      "256992673e258642f3dd101ec37233ac5314e227fe4d7ded56fd105e4d1a0fb5",
+      "e286e38203bfec3c759cf074a68dc4750c6023620c4fb8ae01abbfb9f395fa6a",
+      "19bfe02c3aa22ebf2848e23b5efaf0ab0c7da936fabe93da098cc9b0aa9172a9",
+      "863eb37fcf5aa8ec4af0957583f69aecd006153bd02db5a249c2a14291b7faae",
+      "e00986fcba5443c6985bb49c0a4ae29eccf995274ce7dbaa1ffc18f4f449d4c4",
+      "bc218c31352f72cc13a981f96579e9b4c326d9d9ea0d8b2ee7c4ee456eceb358",
+      "756738432061e3bf9b82ea8a6e0dc24ad85ddbaae71feb334416bfd65dc8e37c",
+      "3104aa65444b3a9a6b35b972ce8cfb3ffdf8758a6132ed61f357088ffe952e9d",
+      "e43616b5d1363687a6fb64b099b2769ae3a9df0fc3cff6d6ccac8d69bd4cda2e",
+      "a707cce3ff94c99bfdfa005241dc83455c036708c3c4c54e5c0d4774b10ba740",
+      "1738f6bc5147bcaeaec4b9679977f1c3adb08e2f33c6b4fb3dc9e24cd0792304",
+      "6a846dff370ab5c839b8699c46ad2019d1ea2d2626c4d5a924251327e10ca8fd",
+      "518408b33c1bef4df223393e495504b19ee9b96447442c99a02bebaaf93e970c",
+      "f654eefb4f47a5204c1a0e29fe2766185a304b4965fff347923a0a5074e03dee",
+      "6b45006226ad7e98fe25dcbbfce163645104cef7a65ec46dc2614f2070829663",
+      "6dc565903421a5c2a97844d43eadeb92d8cadadd7a4d973f7fd44f2788d36d4e",
+      "1b68a6804500983a88538645f4718ded8e3544ad6b5eb4346bdaee44120695a7",
+      "b98517894b14658bdcc1e2b3428ea5f20043e28aa50443cee73531d6123324b4",
+      "97151b3526a40c243743c36e5e8617a13a3ace0f7ba72283bc6ded84a123849f",
+      "ed4e7c47c03105cf58f07f02d66a71bc22ac01e9a922c09a2c7535d0a8a756ab",
+      "79637e9b488723c7c42dc69b75120230ee14c09ff11628c144e13fabd7fa1a69",
+      "69485b260e0ffd06d93187f4f732a1bf6b22e0614ec21f9b2cbf47826c3e249d",
+      "381813ea5648550cd143ca4e3fb3c214c62e43940550d413d225780c048ed31d",
+      "f786d17a9ad99381db8e25bc7f6d47bc366c2fcbd34a091b5bba316924c19c48",
+      "80489db8ef9fef22697204a3c87e8f2946d6ce79c7a7eb8930d637d845c80448",
+      "1039df1bea8acb26ed7c227a4c1e237bff418db0b864c94b5e21027c6ab7871d",
+      "d66a4f1e9256125fd22e735827314dcfd3b6e32db4ef4b24480a635fe3754c0a",
+      "5c26285688a90b1026ce33bf64942d175dbc4f9b14713a04e4b0881895b1a8ff",
+      "ef85eef321655a2950ba9a43fa3c940868de0449f890117d7d1769f65b3609e8",
+      "eb75d58cb3a6a308803731cf1769552e35854b740428d1bba39f718b2175f723"
+    ],
+    "input_tokens": 10800,
+    "output_tokens": 300
+  },
+  "candidates": [
+    {
+      "candidate": {
+        "candidate_id": "cand-1-1-4d8e89f73491",
+        "candidate_sha256": "4d8e89f734912c567a10c130c67a989899d5517566a56ba2c8c30d454365a4a7",
+        "iteration": 1,
+        "index": 1,
+        "generation_request_id": "opt-456ddead4b917d37d1e65953-g1-1",
+        "operation": "compress-prompt",
+        "rationale": "The current prompt is overly verbose with redundant distinctions and examples. Streamlining the instructions by removing the introductory setup and consolidating distinctions into concise bullet points will reduce token count by ~60% while preserving clarity and intent specificity. This aligns with the objective of minimizing inference cost without compromising reliability.",
+        "parent": {
+          "strategy_id": "baseline",
+          "version": "v1"
+        },
+        "registered": null,
+        "provider": {
+          "identity": {
+            "provider": "mistral",
+            "connection": {
+              "identity": "mistral-b77",
+              "revision": 2
+            },
+            "credential": {
+              "identity": "mistral-b77-credential",
+              "revision": 1
+            },
+            "model": {
+              "identity": "mistral-b77-model",
+              "revision": 1
+            },
+            "pricing": {
+              "identity": "mistral-b77-price",
+              "revision": 1
+            }
+          },
+          "system_prompt": "Classify customer messages into one of these six intents based on the exact wording and context:\n\n**change_pin**: PIN change, set, or reset requests for the card.\n**pin_blocked**: Card PIN locked/unblocked due to failures.\n**passcode_forgotten**: App login passcode forgotten/reset requests.\n**lost_or_stolen_card**: Physical card loss/theft or reporting requests.\n**compromised_card**: Suspected unauthorized use of card details (customer still has card).\n**lost_or_stolen_phone**: Lost/stolen phone with banking app (even if app is mentioned).\n\n**Key Distinctions**: \n- Blocked PIN \u2260 change_pin.\n- App passcode \u2260 card PIN.\n- Lost/stolen card \u2260 compromised_card.\n- Lost/stolen phone \u2260 card-related issues.\n\nOutput: `{\"answer\": <exactly one label>}` (lowercase, underscores only).",
+          "max_output_tokens": 64,
+          "reasoning_effort": null
+        },
+        "accepted": true,
+        "validation_reasons": []
+      },
+      "generation": {
+        "iteration": 1,
+        "index": 1,
+        "request_id": "opt-456ddead4b917d37d1e65953-g1-1",
+        "generator": {
+          "strategy_id": "generator",
+          "version": "v1"
+        },
+        "generator_model": {
+          "provider": "mistral",
+          "connection": {
+            "identity": "mistral-b77",
+            "revision": 2
+          },
+          "credential": {
+            "identity": "mistral-b77-credential",
+            "revision": 1
+          },
+          "model": {
+            "identity": "mistral-b77-model-object",
+            "revision": 1
+          },
+          "pricing": {
+            "identity": "mistral-b77-price",
+            "revision": 1
+          }
+        },
+        "protocol": "aolab-candidate-generation-v2",
+        "input_sha256": "bb4645cd73aeb9ade394fad8245bd4839be449d189ba0b38f8d2021fda750847",
+        "observation": {
+          "request_id": "opt-456ddead4b917d37d1e65953-g1-1",
+          "receipt_sha256": "cd04f1fb366b0cefd777cd8579bad73a6b716a5207df3ad472e2f6803543e28c",
+          "passed": null,
+          "valid_output": true,
+          "cost_usd": "0.0001896",
+          "latency_ms": 1866.1680000077467,
+          "total_tokens": 1896,
+          "status": "executed"
+        },
+        "proposal": {
+          "max_output_tokens": 0,
+          "operation": "compress-prompt",
+          "rationale": "The current prompt is overly verbose with redundant distinctions and examples. Streamlining the instructions by removing the introductory setup and consolidating distinctions into concise bullet points will reduce token count by ~60% while preserving clarity and intent specificity. This aligns with the objective of minimizing inference cost without compromising reliability.",
+          "reasoning_effort": "unchanged",
+          "strategy": "",
+          "system_prompt": "Classify customer messages into one of these six intents based on the exact wording and context:\n\n**change_pin**: PIN change, set, or reset requests for the card.\n**pin_blocked**: Card PIN locked/unblocked due to failures.\n**passcode_forgotten**: App login passcode forgotten/reset requests.\n**lost_or_stolen_card**: Physical card loss/theft or reporting requests.\n**compromised_card**: Suspected unauthorized use of card details (customer still has card).\n**lost_or_stolen_phone**: Lost/stolen phone with banking app (even if app is mentioned).\n\n**Key Distinctions**: \n- Blocked PIN \u2260 change_pin.\n- App passcode \u2260 card PIN.\n- Lost/stolen card \u2260 compromised_card.\n- Lost/stolen phone \u2260 card-related issues.\n\nOutput: `{\"answer\": <exactly one label>}` (lowercase, underscores only)."
+        }
+      },
+      "evaluation": {
+        "label": "cand-1-1-4d8e89f73491",
+        "selection_id": "4d8e89f734912c567a10c130c67a989899d5517566a56ba2c8c30d454365a4a7",
+        "planned": 30,
+        "observed": 30,
+        "quality": 1.0,
+        "reliability": 1.0,
+        "cost_usd": "0.0006480",
+        "latency_ms": 376.60545999970054,
+        "total_tokens": 6480,
+        "case_results": [
+          {
+            "case_id": "dev-01",
+            "passed": true
+          },
+          {
+            "case_id": "dev-02",
+            "passed": true
+          },
+          {
+            "case_id": "dev-03",
+            "passed": true
+          },
+          {
+            "case_id": "dev-04",
+            "passed": true
+          },
+          {
+            "case_id": "dev-05",
+            "passed": true
+          },
+          {
+            "case_id": "dev-06",
+            "passed": true
+          },
+          {
+            "case_id": "dev-07",
+            "passed": true
+          },
+          {
+            "case_id": "dev-08",
+            "passed": true
+          },
+          {
+            "case_id": "dev-09",
+            "passed": true
+          },
+          {
+            "case_id": "dev-10",
+            "passed": true
+          },
+          {
+            "case_id": "dev-11",
+            "passed": true
+          },
+          {
+            "case_id": "dev-12",
+            "passed": true
+          },
+          {
+            "case_id": "dev-13",
+            "passed": true
+          },
+          {
+            "case_id": "dev-14",
+            "passed": true
+          },
+          {
+            "case_id": "dev-15",
+            "passed": true
+          },
+          {
+            "case_id": "dev-16",
+            "passed": true
+          },
+          {
+            "case_id": "dev-17",
+            "passed": true
+          },
+          {
+            "case_id": "dev-18",
+            "passed": true
+          },
+          {
+            "case_id": "dev-19",
+            "passed": true
+          },
+          {
+            "case_id": "dev-20",
+            "passed": true
+          },
+          {
+            "case_id": "dev-21",
+            "passed": true
+          },
+          {
+            "case_id": "dev-22",
+            "passed": true
+          },
+          {
+            "case_id": "dev-23",
+            "passed": true
+          },
+          {
+            "case_id": "dev-24",
+            "passed": true
+          },
+          {
+            "case_id": "dev-25",
+            "passed": true
+          },
+          {
+            "case_id": "dev-26",
+            "passed": true
+          },
+          {
+            "case_id": "dev-27",
+            "passed": true
+          },
+          {
+            "case_id": "dev-28",
+            "passed": true
+          },
+          {
+            "case_id": "dev-29",
+            "passed": true
+          },
+          {
+            "case_id": "dev-30",
+            "passed": true
+          }
+        ],
+        "receipts": [
+          "7786d62586230f87bc1bb533245607dc719af6c026393776a45d8b6143e61ca5",
+          "9247779a27702812fad404d58b5adb190edbedfaf4c5887591ca7d3060e994bb",
+          "0cbad9057064dafe5ad17a102aba4416fba0aee1a352f905e56ae98e1ccc8681",
+          "8921e3aa8caab61935e7d390d37a00e09b387f0b4e383914c9f5b30dcc6cb9a1",
+          "1117c4740ffb3edb19177a80d2f0c1b20e93c79a169a4d8dda24aa677398f445",
+          "b1d79b023f4b7f6a02596c10606c4fbcd7cf49bce506284b126e337cd496266a",
+          "3067731e38908ecad1e472fcef4a2ba5abf02ceb7231c469afcc87c4afef90fa",
+          "c53d0e0f881e212af79727b6ecf385b23cd6567c83c4a99d7526dea5f3a9fe33",
+          "1eb8aa3e05097ac14db6d6ea5401b54284e4b9a577f7cb7ccaedc202ddfcbbae",
+          "207bae357702109104574620feaba4c4da126c4f41f0c7b7993c5e98f27069a3",
+          "06f14ca3b444fcd0fb8a5987f0cd7c673cbc4ea9fa49406b5f3c45b8142852f7",
+          "3b35ad5decd5c786754567dff5fef9eabf633b01cb2bdbc8f4d542e1aa2c8331",
+          "240f3a036152e4da5af3882eea9e924e4a18a8c66faac1de531e0f9a6c22aedd",
+          "64d3750d78c37195215ba9c7867d1cff6f353ef5ff830b75ad8e68141eb9f6c4",
+          "7a2e223bfca2077b82dc2085dc0d88673af86612f2803de386c3f8987ce0c377",
+          "ac62c3775ea5848ce542073e7dcaaeba1d5c7a0ef8554375034d53055b74d64b",
+          "5ebad95ee25e664cacdc62810b72593889a394f3ad8ed69886f519d21a7d1c7d",
+          "a22b890f363f1cc6826b6debd3e98390fa4e14349ad3bb48e7cbfc4b3f36b1a7",
+          "ff20cf9295055bae10d5ad40df8203eaf559a263932c54b9be417f527c0e4370",
+          "2f2c94e9422d02da4339d4c2ad105eac2a4dc868d1e72d82d651641f20ba2af3",
+          "465adc6263dc25bc07747a2a5adb153eeba0876f8e7ffe98f87360cfac562ca3",
+          "488c6be0a16f5d57fa5def7c07c07d1a2f9379675e90d8f2fa5c9167d31ccc93",
+          "874dcbde12b487a0c686be31855e4ad13b529812782cdceb73931a2881d25342",
+          "7a9bbbe34a914a49dfd42068a1a391fcb7d7a84af755ceb6145da0615cd6487f",
+          "3095f33e9b2ff6c2493063733581f5c641a0e52cb09b6e03386124d4cac70239",
+          "21322530858a0046e8b9d2be7578b1f0a7cbc93f5d2ec6d3154876fec5c88ddb",
+          "8209e9f6c827cbc6590b2cddf2c3e1af748d7349232855b3a01237464f01450b",
+          "f51866c69821667d146cd0997103e47f384e091539a3bf7170b4cf09484b90e7",
+          "0018e93baa91229d114df21afadfd2801f3964e6d8580589ff0dd2196cba385b",
+          "544d862ddba36ad21fadfe5d345c05de9643f7e495c52554248dcc2255890cc3"
+        ],
+        "input_tokens": 6180,
+        "output_tokens": 300
+      },
+      "eligibility_reasons": [
+        "lower-policy-priority"
+      ]
+    },
+    {
+      "candidate": {
+        "candidate_id": "cand-2-1-b1a37fcc4d10",
+        "candidate_sha256": "b1a37fcc4d10f98022745627839bf78c64cf1891adcb9d4563f20b57d8d78cdc",
+        "iteration": 2,
+        "index": 1,
+        "generation_request_id": "opt-456ddead4b917d37d1e65953-g2-1",
+        "operation": "compress-prompt",
+        "rationale": "The current prompt is 780 characters. A more concise version can be achieved by removing redundant bullet formatting and consolidating distinctions into a single line. This reduces tokens while preserving clarity and key distinctions.",
+        "parent": {
+          "strategy_id": "baseline",
+          "version": "v1"
+        },
+        "registered": null,
+        "provider": {
+          "identity": {
+            "provider": "mistral",
+            "connection": {
+              "identity": "mistral-b77",
+              "revision": 2
+            },
+            "credential": {
+              "identity": "mistral-b77-credential",
+              "revision": 1
+            },
+            "model": {
+              "identity": "mistral-b77-model",
+              "revision": 1
+            },
+            "pricing": {
+              "identity": "mistral-b77-price",
+              "revision": 1
+            }
+          },
+          "system_prompt": "Classify customer messages into one of these six intents:\n\n**change_pin**: PIN change/set/reset requests.\n**pin_blocked**: Card PIN locked/unblocked due to failures.\n**passcode_forgotten**: App login passcode forgotten/reset requests.\n**lost_or_stolen_card**: Physical card loss/theft or reporting requests.\n**compromised_card**: Suspected unauthorized card use (customer retains card).\n**lost_or_stolen_phone**: Lost/stolen phone with banking app.\n\n**Key Distinctions**: Blocked PIN \u2260 change_pin; app passcode \u2260 card PIN; lost/stolen card \u2260 compromised_card; lost/stolen phone \u2260 card issues.\n\nOutput: `{\"answer\": <exactly one label>}` (lowercase, underscores only).",
+          "max_output_tokens": 64,
+          "reasoning_effort": null
+        },
+        "accepted": true,
+        "validation_reasons": []
+      },
+      "generation": {
+        "iteration": 2,
+        "index": 1,
+        "request_id": "opt-456ddead4b917d37d1e65953-g2-1",
+        "generator": {
+          "strategy_id": "generator",
+          "version": "v1"
+        },
+        "generator_model": {
+          "provider": "mistral",
+          "connection": {
+            "identity": "mistral-b77",
+            "revision": 2
+          },
+          "credential": {
+            "identity": "mistral-b77-credential",
+            "revision": 1
+          },
+          "model": {
+            "identity": "mistral-b77-model-object",
+            "revision": 1
+          },
+          "pricing": {
+            "identity": "mistral-b77-price",
+            "revision": 1
+          }
+        },
+        "protocol": "aolab-candidate-generation-v2",
+        "input_sha256": "3b575fdb4e81817ff6285524069cdb98bf85ace62e75d65a4cd9e71ae29a51aa",
+        "observation": {
+          "request_id": "opt-456ddead4b917d37d1e65953-g2-1",
+          "receipt_sha256": "9e342e3faef34bdc91bd376efe95f7dc39fd1903df7bf73e1a3f031d11a0b875",
+          "passed": null,
+          "valid_output": true,
+          "cost_usd": "0.0002252",
+          "latency_ms": 1412.9803999967407,
+          "total_tokens": 2252,
+          "status": "executed"
+        },
+        "proposal": {
+          "max_output_tokens": 0,
+          "operation": "compress-prompt",
+          "rationale": "The current prompt is 780 characters. A more concise version can be achieved by removing redundant bullet formatting and consolidating distinctions into a single line. This reduces tokens while preserving clarity and key distinctions.",
+          "reasoning_effort": "unchanged",
+          "strategy": "",
+          "system_prompt": "Classify customer messages into one of these six intents:\n\n**change_pin**: PIN change/set/reset requests.\n**pin_blocked**: Card PIN locked/unblocked due to failures.\n**passcode_forgotten**: App login passcode forgotten/reset requests.\n**lost_or_stolen_card**: Physical card loss/theft or reporting requests.\n**compromised_card**: Suspected unauthorized card use (customer retains card).\n**lost_or_stolen_phone**: Lost/stolen phone with banking app.\n\n**Key Distinctions**: Blocked PIN \u2260 change_pin; app passcode \u2260 card PIN; lost/stolen card \u2260 compromised_card; lost/stolen phone \u2260 card issues.\n\nOutput: `{\"answer\": <exactly one label>}` (lowercase, underscores only)."
+        }
+      },
+      "evaluation": {
+        "label": "cand-2-1-b1a37fcc4d10",
+        "selection_id": "b1a37fcc4d10f98022745627839bf78c64cf1891adcb9d4563f20b57d8d78cdc",
+        "planned": 30,
+        "observed": 30,
+        "quality": 1.0,
+        "reliability": 1.0,
+        "cost_usd": "0.0005640",
+        "latency_ms": 446.13818000022246,
+        "total_tokens": 5640,
+        "case_results": [
+          {
+            "case_id": "dev-01",
+            "passed": true
+          },
+          {
+            "case_id": "dev-02",
+            "passed": true
+          },
+          {
+            "case_id": "dev-03",
+            "passed": true
+          },
+          {
+            "case_id": "dev-04",
+            "passed": true
+          },
+          {
+            "case_id": "dev-05",
+            "passed": true
+          },
+          {
+            "case_id": "dev-06",
+            "passed": true
+          },
+          {
+            "case_id": "dev-07",
+            "passed": true
+          },
+          {
+            "case_id": "dev-08",
+            "passed": true
+          },
+          {
+            "case_id": "dev-09",
+            "passed": true
+          },
+          {
+            "case_id": "dev-10",
+            "passed": true
+          },
+          {
+            "case_id": "dev-11",
+            "passed": true
+          },
+          {
+            "case_id": "dev-12",
+            "passed": true
+          },
+          {
+            "case_id": "dev-13",
+            "passed": true
+          },
+          {
+            "case_id": "dev-14",
+            "passed": true
+          },
+          {
+            "case_id": "dev-15",
+            "passed": true
+          },
+          {
+            "case_id": "dev-16",
+            "passed": true
+          },
+          {
+            "case_id": "dev-17",
+            "passed": true
+          },
+          {
+            "case_id": "dev-18",
+            "passed": true
+          },
+          {
+            "case_id": "dev-19",
+            "passed": true
+          },
+          {
+            "case_id": "dev-20",
+            "passed": true
+          },
+          {
+            "case_id": "dev-21",
+            "passed": true
+          },
+          {
+            "case_id": "dev-22",
+            "passed": true
+          },
+          {
+            "case_id": "dev-23",
+            "passed": true
+          },
+          {
+            "case_id": "dev-24",
+            "passed": true
+          },
+          {
+            "case_id": "dev-25",
+            "passed": true
+          },
+          {
+            "case_id": "dev-26",
+            "passed": true
+          },
+          {
+            "case_id": "dev-27",
+            "passed": true
+          },
+          {
+            "case_id": "dev-28",
+            "passed": true
+          },
+          {
+            "case_id": "dev-29",
+            "passed": true
+          },
+          {
+            "case_id": "dev-30",
+            "passed": true
+          }
+        ],
+        "receipts": [
+          "a83072a3338a6a8eff940df0c259e95e9ff936ff21b031b4e8673a6677637ced",
+          "bdf59a762a6314088704e3f83fb01ae74f1a860e2237e137a4e9309bafb5776b",
+          "79692c251cc35bd6ac37dc533c12e90513da818444801d76732e27418fabac42",
+          "0e8868833a5beace0ebe39c0094f0aa7d0a744073c5cb7fa520b3f088e6a1d2e",
+          "27e7ae2438b34e6a5100c7dd12d8260f471cdfd754537aba7495b2aefee6a45c",
+          "e9ff25be772f2e9d75af5a3c6d39dbb474118a2eb2e65ed59e6d68414a55b2d0",
+          "3d1cd0b1fd6c4f7b5d8828ac626e44e7c8d0f1c59e9f3c6fb4acea9eaefc36c5",
+          "7522752128183f8ecbf49d40eb01b3a446fdfd3fa25fcdb8222106fe40e5b9cb",
+          "6a514d19ce6bc7f720b2d6fe1e9f086e76374fb7d16cd2044b4ca11d0388cdb4",
+          "bbd624e66f34cfb882c5168c47f080b779bc95ad20c3c4f7629f19dbae23abc6",
+          "f00ea3848c5aba6c86114c16a1772d101e0b1de033cfa4f8c76de355a565016b",
+          "4334815318814ea1a040f3534c6530f02ae8ab53aeff8a3e1b197d94ac16773d",
+          "7759c8c91250efb0a7a04c3103f386183cf10b61bfabf366e4b122d9f9a426e0",
+          "0df75aa72c8b79000dd4920209525e5ea2922717f3126c9763c84e68333a16bf",
+          "5903b693c64a72279c7c9f447498c0b79a351456d4a780b92301ce36cd8951e2",
+          "cf9eae3fa878b5bd8d899f9c2943daa22bfb88e3f21d9ef0be4a8f538a72bb39",
+          "9fbe49d45a6667d1d5bc46539534fa9a8dc1875f3d43e1114991b1ca0284429d",
+          "7b5c88f80b43d10e13eb88cd6bd2050d79dec134c1ffcbc1da49bc5c5ed8f429",
+          "6e75874f7e5d97467f430ade813dd14ebe09a0454c4ecb27aab264a4a3428ce4",
+          "5f07f8fc6677efb596f0bf85b8e81bd461b3f2b026d9a7125764adfcca058623",
+          "0c14ded62a63a5f34a5bf0123ea7310d3add7197fa7ccafc7fc618bba75770e8",
+          "7edce6debc0ffe3118d2e927077c22799e65384b37ff1ceaf204d9d6055d5dd2",
+          "fe72b772b899bbd55a9d5bcd523b3012694b52a6a933ca14247924727adb4a07",
+          "92c41e4a71a0b38aeae9ca7611fcb36df994abd629825841b501febae4a6eb06",
+          "a4317692bfab945641990071c500edce4a15f7b957f917980b67268d1918571f",
+          "690decb2c14d1cda4b05adb0ae70b935b6b23ecb7904541b13bce2194c750f63",
+          "7d425de967ab8a132dbbcfe82cda8716f6c3a105502206ebbbace3ae2fb3b712",
+          "3e190ad5e37e4bd900d263fae3d49924f8b188eb919ad8776e6dc25d9367e4f1",
+          "2ab0fe3a6dfa5e4d4ad3f639b5d3f955bf1e6d1ce545e2297e3d26966226bf25",
+          "adc0215100121ad0c217be1bf241c079b92a70b22c07d3865d7b37a6977630d8"
+        ],
+        "input_tokens": 5340,
+        "output_tokens": 300
+      },
+      "eligibility_reasons": [
+        "dominated"
+      ]
+    },
+    {
+      "candidate": {
+        "candidate_id": "cand-3-1-96a692fe2228",
+        "candidate_sha256": "96a692fe2228b4cf0159648a31a6c6ec8c42b2734acf52add1f0d5ef27eaf10a",
+        "iteration": 3,
+        "index": 1,
+        "generation_request_id": "opt-456ddead4b917d37d1e65953-g3-1",
+        "operation": "compress-prompt",
+        "rationale": "The current prompt is already concise (580 chars) but can be further streamlined by removing redundant phrasing (e.g., 'due to failures' in **pin_blocked** is implied by 'locked/unblocked') and consolidating distinctions into bullet points for clarity. This reduces redundancy while preserving all critical distinctions.",
+        "parent": {
+          "strategy_id": "baseline",
+          "version": "v1"
+        },
+        "registered": null,
+        "provider": {
+          "identity": {
+            "provider": "mistral",
+            "connection": {
+              "identity": "mistral-b77",
+              "revision": 2
+            },
+            "credential": {
+              "identity": "mistral-b77-credential",
+              "revision": 1
+            },
+            "model": {
+              "identity": "mistral-b77-model",
+              "revision": 1
+            },
+            "pricing": {
+              "identity": "mistral-b77-price",
+              "revision": 1
+            }
+          },
+          "system_prompt": "Classify customer messages into one of these six intents:\n\n**change_pin**: PIN change/set/reset requests.\n**pin_blocked**: Card PIN locked/unblocked.\n**passcode_forgotten**: App login passcode forgotten/reset.\n**lost_or_stolen_card**: Physical card loss/theft or reporting.\n**compromised_card**: Suspected unauthorized card use (customer retains card).\n**lost_or_stolen_phone**: Lost/stolen phone with banking app.\n\n**Key Distinctions**:\n- Blocked PIN \u2260 change_pin.\n- App passcode \u2260 card PIN.\n- Lost/stolen card \u2260 compromised_card.\n- Lost/stolen phone \u2260 card issues.\n\nOutput: `{\"answer\": <exactly one label>}` (lowercase, underscores only).",
+          "max_output_tokens": 64,
+          "reasoning_effort": null
+        },
+        "accepted": true,
+        "validation_reasons": []
+      },
+      "generation": {
+        "iteration": 3,
+        "index": 1,
+        "request_id": "opt-456ddead4b917d37d1e65953-g3-1",
+        "generator": {
+          "strategy_id": "generator",
+          "version": "v1"
+        },
+        "generator_model": {
+          "provider": "mistral",
+          "connection": {
+            "identity": "mistral-b77",
+            "revision": 2
+          },
+          "credential": {
+            "identity": "mistral-b77-credential",
+            "revision": 1
+          },
+          "model": {
+            "identity": "mistral-b77-model-object",
+            "revision": 1
+          },
+          "pricing": {
+            "identity": "mistral-b77-price",
+            "revision": 1
+          }
+        },
+        "protocol": "aolab-candidate-generation-v2",
+        "input_sha256": "8696565e05db06f77607d86d3bfc8e9f4e9e8b5c85b65922380c887e77ca00a9",
+        "observation": {
+          "request_id": "opt-456ddead4b917d37d1e65953-g3-1",
+          "receipt_sha256": "37d8520f76868bb6295d6c875a5dc2d86d9d1359de0e0e8d1ae1c0d600e23588",
+          "passed": null,
+          "valid_output": true,
+          "cost_usd": "0.0002753",
+          "latency_ms": 1873.6034000030486,
+          "total_tokens": 2753,
+          "status": "executed"
+        },
+        "proposal": {
+          "max_output_tokens": 0,
+          "operation": "compress-prompt",
+          "rationale": "The current prompt is already concise (580 chars) but can be further streamlined by removing redundant phrasing (e.g., 'due to failures' in **pin_blocked** is implied by 'locked/unblocked') and consolidating distinctions into bullet points for clarity. This reduces redundancy while preserving all critical distinctions.",
+          "reasoning_effort": "unchanged",
+          "strategy": "",
+          "system_prompt": "Classify customer messages into one of these six intents:\n\n**change_pin**: PIN change/set/reset requests.\n**pin_blocked**: Card PIN locked/unblocked.\n**passcode_forgotten**: App login passcode forgotten/reset.\n**lost_or_stolen_card**: Physical card loss/theft or reporting.\n**compromised_card**: Suspected unauthorized card use (customer retains card).\n**lost_or_stolen_phone**: Lost/stolen phone with banking app.\n\n**Key Distinctions**:\n- Blocked PIN \u2260 change_pin.\n- App passcode \u2260 card PIN.\n- Lost/stolen card \u2260 compromised_card.\n- Lost/stolen phone \u2260 card issues.\n\nOutput: `{\"answer\": <exactly one label>}` (lowercase, underscores only)."
+        }
+      },
+      "evaluation": {
+        "label": "cand-3-1-96a692fe2228",
+        "selection_id": "96a692fe2228b4cf0159648a31a6c6ec8c42b2734acf52add1f0d5ef27eaf10a",
+        "planned": 30,
+        "observed": 30,
+        "quality": 1.0,
+        "reliability": 1.0,
+        "cost_usd": "0.0005610",
+        "latency_ms": 429.32150666601956,
+        "total_tokens": 5610,
+        "case_results": [
+          {
+            "case_id": "dev-01",
+            "passed": true
+          },
+          {
+            "case_id": "dev-02",
+            "passed": true
+          },
+          {
+            "case_id": "dev-03",
+            "passed": true
+          },
+          {
+            "case_id": "dev-04",
+            "passed": true
+          },
+          {
+            "case_id": "dev-05",
+            "passed": true
+          },
+          {
+            "case_id": "dev-06",
+            "passed": true
+          },
+          {
+            "case_id": "dev-07",
+            "passed": true
+          },
+          {
+            "case_id": "dev-08",
+            "passed": true
+          },
+          {
+            "case_id": "dev-09",
+            "passed": true
+          },
+          {
+            "case_id": "dev-10",
+            "passed": true
+          },
+          {
+            "case_id": "dev-11",
+            "passed": true
+          },
+          {
+            "case_id": "dev-12",
+            "passed": true
+          },
+          {
+            "case_id": "dev-13",
+            "passed": true
+          },
+          {
+            "case_id": "dev-14",
+            "passed": true
+          },
+          {
+            "case_id": "dev-15",
+            "passed": true
+          },
+          {
+            "case_id": "dev-16",
+            "passed": true
+          },
+          {
+            "case_id": "dev-17",
+            "passed": true
+          },
+          {
+            "case_id": "dev-18",
+            "passed": true
+          },
+          {
+            "case_id": "dev-19",
+            "passed": true
+          },
+          {
+            "case_id": "dev-20",
+            "passed": true
+          },
+          {
+            "case_id": "dev-21",
+            "passed": true
+          },
+          {
+            "case_id": "dev-22",
+            "passed": true
+          },
+          {
+            "case_id": "dev-23",
+            "passed": true
+          },
+          {
+            "case_id": "dev-24",
+            "passed": true
+          },
+          {
+            "case_id": "dev-25",
+            "passed": true
+          },
+          {
+            "case_id": "dev-26",
+            "passed": true
+          },
+          {
+            "case_id": "dev-27",
+            "passed": true
+          },
+          {
+            "case_id": "dev-28",
+            "passed": true
+          },
+          {
+            "case_id": "dev-29",
+            "passed": true
+          },
+          {
+            "case_id": "dev-30",
+            "passed": true
+          }
+        ],
+        "receipts": [
+          "ac2ea23dc907dd52ef0e9c12574c729f66920b97e084dfb2a388361020eebd3e",
+          "a53d05912785bfa560ddb2d3a8477f62dd2370dacb827e54cbb38a243e99186f",
+          "7b31e1e134f71defabde3d3969c9f1af3c00011f0b4ee0cea7aea4bbfa42ebfa",
+          "9a1952cc97a44f05b79e44c7cc59461a19cfffd793c6bebcb00e92f73c187aaf",
+          "4767704c9f7acd5b8af7a6dd915248c21f0e85d7c70f7fa791b7f2942e057a36",
+          "0cf5d102d87732ae7e8dd5bfee71edad9234103a410c112700a1592dc93395d8",
+          "e32c72ca1604415110cafd5fb354b97d941e819ceebe49156175a5c87a1650b3",
+          "73180a6699834b356c3b03b043efc5ed9d7a2adc7b1db33e434fc88c0c1770a1",
+          "06b7048cf99fa6ac673da55d6e191c9323d34ccf24e9e6c34ca73135ba61c87e",
+          "4b948b968f48b2c6d72791260c829e0f983d1be2b0080d36a225fc672aa921f0",
+          "7e4102a1d28888377c5855269acc0d7c274d458f1f74b81b4e18b9fda5d6f716",
+          "ce2fb2fa6295ea192a3a386e3225c823747b491eb08cd3e1f345c7fe1b55cd6f",
+          "cd3f8797037e9b1be7d0a9c1071a66927c992b5d7dd9e67760bf5298eb2c1d8a",
+          "859b1ef15509986a37a2871495ff5b75b77d65c2b591d73214b1f546ad5475ef",
+          "a5a6eaac7558b7a4062d47a1c99b956ded309186530005a8aaed7f2c73aab478",
+          "ff2706f7d1b3b95fc66a5099efdd59065973a93d1afed3cb8bceec07ab15fa43",
+          "ebb1b6e6e90c7149ec7d02fb6512c4db5712e352ee20dd50c7861e11a90314f1",
+          "b79d13d3fdca28067ab63b304b1dae6c2dafb305a7ce85aea068ef8ab905748d",
+          "3b56968ea541750f94f07e10623b6632449a048ad22c268233377c29eae9fb0e",
+          "e7675c1c7f02783f7a03e2ab92e5f93fa9ed559921897f1ea63aea279daf913f",
+          "e85d338bde64b81afdba0180ebcd908566635d1cc3945af28430c6f853324c77",
+          "ae2d3b0ad40e05da1e189070cce560808767baa8671482184f0433cd6d15a30d",
+          "542ba11a57249309354f277ab72f2785b25a6da0b519036d5a0211826b400582",
+          "7ae67cfcd4f4c28fec8e67f9cc49feecd67bb1e2f7e52e47ef36132ae1c5b4d6",
+          "3ce7f4d1bb57c373dd8b2e5650d0684c9a924586c890f899ff74bd62406a1eec",
+          "073ec65db9022eded6571e5e98420fd5a36724ced56e529daa2464734bde3eaf",
+          "65b06a29a187d9565029100958c301a2b8942e2d7089aaaa91858f8f0609005e",
+          "c491810e0f05746c750cb5035e3cb2b47b9f4fcc3999cb360b7cfd90ca9a3e1e",
+          "ae896f798087e2023182fcb7ef7e2bc0f5eb7b6864ad1c6a6e30edeb0d3d4492",
+          "12ac38789500e844aea27f138abb77f53b23d3dbd3d23443ac619e41d2aedf85"
+        ],
+        "input_tokens": 5310,
+        "output_tokens": 300
+      },
+      "eligibility_reasons": []
+    }
+  ],
+  "iterations_completed": 3,
+  "stopping_reason": "iteration-limit",
+  "usage": {
+    "requests": 123,
+    "model_calls": 123,
+    "accounted_cost_usd": "0.0035731",
+    "remaining_requests": 0,
+    "remaining_model_calls": 0,
+    "remaining_cost_usd": "3.3964269"
+  },
+  "selection": {
+    "action": "recommend",
+    "candidate_id": "96a692fe2228b4cf0159648a31a6c6ec8c42b2734acf52add1f0d5ef27eaf10a",
+    "reason": "policy-improvement",
+    "pareto_ids": [
+      "96a692fe2228b4cf0159648a31a6c6ec8c42b2734acf52add1f0d5ef27eaf10a",
+      "4d8e89f734912c567a10c130c67a989899d5517566a56ba2c8c30d454365a4a7",
+      "cccdf7f3b84b889e70b3b5e192ab894ce05571445f6be8ea76ac884e52f55fe5"
+    ],
+    "rejected": [
+      {
+        "candidate_id": "4d8e89f734912c567a10c130c67a989899d5517566a56ba2c8c30d454365a4a7",
+        "reasons": [
+          "lower-policy-priority"
+        ],
+        "evidence_refs": [
+          "0018e93baa91229d114df21afadfd2801f3964e6d8580589ff0dd2196cba385b",
+          "06f14ca3b444fcd0fb8a5987f0cd7c673cbc4ea9fa49406b5f3c45b8142852f7",
+          "0cbad9057064dafe5ad17a102aba4416fba0aee1a352f905e56ae98e1ccc8681",
+          "1117c4740ffb3edb19177a80d2f0c1b20e93c79a169a4d8dda24aa677398f445",
+          "1eb8aa3e05097ac14db6d6ea5401b54284e4b9a577f7cb7ccaedc202ddfcbbae",
+          "207bae357702109104574620feaba4c4da126c4f41f0c7b7993c5e98f27069a3",
+          "21322530858a0046e8b9d2be7578b1f0a7cbc93f5d2ec6d3154876fec5c88ddb",
+          "240f3a036152e4da5af3882eea9e924e4a18a8c66faac1de531e0f9a6c22aedd",
+          "2f2c94e9422d02da4339d4c2ad105eac2a4dc868d1e72d82d651641f20ba2af3",
+          "3067731e38908ecad1e472fcef4a2ba5abf02ceb7231c469afcc87c4afef90fa",
+          "3095f33e9b2ff6c2493063733581f5c641a0e52cb09b6e03386124d4cac70239",
+          "3b35ad5decd5c786754567dff5fef9eabf633b01cb2bdbc8f4d542e1aa2c8331",
+          "465adc6263dc25bc07747a2a5adb153eeba0876f8e7ffe98f87360cfac562ca3",
+          "488c6be0a16f5d57fa5def7c07c07d1a2f9379675e90d8f2fa5c9167d31ccc93",
+          "544d862ddba36ad21fadfe5d345c05de9643f7e495c52554248dcc2255890cc3",
+          "5ebad95ee25e664cacdc62810b72593889a394f3ad8ed69886f519d21a7d1c7d",
+          "64d3750d78c37195215ba9c7867d1cff6f353ef5ff830b75ad8e68141eb9f6c4",
+          "7786d62586230f87bc1bb533245607dc719af6c026393776a45d8b6143e61ca5",
+          "7a2e223bfca2077b82dc2085dc0d88673af86612f2803de386c3f8987ce0c377",
+          "7a9bbbe34a914a49dfd42068a1a391fcb7d7a84af755ceb6145da0615cd6487f",
+          "8209e9f6c827cbc6590b2cddf2c3e1af748d7349232855b3a01237464f01450b",
+          "874dcbde12b487a0c686be31855e4ad13b529812782cdceb73931a2881d25342",
+          "8921e3aa8caab61935e7d390d37a00e09b387f0b4e383914c9f5b30dcc6cb9a1",
+          "9247779a27702812fad404d58b5adb190edbedfaf4c5887591ca7d3060e994bb",
+          "a22b890f363f1cc6826b6debd3e98390fa4e14349ad3bb48e7cbfc4b3f36b1a7",
+          "ac62c3775ea5848ce542073e7dcaaeba1d5c7a0ef8554375034d53055b74d64b",
+          "b1d79b023f4b7f6a02596c10606c4fbcd7cf49bce506284b126e337cd496266a",
+          "c53d0e0f881e212af79727b6ecf385b23cd6567c83c4a99d7526dea5f3a9fe33",
+          "f51866c69821667d146cd0997103e47f384e091539a3bf7170b4cf09484b90e7",
+          "ff20cf9295055bae10d5ad40df8203eaf559a263932c54b9be417f527c0e4370"
+        ]
+      },
+      {
+        "candidate_id": "b1a37fcc4d10f98022745627839bf78c64cf1891adcb9d4563f20b57d8d78cdc",
+        "reasons": [
+          "dominated"
+        ],
+        "evidence_refs": [
+          "0c14ded62a63a5f34a5bf0123ea7310d3add7197fa7ccafc7fc618bba75770e8",
+          "0df75aa72c8b79000dd4920209525e5ea2922717f3126c9763c84e68333a16bf",
+          "0e8868833a5beace0ebe39c0094f0aa7d0a744073c5cb7fa520b3f088e6a1d2e",
+          "27e7ae2438b34e6a5100c7dd12d8260f471cdfd754537aba7495b2aefee6a45c",
+          "2ab0fe3a6dfa5e4d4ad3f639b5d3f955bf1e6d1ce545e2297e3d26966226bf25",
+          "3d1cd0b1fd6c4f7b5d8828ac626e44e7c8d0f1c59e9f3c6fb4acea9eaefc36c5",
+          "3e190ad5e37e4bd900d263fae3d49924f8b188eb919ad8776e6dc25d9367e4f1",
+          "4334815318814ea1a040f3534c6530f02ae8ab53aeff8a3e1b197d94ac16773d",
+          "5903b693c64a72279c7c9f447498c0b79a351456d4a780b92301ce36cd8951e2",
+          "5f07f8fc6677efb596f0bf85b8e81bd461b3f2b026d9a7125764adfcca058623",
+          "690decb2c14d1cda4b05adb0ae70b935b6b23ecb7904541b13bce2194c750f63",
+          "6a514d19ce6bc7f720b2d6fe1e9f086e76374fb7d16cd2044b4ca11d0388cdb4",
+          "6e75874f7e5d97467f430ade813dd14ebe09a0454c4ecb27aab264a4a3428ce4",
+          "7522752128183f8ecbf49d40eb01b3a446fdfd3fa25fcdb8222106fe40e5b9cb",
+          "7759c8c91250efb0a7a04c3103f386183cf10b61bfabf366e4b122d9f9a426e0",
+          "79692c251cc35bd6ac37dc533c12e90513da818444801d76732e27418fabac42",
+          "7b5c88f80b43d10e13eb88cd6bd2050d79dec134c1ffcbc1da49bc5c5ed8f429",
+          "7d425de967ab8a132dbbcfe82cda8716f6c3a105502206ebbbace3ae2fb3b712",
+          "7edce6debc0ffe3118d2e927077c22799e65384b37ff1ceaf204d9d6055d5dd2",
+          "92c41e4a71a0b38aeae9ca7611fcb36df994abd629825841b501febae4a6eb06",
+          "9fbe49d45a6667d1d5bc46539534fa9a8dc1875f3d43e1114991b1ca0284429d",
+          "a4317692bfab945641990071c500edce4a15f7b957f917980b67268d1918571f",
+          "a83072a3338a6a8eff940df0c259e95e9ff936ff21b031b4e8673a6677637ced",
+          "adc0215100121ad0c217be1bf241c079b92a70b22c07d3865d7b37a6977630d8",
+          "bbd624e66f34cfb882c5168c47f080b779bc95ad20c3c4f7629f19dbae23abc6",
+          "bdf59a762a6314088704e3f83fb01ae74f1a860e2237e137a4e9309bafb5776b",
+          "cf9eae3fa878b5bd8d899f9c2943daa22bfb88e3f21d9ef0be4a8f538a72bb39",
+          "e9ff25be772f2e9d75af5a3c6d39dbb474118a2eb2e65ed59e6d68414a55b2d0",
+          "f00ea3848c5aba6c86114c16a1772d101e0b1de033cfa4f8c76de355a565016b",
+          "fe72b772b899bbd55a9d5bcd523b3012694b52a6a933ca14247924727adb4a07"
+        ]
+      }
+    ],
+    "evidence_refs": [
+      "06b7048cf99fa6ac673da55d6e191c9323d34ccf24e9e6c34ca73135ba61c87e",
+      "073ec65db9022eded6571e5e98420fd5a36724ced56e529daa2464734bde3eaf",
+      "0cf5d102d87732ae7e8dd5bfee71edad9234103a410c112700a1592dc93395d8",
+      "1039df1bea8acb26ed7c227a4c1e237bff418db0b864c94b5e21027c6ab7871d",
+      "12ac38789500e844aea27f138abb77f53b23d3dbd3d23443ac619e41d2aedf85",
+      "1738f6bc5147bcaeaec4b9679977f1c3adb08e2f33c6b4fb3dc9e24cd0792304",
+      "19bfe02c3aa22ebf2848e23b5efaf0ab0c7da936fabe93da098cc9b0aa9172a9",
+      "1b68a6804500983a88538645f4718ded8e3544ad6b5eb4346bdaee44120695a7",
+      "256992673e258642f3dd101ec37233ac5314e227fe4d7ded56fd105e4d1a0fb5",
+      "3104aa65444b3a9a6b35b972ce8cfb3ffdf8758a6132ed61f357088ffe952e9d",
+      "381813ea5648550cd143ca4e3fb3c214c62e43940550d413d225780c048ed31d",
+      "3b56968ea541750f94f07e10623b6632449a048ad22c268233377c29eae9fb0e",
+      "3ce7f4d1bb57c373dd8b2e5650d0684c9a924586c890f899ff74bd62406a1eec",
+      "4767704c9f7acd5b8af7a6dd915248c21f0e85d7c70f7fa791b7f2942e057a36",
+      "4b948b968f48b2c6d72791260c829e0f983d1be2b0080d36a225fc672aa921f0",
+      "518408b33c1bef4df223393e495504b19ee9b96447442c99a02bebaaf93e970c",
+      "542ba11a57249309354f277ab72f2785b25a6da0b519036d5a0211826b400582",
+      "5c26285688a90b1026ce33bf64942d175dbc4f9b14713a04e4b0881895b1a8ff",
+      "65b06a29a187d9565029100958c301a2b8942e2d7089aaaa91858f8f0609005e",
+      "69485b260e0ffd06d93187f4f732a1bf6b22e0614ec21f9b2cbf47826c3e249d",
+      "6a846dff370ab5c839b8699c46ad2019d1ea2d2626c4d5a924251327e10ca8fd",
+      "6b45006226ad7e98fe25dcbbfce163645104cef7a65ec46dc2614f2070829663",
+      "6dc565903421a5c2a97844d43eadeb92d8cadadd7a4d973f7fd44f2788d36d4e",
+      "73180a6699834b356c3b03b043efc5ed9d7a2adc7b1db33e434fc88c0c1770a1",
+      "756738432061e3bf9b82ea8a6e0dc24ad85ddbaae71feb334416bfd65dc8e37c",
+      "79637e9b488723c7c42dc69b75120230ee14c09ff11628c144e13fabd7fa1a69",
+      "7ae67cfcd4f4c28fec8e67f9cc49feecd67bb1e2f7e52e47ef36132ae1c5b4d6",
+      "7b31e1e134f71defabde3d3969c9f1af3c00011f0b4ee0cea7aea4bbfa42ebfa",
+      "7e4102a1d28888377c5855269acc0d7c274d458f1f74b81b4e18b9fda5d6f716",
+      "80489db8ef9fef22697204a3c87e8f2946d6ce79c7a7eb8930d637d845c80448",
+      "859b1ef15509986a37a2871495ff5b75b77d65c2b591d73214b1f546ad5475ef",
+      "863eb37fcf5aa8ec4af0957583f69aecd006153bd02db5a249c2a14291b7faae",
+      "97151b3526a40c243743c36e5e8617a13a3ace0f7ba72283bc6ded84a123849f",
+      "9a1952cc97a44f05b79e44c7cc59461a19cfffd793c6bebcb00e92f73c187aaf",
+      "a53d05912785bfa560ddb2d3a8477f62dd2370dacb827e54cbb38a243e99186f",
+      "a5a6eaac7558b7a4062d47a1c99b956ded309186530005a8aaed7f2c73aab478",
+      "a707cce3ff94c99bfdfa005241dc83455c036708c3c4c54e5c0d4774b10ba740",
+      "ac2ea23dc907dd52ef0e9c12574c729f66920b97e084dfb2a388361020eebd3e",
+      "ae2d3b0ad40e05da1e189070cce560808767baa8671482184f0433cd6d15a30d",
+      "ae896f798087e2023182fcb7ef7e2bc0f5eb7b6864ad1c6a6e30edeb0d3d4492",
+      "b79d13d3fdca28067ab63b304b1dae6c2dafb305a7ce85aea068ef8ab905748d",
+      "b98517894b14658bdcc1e2b3428ea5f20043e28aa50443cee73531d6123324b4",
+      "bc218c31352f72cc13a981f96579e9b4c326d9d9ea0d8b2ee7c4ee456eceb358",
+      "c491810e0f05746c750cb5035e3cb2b47b9f4fcc3999cb360b7cfd90ca9a3e1e",
+      "cd3f8797037e9b1be7d0a9c1071a66927c992b5d7dd9e67760bf5298eb2c1d8a",
+      "ce2fb2fa6295ea192a3a386e3225c823747b491eb08cd3e1f345c7fe1b55cd6f",
+      "d66a4f1e9256125fd22e735827314dcfd3b6e32db4ef4b24480a635fe3754c0a",
+      "e00986fcba5443c6985bb49c0a4ae29eccf995274ce7dbaa1ffc18f4f449d4c4",
+      "e286e38203bfec3c759cf074a68dc4750c6023620c4fb8ae01abbfb9f395fa6a",
+      "e32c72ca1604415110cafd5fb354b97d941e819ceebe49156175a5c87a1650b3",
+      "e43616b5d1363687a6fb64b099b2769ae3a9df0fc3cff6d6ccac8d69bd4cda2e",
+      "e7675c1c7f02783f7a03e2ab92e5f93fa9ed559921897f1ea63aea279daf913f",
+      "e85d338bde64b81afdba0180ebcd908566635d1cc3945af28430c6f853324c77",
+      "eb75d58cb3a6a308803731cf1769552e35854b740428d1bba39f718b2175f723",
+      "ebb1b6e6e90c7149ec7d02fb6512c4db5712e352ee20dd50c7861e11a90314f1",
+      "ed4e7c47c03105cf58f07f02d66a71bc22ac01e9a922c09a2c7535d0a8a756ab",
+      "ef85eef321655a2950ba9a43fa3c940868de0449f890117d7d1769f65b3609e8",
+      "f654eefb4f47a5204c1a0e29fe2766185a304b4965fff347923a0a5074e03dee",
+      "f786d17a9ad99381db8e25bc7f6d47bc366c2fcbd34a091b5bba316924c19c48",
+      "ff2706f7d1b3b95fc66a5099efdd59065973a93d1afed3cb8bceec07ab15fa43"
+    ],
+    "limitations": [
+      "advisory-only"
+    ]
+  },
+  "recommendation": "recommend",
+  "recommended_candidate_id": "cand-3-1-96a692fe2228",
+  "promotion": "not-performed",
+  "limitations": [
+    "advisory-only",
+    "development-evidence-only",
+    "requires-independent-held-out-evaluation"
+  ]
+}

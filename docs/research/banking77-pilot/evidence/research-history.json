@@ -1,0 +1,181 @@
+{
+  "items": [
+    {
+      "kind": "held-out",
+      "record_id": "banking77-holdout-001",
+      "project_id": "banking77-pilot",
+      "project_version": 1,
+      "status": "completed",
+      "created_at": "2026-12-06T22:30:42.151916Z",
+      "updated_at": "2026-12-06T22:31:41.503663Z",
+      "report_available": true,
+      "integrity": "verified",
+      "evidence": "measured-provider",
+      "outcome": "supported",
+      "diagnosis_outcome": null,
+      "split": "evaluation",
+      "dataset_origin": "public-labelled",
+      "dataset_source": {
+        "origin": "public-labelled",
+        "name": "BANKING77 (PolyAI)",
+        "source_url": "https://github.com/PolyAI-LDN/task-specific-datasets/tree/57ec275d8078af65b7731c2a98be812d844a6d6b/banking_data",
+        "revision": "57ec275d8078af65b7731c2a98be812d844a6d6b",
+        "license": "CC-BY-4.0",
+        "attribution": "BANKING77: Casanueva, I., Tem\u010dinas, T., Gerz, D., Henderson, M. and Vuli\u0107, I. (2020). Efficient Intent Detection with Dual Sentence Encoders. arXiv:2003.04807. PolyAI, CC BY 4.0. Six-class subset sampled and screened for this pilot; no case text was modified.",
+        "content_sha256": "d12d6e3bc4c3103966ae786dc435913c0c563dfa328f5a3646d0e62cfeeb474d",
+        "data_use": "Exploratory six-class intent-classification pilot. Cases were screened locally with a deterministic policy (no e-mail addresses, URLs, digit runs of 4 or more, or @ handles) and are sent only through AOLAB's protected runtime to the approved provider model. Held-out cases never reach the candidate generator.",
+        "provider_transmission": true
+      },
+      "suite": null,
+      "dataset": {
+        "identity": "banking77-held-out",
+        "revision": 1
+      },
+      "evaluator": {
+        "identity": "banking77-exact",
+        "revision": 1
+      },
+      "strategies": [
+        {
+          "strategy_id": "baseline",
+          "version": "v1",
+          "role": "baseline",
+          "provider_id": "mistral",
+          "model_id": "ministral-3b-2512"
+        },
+        {
+          "strategy_id": "cand-3-1-96a692fe2228",
+          "version": "research-candidate",
+          "role": "candidate",
+          "provider_id": "mistral",
+          "model_id": "ministral-3b-2512"
+        }
+      ],
+      "related_optimization_id": "banking77-opt-001",
+      "candidate_id": "cand-3-1-96a692fe2228",
+      "candidate_basis": null,
+      "held_out_status": null,
+      "requests": 120,
+      "model_calls": null,
+      "measured_cost_usd": "0.0033471",
+      "accounted_cost_usd": null,
+      "uncertain_usd": null,
+      "generation": null,
+      "baseline": {
+        "quality": 0.9166666666666666,
+        "reliability": 1.0,
+        "cost_usd": "0.0022225",
+        "latency_ms": 417.6148799999889,
+        "input_tokens": null,
+        "output_tokens": null,
+        "total_tokens": 22225,
+        "cases_planned": 60,
+        "cases_evaluated": 60
+      },
+      "candidate": {
+        "quality": 0.9166666666666666,
+        "reliability": 1.0,
+        "cost_usd": "0.0011246",
+        "latency_ms": 405.27107500092825,
+        "input_tokens": null,
+        "output_tokens": null,
+        "total_tokens": 11246,
+        "cases_planned": 60,
+        "cases_evaluated": 60
+      }
+    },
+    {
+      "kind": "optimization",
+      "record_id": "banking77-opt-001",
+      "project_id": "banking77-pilot",
+      "project_version": 1,
+      "status": "completed",
+      "created_at": "2026-12-06T22:19:46.334020Z",
+      "updated_at": "2026-12-06T22:20:50.461004Z",
+      "report_available": true,
+      "integrity": "verified",
+      "evidence": "measured-provider",
+      "outcome": "recommend",
+      "diagnosis_outcome": "recommended-held-out-reported",
+      "split": "development",
+      "dataset_origin": "public-labelled",
+      "dataset_source": {
+        "origin": "public-labelled",
+        "name": "BANKING77 (PolyAI)",
+        "source_url": "https://github.com/PolyAI-LDN/task-specific-datasets/tree/57ec275d8078af65b7731c2a98be812d844a6d6b/banking_data",
+        "revision": "57ec275d8078af65b7731c2a98be812d844a6d6b",
+        "license": "CC-BY-4.0",
+        "attribution": "BANKING77: Casanueva, I., Tem\u010dinas, T., Gerz, D., Henderson, M. and Vuli\u0107, I. (2020). Efficient Intent Detection with Dual Sentence Encoders. arXiv:2003.04807. PolyAI, CC BY 4.0. Six-class subset sampled and screened for this pilot; no case text was modified.",
+        "content_sha256": "b06e26ac675513959a63135f11b94ea7786ed02da65db93a5650d8838cbc664b",
+        "data_use": "Exploratory six-class intent-classification pilot. Cases were screened locally with a deterministic policy (no e-mail addresses, URLs, digit runs of 4 or more, or @ handles) and are sent only through AOLAB's protected runtime to the approved provider model. Held-out cases never reach the candidate generator.",
+        "provider_transmission": true
+      },
+      "suite": {
+        "identity": "managed-4ce6b255c78e37022f09a2021fd19c0b67b54c53",
+        "revision": 1
+      },
+      "dataset": {
+        "identity": "banking77-development",
+        "revision": 1
+      },
+      "evaluator": {
+        "identity": "banking77-exact",
+        "revision": 1
+      },
+      "strategies": [
+        {
+          "strategy_id": "baseline",
+          "version": "v1",
+          "role": "baseline",
+          "provider_id": "mistral",
+          "model_id": "ministral-3b-2512"
+        },
+        {
+          "strategy_id": "generator",
+          "version": "v1",
+          "role": "generator",
+          "provider_id": "mistral",
+          "model_id": "ministral-3b-2512"
+        }
+      ],
+      "related_optimization_id": null,
+      "candidate_id": "cand-3-1-96a692fe2228",
+      "candidate_basis": "recommended",
+      "held_out_status": "reported",
+      "requests": 123,
+      "model_calls": 123,
+      "measured_cost_usd": "0.0035731",
+      "accounted_cost_usd": "0.0035731",
+      "uncertain_usd": null,
+      "generation": {
+        "requests": 3,
+        "cost_usd": "0.0006901",
+        "input_tokens": 6017,
+        "output_tokens": 884,
+        "total_tokens": 6901
+      },
+      "baseline": {
+        "quality": 1.0,
+        "reliability": 1.0,
+        "cost_usd": "0.0011100",
+        "latency_ms": 372.8926033324872,
+        "input_tokens": 10800,
+        "output_tokens": 300,
+        "total_tokens": 11100,
+        "cases_planned": 30,
+        "cases_evaluated": 30
+      },
+      "candidate": {
+        "quality": 1.0,
+        "reliability": 1.0,
+        "cost_usd": "0.0005610",
+        "latency_ms": 429.32150666601956,
+        "input_tokens": 5310,
+        "output_tokens": 300,
+        "total_tokens": 5610,
+        "cases_planned": 30,
+        "cases_evaluated": 30
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+# Allow only files required to build the package and its API dependencies.
+**
+!pyproject.toml
+!README.md
+!LICENSE
+!NOTICE
+!ci/
+!ci/api-requirements.txt
+!src/
+!src/agent_optimizer_lab/
+!src/agent_optimizer_lab/**/*.py
+!src/agent_optimizer_lab/service/dashboard_assets/index.html
+!src/agent_optimizer_lab/service/dashboard_assets/styles.css
+!src/agent_optimizer_lab/service/dashboard_assets/app.js
+**/__pycache__/
+**/*.py[cod]
+**/.env*
+**/.aolab/
+**/secrets/
+**/credentials.json

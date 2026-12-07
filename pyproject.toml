@@ -1,0 +1,94 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-optimizer-lab"
+version = "0.1.0b1"
+description = "A provider-agnostic AI research and optimization platform. Measure. Optimize. Validate."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "Mustafa Doğruer" }]
+requires-python = ">=3.12"
+keywords = [
+    "agents",
+    "evaluation",
+    "harness",
+    "llm",
+    "optimization",
+    "prompt-optimization",
+]
+# The CI matrix exercises CPython 3.12, 3.13, and 3.14.
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+]
+dependencies = [
+    "pydantic>=2.12,<3",
+]
+
+[project.optional-dependencies]
+openai = ["openai>=1.66", "python-dotenv>=1.0"]
+anthropic = ["anthropic>=2.14,<3"]
+multi-provider = ["cryptography>=45,<51"]
+api = ["fastapi>=0.165,<1", "uvicorn>=0.55,<1"]
+mcp = ["mcp>=2.3,<3"]
+dev = [
+    "mypy>=1.13",
+    "pytest>=8.3",
+    "ruff>=0.8",
+    "openai>=1.66",
+    "anthropic>=2.14,<3",
+    "cryptography>=45,<51",
+    "python-dotenv>=1.0",
+    "fastapi>=0.165,<1",
+    "uvicorn>=0.55,<1",
+    "mcp>=2.3,<3",
+    "httpx>=0.29,<1",
+]
+
+[project.scripts]
+aolab = "agent_optimizer_lab.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+agent_optimizer_lab = ["service/dashboard_assets/*.html", "service/dashboard_assets/*.js", "service/dashboard_assets/*.css"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-m 'not historical'"
+markers = [
+    "historical: verify original ignored research evidence supplied by its custodian",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 88
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["agent_optimizer_lab"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unused_configs = true
+packages = ["agent_optimizer_lab"]
+mypy_path = "src"

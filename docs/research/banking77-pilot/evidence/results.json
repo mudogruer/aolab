@@ -1,0 +1,228 @@
+{
+  "development": {
+    "baseline": {
+      "arm": "baseline",
+      "accuracy": "30/30",
+      "accuracy_wilson_95": [
+        0.8864866068260312,
+        1.0
+      ],
+      "reliability": 1.0,
+      "per_class": {
+        "change_pin": "5/5",
+        "compromised_card": "5/5",
+        "lost_or_stolen_card": "5/5",
+        "lost_or_stolen_phone": "5/5",
+        "passcode_forgotten": "5/5",
+        "pin_blocked": "5/5"
+      },
+      "input_tokens": 10800,
+      "output_tokens": 300,
+      "total_tokens": 11100,
+      "cost_usd": "0.0011100",
+      "mean_latency_ms": 372.8926033324872
+    },
+    "candidates": [
+      {
+        "candidate_id": "cand-1-1-4d8e89f73491",
+        "operation": "compress-prompt",
+        "accepted": true,
+        "validation_reasons": [],
+        "eligibility_reasons": [
+          "lower-policy-priority"
+        ],
+        "system_prompt_characters": 780,
+        "development": {
+          "arm": "cand-1-1-4d8e89f73491",
+          "accuracy": "30/30",
+          "accuracy_wilson_95": [
+            0.8864866068260312,
+            1.0
+          ],
+          "reliability": 1.0,
+          "per_class": {
+            "change_pin": "5/5",
+            "compromised_card": "5/5",
+            "lost_or_stolen_card": "5/5",
+            "lost_or_stolen_phone": "5/5",
+            "passcode_forgotten": "5/5",
+            "pin_blocked": "5/5"
+          },
+          "input_tokens": 6180,
+          "output_tokens": 300,
+          "total_tokens": 6480,
+          "cost_usd": "0.0006480",
+          "mean_latency_ms": 376.60545999970054
+        }
+      },
+      {
+        "candidate_id": "cand-2-1-b1a37fcc4d10",
+        "operation": "compress-prompt",
+        "accepted": true,
+        "validation_reasons": [],
+        "eligibility_reasons": [
+          "dominated"
+        ],
+        "system_prompt_characters": 666,
+        "development": {
+          "arm": "cand-2-1-b1a37fcc4d10",
+          "accuracy": "30/30",
+          "accuracy_wilson_95": [
+            0.8864866068260312,
+            1.0
+          ],
+          "reliability": 1.0,
+          "per_class": {
+            "change_pin": "5/5",
+            "compromised_card": "5/5",
+            "lost_or_stolen_card": "5/5",
+            "lost_or_stolen_phone": "5/5",
+            "passcode_forgotten": "5/5",
+            "pin_blocked": "5/5"
+          },
+          "input_tokens": 5340,
+          "output_tokens": 300,
+          "total_tokens": 5640,
+          "cost_usd": "0.0005640",
+          "mean_latency_ms": 446.13818000022246
+        }
+      },
+      {
+        "candidate_id": "cand-3-1-96a692fe2228",
+        "operation": "compress-prompt",
+        "accepted": true,
+        "validation_reasons": [],
+        "eligibility_reasons": [],
+        "system_prompt_characters": 640,
+        "development": {
+          "arm": "cand-3-1-96a692fe2228",
+          "accuracy": "30/30",
+          "accuracy_wilson_95": [
+            0.8864866068260312,
+            1.0
+          ],
+          "reliability": 1.0,
+          "per_class": {
+            "change_pin": "5/5",
+            "compromised_card": "5/5",
+            "lost_or_stolen_card": "5/5",
+            "lost_or_stolen_phone": "5/5",
+            "passcode_forgotten": "5/5",
+            "pin_blocked": "5/5"
+          },
+          "input_tokens": 5310,
+          "output_tokens": 300,
+          "total_tokens": 5610,
+          "cost_usd": "0.0005610",
+          "mean_latency_ms": 429.32150666601956
+        }
+      }
+    ],
+    "recommendation": "recommend",
+    "recommended_candidate_id": "cand-3-1-96a692fe2228",
+    "stopping_reason": "iteration-limit",
+    "usage": {
+      "requests": 123,
+      "model_calls": 123,
+      "accounted_cost_usd": "0.0035731",
+      "remaining_requests": 0,
+      "remaining_model_calls": 0,
+      "remaining_cost_usd": "3.3964269"
+    }
+  },
+  "held_out": {
+    "baseline": {
+      "accuracy": "55/60",
+      "accuracy_wilson_95": [
+        0.8193105798166559,
+        0.9638795433982693
+      ],
+      "valid_outputs": "60/60",
+      "reliability": 1.0,
+      "per_class": {
+        "change_pin": "10/10",
+        "compromised_card": "8/10",
+        "lost_or_stolen_card": "10/10",
+        "lost_or_stolen_phone": "8/10",
+        "passcode_forgotten": "10/10",
+        "pin_blocked": "9/10"
+      },
+      "total_tokens": 22225,
+      "mean_total_tokens": 370.4166666666667,
+      "cost_usd": "0.0022225",
+      "mean_cost_usd": "0.00003704166666666666666666666667",
+      "latency_ms_median": 313.2567999928142,
+      "latency_ms_p95": 800.5511749957802,
+      "latency_ms_mean": 417.6148799999889,
+      "arm_report": {
+        "quality": 0.9166666666666666,
+        "reliability": 1.0,
+        "cost_usd": "0.0022225",
+        "latency_ms": 417.6148799999889,
+        "total_tokens": 22225,
+        "input_tokens": null,
+        "output_tokens": null
+      }
+    },
+    "candidate": {
+      "accuracy": "55/60",
+      "accuracy_wilson_95": [
+        0.8193105798166559,
+        0.9638795433982693
+      ],
+      "valid_outputs": "60/60",
+      "reliability": 1.0,
+      "per_class": {
+        "change_pin": "10/10",
+        "compromised_card": "8/10",
+        "lost_or_stolen_card": "10/10",
+        "lost_or_stolen_phone": "9/10",
+        "passcode_forgotten": "10/10",
+        "pin_blocked": "8/10"
+      },
+      "total_tokens": 11246,
+      "mean_total_tokens": 187.43333333333334,
+      "cost_usd": "0.0011246",
+      "mean_cost_usd": "0.00001874333333333333333333333333",
+      "latency_ms_median": 336.53154999774415,
+      "latency_ms_p95": 893.8306500014731,
+      "latency_ms_mean": 405.27107500092825,
+      "arm_report": {
+        "quality": 0.9166666666666666,
+        "reliability": 1.0,
+        "cost_usd": "0.0011246",
+        "latency_ms": 405.27107500092825,
+        "total_tokens": 11246,
+        "input_tokens": null,
+        "output_tokens": null
+      }
+    },
+    "paired": {
+      "pairs": 60,
+      "both_correct": 54,
+      "candidate_only_correct": 1,
+      "baseline_only_correct": 1,
+      "both_wrong": 4,
+      "difference": 0.0,
+      "newcombe_95": [
+        -0.0743164458789797,
+        0.0743164458789797
+      ],
+      "mcnemar_exact_p": 1.0,
+      "non_inferiority_margin": -0.05,
+      "non_inferior": false
+    },
+    "aolab": {
+      "outcome": "supported",
+      "reasons": [
+        "held-out-policy-improvement"
+      ],
+      "improvements": 1,
+      "regressions": 1,
+      "ties": 58,
+      "quality_delta": 0.0,
+      "independence": "first-use",
+      "evidence": "measured-provider"
+    }
+  }
+}

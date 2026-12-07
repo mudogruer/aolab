@@ -1,0 +1,67 @@
+x-runtime: &runtime
+  image: ${AOLAB_IMAGE:-aolab:local}
+  pull_policy: never
+  user: "10001:10001"
+  init: true
+  read_only: true
+  tmpfs:
+    - /tmp:rw,nosuid,nodev,noexec,size=16m,mode=1777
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  volumes:
+    - data:/data
+  restart: unless-stopped
+  mem_limit: 512m
+  cpus: 1.0
+  pids_limit: 64
+  logging:
+    driver: json-file
+    options:
+      max-size: 5m
+      max-file: "3"
+
+services:
+  api:
+    <<: *runtime
+    build:
+      context: .
+    ports:
+      - "127.0.0.1:${AOLAB_HTTP_PORT:-8080}:8000"
+    networks: [private]
+    stop_grace_period: 30s
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/ready', timeout=2).close()"
+      interval: 5s
+      timeout: 4s
+      start_period: 5s
+      retries: 6
+
+  worker:
+    <<: *runtime
+    command: ["--state", "/data/aolab.sqlite3", "work"]
+    network_mode: none
+    stop_grace_period: 75s
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import sqlite3; sqlite3.connect('file:/data/aolab.sqlite3?mode=ro', uri=True, timeout=2).execute('SELECT version FROM service_job_schema').fetchone()"
+      interval: 10s
+      timeout: 4s
+      start_period: 5s
+      retries: 3
+    depends_on:
+      api:
+        condition: service_healthy
+
+networks:
+  private:
+    internal: ${AOLAB_API_INTERNAL:-false}
+
+volumes:
+  data:

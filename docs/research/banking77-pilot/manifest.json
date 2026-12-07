@@ -1,0 +1,796 @@
+{
+  "source": {
+    "url": "https://github.com/PolyAI-LDN/task-specific-datasets/tree/57ec275d8078af65b7731c2a98be812d844a6d6b/banking_data",
+    "commit": "57ec275d8078af65b7731c2a98be812d844a6d6b",
+    "sha256": {
+      "train.csv": "b06e26ac675513959a63135f11b94ea7786ed02da65db93a5650d8838cbc664b",
+      "test.csv": "d12d6e3bc4c3103966ae786dc435913c0c563dfa328f5a3646d0e62cfeeb474d",
+      "categories.json": "53261da888122daf2d120d925458631d9619e15d82e56052e7a42e535ce32b63"
+    }
+  },
+  "labels": [
+    "change_pin",
+    "pin_blocked",
+    "passcode_forgotten",
+    "lost_or_stolen_card",
+    "compromised_card",
+    "lost_or_stolen_phone"
+  ],
+  "seed": 42,
+  "per_label": {
+    "development": 5,
+    "held-out": 10
+  },
+  "normalization": "casefold; non-word characters to spaces; collapse whitespace",
+  "screening": [
+    "email",
+    "url",
+    "digits-4-plus",
+    "handle"
+  ],
+  "counts": {
+    "test-screened-out": {
+      "email": 0,
+      "url": 0,
+      "digits-4-plus": 0,
+      "handle": 0
+    },
+    "test-deduplicated": {
+      "duplicates": 0,
+      "label-conflicts": 0
+    },
+    "train-screened-out": {
+      "email": 0,
+      "url": 0,
+      "digits-4-plus": 0,
+      "handle": 0
+    },
+    "train-deduplicated": {
+      "duplicates": 3,
+      "label-conflicts": 0
+    },
+    "train-removed-as-test-duplicates": {
+      "rows": 3
+    },
+    "eligible": {
+      "development:change_pin": 120,
+      "development:pin_blocked": 113,
+      "development:passcode_forgotten": 104,
+      "development:lost_or_stolen_card": 82,
+      "development:compromised_card": 85,
+      "development:lost_or_stolen_phone": 121,
+      "held-out:change_pin": 40,
+      "held-out:pin_blocked": 40,
+      "held-out:passcode_forgotten": 40,
+      "held-out:lost_or_stolen_card": 40,
+      "held-out:compromised_card": 40,
+      "held-out:lost_or_stolen_phone": 40
+    },
+    "dataset-file-sha256": {
+      "development.json": "f635953b1dafd55fa8ad5e30e3d34be0a1275708d5b944cc4ffbc0d76e44e9c2",
+      "held-out.json": "dbd294d2b705d4ed18963112ca173c07852729726da3fb93b9f0f4eb364016ec"
+    }
+  },
+  "cases": [
+    {
+      "case_id": "dev-01",
+      "split": "development",
+      "label": "change_pin",
+      "source_file": "train.csv",
+      "source_row": 6887,
+      "text_sha256": "df31117bbe4c6a0f7c3d032e53524ad2390437744073baebdeabc853eb1ed5b9"
+    },
+    {
+      "case_id": "dev-02",
+      "split": "development",
+      "label": "compromised_card",
+      "source_file": "train.csv",
+      "source_row": 4525,
+      "text_sha256": "c5a1796853dfecbaab57b003c686ae92827b9be93b765eb4b805bd3db3eafb99"
+    },
+    {
+      "case_id": "dev-03",
+      "split": "development",
+      "label": "passcode_forgotten",
+      "source_file": "train.csv",
+      "source_row": 4884,
+      "text_sha256": "bd57561477f3129926cc9744330f868fe5d1ccd2dd7db944c872b2bfd067b423"
+    },
+    {
+      "case_id": "dev-04",
+      "split": "development",
+      "label": "lost_or_stolen_phone",
+      "source_file": "train.csv",
+      "source_row": 5341,
+      "text_sha256": "a373e156b2b444a22d12fa4a7baf02fffce1cf2da071e79e510ad771fd561207"
+    },
+    {
+      "case_id": "dev-05",
+      "split": "development",
+      "label": "lost_or_stolen_card",
+      "source_file": "train.csv",
+      "source_row": 1503,
+      "text_sha256": "a765785f45807a5b025ed70cd53397238b07454b0b6b1769d4f72026c054cf32"
+    },
+    {
+      "case_id": "dev-06",
+      "split": "development",
+      "label": "lost_or_stolen_card",
+      "source_file": "train.csv",
+      "source_row": 1530,
+      "text_sha256": "d1c72b3a531aef83a009d2167b618cd56f3715e6644134055c8bee9b398cfa77"
+    },
+    {
+      "case_id": "dev-07",
+      "split": "development",
+      "label": "lost_or_stolen_card",
+      "source_file": "train.csv",
+      "source_row": 1480,
+      "text_sha256": "4e73fc95b5339c88178ef8ca99f430156bbd0d5bac6d0b6eaff1b3212cc5ce56"
+    },
+    {
+      "case_id": "dev-08",
+      "split": "development",
+      "label": "compromised_card",
+      "source_file": "train.csv",
+      "source_row": 4532,
+      "text_sha256": "de6ea316893345cecc44051fb27d0a8ea80003a4852b272aa3f2350c365de6ed"
+    },
+    {
+      "case_id": "dev-09",
+      "split": "development",
+      "label": "lost_or_stolen_phone",
+      "source_file": "train.csv",
+      "source_row": 5343,
+      "text_sha256": "2ebc63cc84aa55feb59f11692adb4e7ee549c036f686368cb55739de2fab6b82"
+    },
+    {
+      "case_id": "dev-10",
+      "split": "development",
+      "label": "pin_blocked",
+      "source_file": "train.csv",
+      "source_row": 1681,
+      "text_sha256": "a086c264148330257f50e229800a95d26aeed0b736f116f90bfb2e6181e39c5c"
+    },
+    {
+      "case_id": "dev-11",
+      "split": "development",
+      "label": "passcode_forgotten",
+      "source_file": "train.csv",
+      "source_row": 4909,
+      "text_sha256": "0e94744ee6b0a491c20fa6ffc76ae870d5f0218dd571b217ef62c910757e1ea9"
+    },
+    {
+      "case_id": "dev-12",
+      "split": "development",
+      "label": "compromised_card",
+      "source_file": "train.csv",
+      "source_row": 4463,
+      "text_sha256": "80a1452511f3abc694087c56aedfaeeb4102c9e26d4a320c7f452527bad78687"
+    },
+    {
+      "case_id": "dev-13",
+      "split": "development",
+      "label": "lost_or_stolen_phone",
+      "source_file": "train.csv",
+      "source_row": 5335,
+      "text_sha256": "d4d97e8d139a633cf957e8827e4329b5ab728a16fb96c764928684bdff9a76b9"
+    },
+    {
+      "case_id": "dev-14",
+      "split": "development",
+      "label": "lost_or_stolen_card",
+      "source_file": "train.csv",
+      "source_row": 1479,
+      "text_sha256": "4f756f31df604b96d304ec48130f40605cf51011ed5b3b76030e28b6140ec687"
+    },
+    {
+      "case_id": "dev-15",
+      "split": "development",
+      "label": "change_pin",
+      "source_file": "train.csv",
+      "source_row": 6898,
+      "text_sha256": "797838cfe8b0eeaaabdbc84221b8e1c9e02f68fec49f3c92b77c19c634c91aa3"
+    },
+    {
+      "case_id": "dev-16",
+      "split": "development",
+      "label": "change_pin",
+      "source_file": "train.csv",
+      "source_row": 6979,
+      "text_sha256": "b0c8700d04943a346f8d334fb48653c491db9e19e0eb7949c97e4705ea7afeaa"
+    },
+    {
+      "case_id": "dev-17",
+      "split": "development",
+      "label": "compromised_card",
+      "source_file": "train.csv",
+      "source_row": 4490,
+      "text_sha256": "ebb8746a152d6a1a5c88051ee4d96b6c8d9f4af0391cb11983a3d6d518856066"
+    },
+    {
+      "case_id": "dev-18",
+      "split": "development",
+      "label": "pin_blocked",
+      "source_file": "train.csv",
+      "source_row": 1696,
+      "text_sha256": "2cc5bfbf537b9b6da2ab025afa53addc4fa3091b2838e7e1ab3805aa1a044e04"
+    },
+    {
+      "case_id": "dev-19",
+      "split": "development",
+      "label": "change_pin",
+      "source_file": "train.csv",
+      "source_row": 6919,
+      "text_sha256": "9edb51c693dcef37662c3ac4fcd254f4a0836c3f7a45cf3e73d0d1057ebb0f7e"
+    },
+    {
+      "case_id": "dev-20",
+      "split": "development",
+      "label": "lost_or_stolen_phone",
+      "source_file": "train.csv",
+      "source_row": 5277,
+      "text_sha256": "e5363d30f6fe2325d914fbb451b5d4819dae5945ef6ecd32c995fbd03dff7429"
+    },
+    {
+      "case_id": "dev-21",
+      "split": "development",
+      "label": "passcode_forgotten",
+      "source_file": "train.csv",
+      "source_row": 4901,
+      "text_sha256": "9b669c567d3ae66e2ae98ee4362589176c1e2b3af99f2d684e2f598f8902191d"
+    },
+    {
+      "case_id": "dev-22",
+      "split": "development",
+      "label": "lost_or_stolen_phone",
+      "source_file": "train.csv",
+      "source_row": 5321,
+      "text_sha256": "e0118d9669d1d38dd5fe0bc196b096859e05e493ef5977d3c9fb1a846b5084a4"
+    },
+    {
+      "case_id": "dev-23",
+      "split": "development",
+      "label": "compromised_card",
+      "source_file": "train.csv",
+      "source_row": 4538,
+      "text_sha256": "995477cb56b081e0849e4efa15dc50a8391e86ce5aa0d8684df8dbbd1c6dd1a7"
+    },
+    {
+      "case_id": "dev-24",
+      "split": "development",
+      "label": "pin_blocked",
+      "source_file": "train.csv",
+      "source_row": 1699,
+      "text_sha256": "4492000a4a37b50fa2b2bfa598a2a13870dc81d40c65b59fb61ebda297a9b839"
+    },
+    {
+      "case_id": "dev-25",
+      "split": "development",
+      "label": "change_pin",
+      "source_file": "train.csv",
+      "source_row": 6965,
+      "text_sha256": "f45b560b496f6071b7f3996680b9907a92750eeb50156d7c3d8a46e5a7a21cfa"
+    },
+    {
+      "case_id": "dev-26",
+      "split": "development",
+      "label": "pin_blocked",
+      "source_file": "train.csv",
+      "source_row": 1764,
+      "text_sha256": "b18553b2f0d38253c8cdadb326bb471a82ba2e5e06dd3d2da78103f7208475e2"
+    },
+    {
+      "case_id": "dev-27",
+      "split": "development",
+      "label": "lost_or_stolen_card",
+      "source_file": "train.csv",
+      "source_row": 1487,
+      "text_sha256": "fd4db2778bfd600f74e35f842a5c7d9825d475c76692d651b66b022271f8794d"
+    },
+    {
+      "case_id": "dev-28",
+      "split": "development",
+      "label": "passcode_forgotten",
+      "source_file": "train.csv",
+      "source_row": 4890,
+      "text_sha256": "49d3a3fa6c5dfbde2371df7a18fdb70d06317c069af8af9eeebef128b9dce0ed"
+    },
+    {
+      "case_id": "dev-29",
+      "split": "development",
+      "label": "pin_blocked",
+      "source_file": "train.csv",
+      "source_row": 1685,
+      "text_sha256": "61a60895e1e79671e3c5863862247bfd4112cd30b4d1e7042c539da438c72bdc"
+    },
+    {
+      "case_id": "dev-30",
+      "split": "development",
+      "label": "passcode_forgotten",
+      "source_file": "train.csv",
+      "source_row": 4826,
+      "text_sha256": "9b73e225d02a9ae6cdb5c68c98ba253e790c92b1a45e098ea06a9cc560c98dc2"
+    },
+    {
+      "case_id": "ho-01",
+      "split": "evaluation",
+      "label": "change_pin",
+      "source_file": "test.csv",
+      "source_row": 2139,
+      "text_sha256": "ff63a784f0cce34f23dd142ba41aee248a0174d3e4d4d79f7c4ab9abe31cfbc0"
+    },
+    {
+      "case_id": "ho-02",
+      "split": "evaluation",
+      "label": "lost_or_stolen_card",
+      "source_file": "test.csv",
+      "source_row": 478,
+      "text_sha256": "3bc5bedc58942313c42ba77d44b6fb42700d37e8827f0152dc1ae0d434ef0a7f"
+    },
+    {
+      "case_id": "ho-03",
+      "split": "evaluation",
+      "label": "pin_blocked",
+      "source_file": "test.csv",
+      "source_row": 544,
+      "text_sha256": "60ca339a6a76fae80966dc6018d30ff7141700cee4f705b27a23f0ebc50bb08d"
+    },
+    {
+      "case_id": "ho-04",
+      "split": "evaluation",
+      "label": "lost_or_stolen_card",
+      "source_file": "test.csv",
+      "source_row": 461,
+      "text_sha256": "c04c2829387b6c6acaf0a705972f68a3047d98835ad06505054077bba3e75b54"
+    },
+    {
+      "case_id": "ho-05",
+      "split": "evaluation",
+      "label": "pin_blocked",
+      "source_file": "test.csv",
+      "source_row": 538,
+      "text_sha256": "db75aa2547f36bde5e575c2de2f2f4ac9c8956b34adac8bd0f984abd0a951cf6"
+    },
+    {
+      "case_id": "ho-06",
+      "split": "evaluation",
+      "label": "lost_or_stolen_card",
+      "source_file": "test.csv",
+      "source_row": 475,
+      "text_sha256": "44563b4f8aa2c72d578fb2ee3a4ed604d8a486d53ab14eef7a8c1e0a9b0558b2"
+    },
+    {
+      "case_id": "ho-07",
+      "split": "evaluation",
+      "label": "lost_or_stolen_phone",
+      "source_file": "test.csv",
+      "source_row": 1676,
+      "text_sha256": "63a40a81f1ace6e71e9f962476f7751b0727e6af068217f5dfafd83e3cc0f5ee"
+    },
+    {
+      "case_id": "ho-08",
+      "split": "evaluation",
+      "label": "compromised_card",
+      "source_file": "test.csv",
+      "source_row": 1437,
+      "text_sha256": "f057b16ba7ebe169b29de7e4aa0faa0b4e957988d3f4eb2f2f95b5723a55b5a2"
+    },
+    {
+      "case_id": "ho-09",
+      "split": "evaluation",
+      "label": "passcode_forgotten",
+      "source_file": "test.csv",
+      "source_row": 1550,
+      "text_sha256": "c1fe2d9af21664e84e05e2eb470c0f9ee6702ba04fbd7a64b472eac90a69affc"
+    },
+    {
+      "case_id": "ho-10",
+      "split": "evaluation",
+      "label": "pin_blocked",
+      "source_file": "test.csv",
+      "source_row": 559,
+      "text_sha256": "dfcb15fbd116a0b6390d059dbf544c70d244b8d5d372e12b4557fcfbbe3a7933"
+    },
+    {
+      "case_id": "ho-11",
+      "split": "evaluation",
+      "label": "passcode_forgotten",
+      "source_file": "test.csv",
+      "source_row": 1560,
+      "text_sha256": "f2ec717bb379a1827b143f64852d1eae32a42d969aac3f02cfafcfd28aa261b7"
+    },
+    {
+      "case_id": "ho-12",
+      "split": "evaluation",
+      "label": "compromised_card",
+      "source_file": "test.csv",
+      "source_row": 1421,
+      "text_sha256": "28a3b7b1e21d8ccc8bc8eb3a3734e6721858476c4a2a000824a4308af41efd52"
+    },
+    {
+      "case_id": "ho-13",
+      "split": "evaluation",
+      "label": "passcode_forgotten",
+      "source_file": "test.csv",
+      "source_row": 1558,
+      "text_sha256": "21312c1e69a4ed77d97cf24053d45528a79a8aeb880fd0b74b1767da23bf9cdd"
+    },
+    {
+      "case_id": "ho-14",
+      "split": "evaluation",
+      "label": "change_pin",
+      "source_file": "test.csv",
+      "source_row": 2144,
+      "text_sha256": "20368e7caf3c7e0ada71b88df2a2672308a12ead3309463056dc45c660879a10"
+    },
+    {
+      "case_id": "ho-15",
+      "split": "evaluation",
+      "label": "pin_blocked",
+      "source_file": "test.csv",
+      "source_row": 545,
+      "text_sha256": "8a139923759fc9175cb019162e685c1a34bda362c793f4614e0cd6ee6e433f76"
+    },
+    {
+      "case_id": "ho-16",
+      "split": "evaluation",
+      "label": "pin_blocked",
+      "source_file": "test.csv",
+      "source_row": 527,
+      "text_sha256": "062f208fe593b81268d3fb1b6d4d4e50694bba303479c82527ead4b92c7ade11"
+    },
+    {
+      "case_id": "ho-17",
+      "split": "evaluation",
+      "label": "compromised_card",
+      "source_file": "test.csv",
+      "source_row": 1430,
+      "text_sha256": "16895348f8b4938a6587ce76a65d27bb70afdca7a4dacef7bd2591a965482c70"
+    },
+    {
+      "case_id": "ho-18",
+      "split": "evaluation",
+      "label": "change_pin",
+      "source_file": "test.csv",
+      "source_row": 2123,
+      "text_sha256": "d9073cf9255e95613676f8d0ea78c8647cfe141cc36b6e8a9bf757143efcf190"
+    },
+    {
+      "case_id": "ho-19",
+      "split": "evaluation",
+      "label": "passcode_forgotten",
+      "source_file": "test.csv",
+      "source_row": 1531,
+      "text_sha256": "1c634618d7ef5295af6eb796ea4ee10d7f34b847d51e8737bab24ffd0ee5a5d8"
+    },
+    {
+      "case_id": "ho-20",
+      "split": "evaluation",
+      "label": "lost_or_stolen_phone",
+      "source_file": "test.csv",
+      "source_row": 1657,
+      "text_sha256": "e563fff5a11aa8b8e85250710b350bff2756f2631326e7cb798c1c07d32afde9"
+    },
+    {
+      "case_id": "ho-21",
+      "split": "evaluation",
+      "label": "passcode_forgotten",
+      "source_file": "test.csv",
+      "source_row": 1538,
+      "text_sha256": "8405af70adb4fbea656f7ef229b6c4452d53e94d5b9f1d662d23f527d17a21b9"
+    },
+    {
+      "case_id": "ho-22",
+      "split": "evaluation",
+      "label": "lost_or_stolen_phone",
+      "source_file": "test.csv",
+      "source_row": 1664,
+      "text_sha256": "d7d28e42a910aa7a319d7cd2c94f8ec6a93e62e5a6eea6cd4472a5fd27853086"
+    },
+    {
+      "case_id": "ho-23",
+      "split": "evaluation",
+      "label": "compromised_card",
+      "source_file": "test.csv",
+      "source_row": 1432,
+      "text_sha256": "87399710a025bba348118004a9f9c7d2c187abc1bd23431960899b57f54113ed"
+    },
+    {
+      "case_id": "ho-24",
+      "split": "evaluation",
+      "label": "lost_or_stolen_card",
+      "source_file": "test.csv",
+      "source_row": 476,
+      "text_sha256": "b300ec8d8c41330c09e6f1d102d8d22b71439099df9c14e91d84650d785fd9d6"
+    },
+    {
+      "case_id": "ho-25",
+      "split": "evaluation",
+      "label": "lost_or_stolen_phone",
+      "source_file": "test.csv",
+      "source_row": 1675,
+      "text_sha256": "086b28b159fbdb90218cc7fac21d698f2fac4b8368ae4d54fb7525b1d3c798f6"
+    },
+    {
+      "case_id": "ho-26",
+      "split": "evaluation",
+      "label": "change_pin",
+      "source_file": "test.csv",
+      "source_row": 2159,
+      "text_sha256": "ba210d2e45a199a598aa3009bdcc6c8c642105cf33789c31be3c300c65162572"
+    },
+    {
+      "case_id": "ho-27",
+      "split": "evaluation",
+      "label": "lost_or_stolen_phone",
+      "source_file": "test.csv",
+      "source_row": 1677,
+      "text_sha256": "fd7b05a0a8f14de1a645d9c9a6e92728db253645d038b3161ca23a14861a98a5"
+    },
+    {
+      "case_id": "ho-28",
+      "split": "evaluation",
+      "label": "passcode_forgotten",
+      "source_file": "test.csv",
+      "source_row": 1555,
+      "text_sha256": "a57896852e8ca495870246993cabc15a18c67552da2b2cded5405f4ce0a60799"
+    },
+    {
+      "case_id": "ho-29",
+      "split": "evaluation",
+      "label": "compromised_card",
+      "source_file": "test.csv",
+      "source_row": 1405,
+      "text_sha256": "8b7c61dab1760c89aeb96eeafcc956f85862610781b62b7ab2b3bb0e55809fdd"
+    },
+    {
+      "case_id": "ho-30",
+      "split": "evaluation",
+      "label": "pin_blocked",
+      "source_file": "test.csv",
+      "source_row": 550,
+      "text_sha256": "c232e20bfec6f546d6f18bb25929894af905fb468e89cfe42d422d5f7a2288eb"
+    },
+    {
+      "case_id": "ho-31",
+      "split": "evaluation",
+      "label": "lost_or_stolen_phone",
+      "source_file": "test.csv",
+      "source_row": 1649,
+      "text_sha256": "df3e28985ef8323823bcc82e8d7e718310502bb21934bd0a24969efef702c9a6"
+    },
+    {
+      "case_id": "ho-32",
+      "split": "evaluation",
+      "label": "lost_or_stolen_phone",
+      "source_file": "test.csv",
+      "source_row": 1655,
+      "text_sha256": "83c41b775c20e050b7b9065ec64d6f4bb5304b100e67c4427eaa7a904befd655"
+    },
+    {
+      "case_id": "ho-33",
+      "split": "evaluation",
+      "label": "pin_blocked",
+      "source_file": "test.csv",
+      "source_row": 543,
+      "text_sha256": "24d63aa013f62aa19a9bed760aec7898d16cb1e949238d340e344d89c5e3800c"
+    },
+    {
+      "case_id": "ho-34",
+      "split": "evaluation",
+      "label": "lost_or_stolen_card",
+      "source_file": "test.csv",
+      "source_row": 466,
+      "text_sha256": "a3b50b6a40af971c29a265bf8f0bfe66f0aaf42098bab60041a140ebcf6a261a"
+    },
+    {
+      "case_id": "ho-35",
+      "split": "evaluation",
+      "label": "passcode_forgotten",
+      "source_file": "test.csv",
+      "source_row": 1525,
+      "text_sha256": "4a9e98bc67160b6c2a6bf059fd0e0aa7bd5ae0b5f672532ecca340ba8f35e94e"
+    },
+    {
+      "case_id": "ho-36",
+      "split": "evaluation",
+      "label": "pin_blocked",
+      "source_file": "test.csv",
+      "source_row": 555,
+      "text_sha256": "8b92849dfaaeb1314b8ae21ce60764aa8cd724a202b8e10a1b1ec7f9ea5d74fc"
+    },
+    {
+      "case_id": "ho-37",
+      "split": "evaluation",
+      "label": "lost_or_stolen_card",
+      "source_file": "test.csv",
+      "source_row": 479,
+      "text_sha256": "2f864d9f67c5f24ef02dba3ccd77b016eaa03641d129ec25f4bf7e865d45fc6b"
+    },
+    {
+      "case_id": "ho-38",
+      "split": "evaluation",
+      "label": "lost_or_stolen_phone",
+      "source_file": "test.csv",
+      "source_row": 1668,
+      "text_sha256": "2569c4729b621e7d2aed073da17cecf3d958950ecceed2e9865158fc42b01217"
+    },
+    {
+      "case_id": "ho-39",
+      "split": "evaluation",
+      "label": "change_pin",
+      "source_file": "test.csv",
+      "source_row": 2156,
+      "text_sha256": "eaa2b1993d1272cf271eeb13d8c156cac146ed25bc6dac8b0a3896510dfb58a5"
+    },
+    {
+      "case_id": "ho-40",
+      "split": "evaluation",
+      "label": "lost_or_stolen_card",
+      "source_file": "test.csv",
+      "source_row": 443,
+      "text_sha256": "8a516d7c50594c3c519e1a5d8666f4f047081948431fcf4a6f9dacdc6dde4c6c"
+    },
+    {
+      "case_id": "ho-41",
+      "split": "evaluation",
+      "label": "pin_blocked",
+      "source_file": "test.csv",
+      "source_row": 531,
+      "text_sha256": "42d1faf71d5e96962ebed67d18da7554df6ce5688f9818d0efe982938c60bc81"
+    },
+    {
+      "case_id": "ho-42",
+      "split": "evaluation",
+      "label": "lost_or_stolen_card",
+      "source_file": "test.csv",
+      "source_row": 444,
+      "text_sha256": "a2a9ebce2acae72f3f7bc4b324c4505cec948fbd30123bd06ac4811aaded335e"
+    },
+    {
+      "case_id": "ho-43",
+      "split": "evaluation",
+      "label": "passcode_forgotten",
+      "source_file": "test.csv",
+      "source_row": 1554,
+      "text_sha256": "7a50faa38c38a11c7cb1504dc42accb6241a1350e605a616be17f1f626e3f03a"
+    },
+    {
+      "case_id": "ho-44",
+      "split": "evaluation",
+      "label": "compromised_card",
+      "source_file": "test.csv",
+      "source_row": 1410,
+      "text_sha256": "3cac8d12ca7b4afdb7ab70f34dfe08437bcfadd7d74d18013ba1efa0fa85f6df"
+    },
+    {
+      "case_id": "ho-45",
+      "split": "evaluation",
+      "label": "compromised_card",
+      "source_file": "test.csv",
+      "source_row": 1426,
+      "text_sha256": "6e8d9b0b74ad67e997513fc999fc7edcd88845f3a2fcd085bfded0a31e3e9c73"
+    },
+    {
+      "case_id": "ho-46",
+      "split": "evaluation",
+      "label": "passcode_forgotten",
+      "source_file": "test.csv",
+      "source_row": 1536,
+      "text_sha256": "d547492d3ce286d046a38ea7634e2c9e032383836b44bb92842dc802c62b7396"
+    },
+    {
+      "case_id": "ho-47",
+      "split": "evaluation",
+      "label": "change_pin",
+      "source_file": "test.csv",
+      "source_row": 2133,
+      "text_sha256": "f8f35842032f14b86c6ab4508de676fde357ab405f0061d13e9870b23f1d5fb1"
+    },
+    {
+      "case_id": "ho-48",
+      "split": "evaluation",
+      "label": "lost_or_stolen_card",
+      "source_file": "test.csv",
+      "source_row": 458,
+      "text_sha256": "7d506fd99b4ba325d011c746cc91bb6eff64bcccf4d88ce610451a5cc40b4932"
+    },
+    {
+      "case_id": "ho-49",
+      "split": "evaluation",
+      "label": "passcode_forgotten",
+      "source_file": "test.csv",
+      "source_row": 1545,
+      "text_sha256": "2c66d3dd7739660af4b6cbc843a80943204fa6416a333db9702b34ca865e5067"
+    },
+    {
+      "case_id": "ho-50",
+      "split": "evaluation",
+      "label": "compromised_card",
+      "source_file": "test.csv",
+      "source_row": 1440,
+      "text_sha256": "fc9a835ef2eef59612d682f1056d56f8b13fa66c38ca81592b82a31f02946a12"
+    },
+    {
+      "case_id": "ho-51",
+      "split": "evaluation",
+      "label": "lost_or_stolen_phone",
+      "source_file": "test.csv",
+      "source_row": 1656,
+      "text_sha256": "1b537b55ba50dde02256e5588788a313be25f90d5ae9fd91508257ef9ce86667"
+    },
+    {
+      "case_id": "ho-52",
+      "split": "evaluation",
+      "label": "pin_blocked",
+      "source_file": "test.csv",
+      "source_row": 535,
+      "text_sha256": "8da47ce5a9f876b591603190700c99acd745d5f5e07764ce47d8cc38b109a4d7"
+    },
+    {
+      "case_id": "ho-53",
+      "split": "evaluation",
+      "label": "compromised_card",
+      "source_file": "test.csv",
+      "source_row": 1414,
+      "text_sha256": "02aa1d3156c646044d1e3591e6efc08638dd579eee24295fa0cf2784b12910ba"
+    },
+    {
+      "case_id": "ho-54",
+      "split": "evaluation",
+      "label": "change_pin",
+      "source_file": "test.csv",
+      "source_row": 2154,
+      "text_sha256": "df0c17d00b17470584cc92b44827460bc7b86ea964fc2e81233f251ab2ffc7ed"
+    },
+    {
+      "case_id": "ho-55",
+      "split": "evaluation",
+      "label": "change_pin",
+      "source_file": "test.csv",
+      "source_row": 2135,
+      "text_sha256": "bdc37a50c974578fc53846168f7b8d571b033a1625f1b24bb7ef11f93bc8a140"
+    },
+    {
+      "case_id": "ho-56",
+      "split": "evaluation",
+      "label": "lost_or_stolen_phone",
+      "source_file": "test.csv",
+      "source_row": 1666,
+      "text_sha256": "547bf8efc17e570e209265c0142bd07c2062e1ec932fa44e2c73e97fdf2acf0e"
+    },
+    {
+      "case_id": "ho-57",
+      "split": "evaluation",
+      "label": "change_pin",
+      "source_file": "test.csv",
+      "source_row": 2157,
+      "text_sha256": "e94c3635b603eb58c4296516f593d54884a60c8310d2a54697629f686cddde24"
+    },
+    {
+      "case_id": "ho-58",
+      "split": "evaluation",
+      "label": "compromised_card",
+      "source_file": "test.csv",
+      "source_row": 1417,
+      "text_sha256": "c2429a38ad28a75fd72fd52cc6bbed4afb0e9ecb6f00ac5839e77204fbcf61ba"
+    },
+    {
+      "case_id": "ho-59",
+      "split": "evaluation",
+      "label": "change_pin",
+      "source_file": "test.csv",
+      "source_row": 2125,
+      "text_sha256": "f7b1f38d8e1a4e6359f7a7517196cee40a6a9f62a5efc368d908242e1852fbbe"
+    },
+    {
+      "case_id": "ho-60",
+      "split": "evaluation",
+      "label": "lost_or_stolen_card",
+      "source_file": "test.csv",
+      "source_row": 455,
+      "text_sha256": "ed3b54f086b710f931987e6eccc3cb9c4b540007956171299e8e7491a33710e3"
+    }
+  ]
+}

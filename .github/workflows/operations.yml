@@ -1,0 +1,100 @@
+name: Operational verification
+
+# Docker, managed CLI lifecycle and package checks on disposable runners.
+# Fictional data and keys only; no provider credential and no provider call.
+on:
+  pull_request:
+    paths:
+      - 'Dockerfile'
+      - 'compose*.yaml'
+      - 'ci/**'
+      - 'src/**'
+      - 'pyproject.toml'
+      - '.github/workflows/operations.yml'
+      - 'LICENSE'
+      - 'NOTICE'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  docker:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      AOLAB_TEST_ISOLATION: '1'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Install the host-side client
+        run: |
+          python -m pip install --disable-pip-version-check --no-input --require-hashes -r ci/api-requirements.txt
+          python -m pip install --disable-pip-version-check --no-input --no-build-isolation --no-deps .
+          python -m pip check
+      - run: docker version && docker compose version
+      - run: bash ci/docker_verification.sh
+
+  linux-cli:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      AOLAB_TEST_ISOLATION: '1'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.14'
+      - name: Install
+        run: |
+          python -m pip install --disable-pip-version-check --no-input -r ci/requirements.txt
+          python -m pip install --disable-pip-version-check --no-input --no-build-isolation --no-deps .
+          python -m pip check
+      - run: python ci/linux_cli_verification.py
+
+  package:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.14'
+      - name: Build the wheel and check its license metadata
+        shell: bash
+        run: |
+          python -m pip install --disable-pip-version-check --no-input -r ci/requirements.txt
+          python -m pip wheel --disable-pip-version-check --no-input --no-deps --no-build-isolation -w dist .
+          python - <<'PY'
+          import glob, zipfile
+          wheel = zipfile.ZipFile(glob.glob("dist/*.whl")[0])
+          names = wheel.namelist()
+          metadata = wheel.read(next(n for n in names if n.endswith(".dist-info/METADATA"))).decode()
+          assert "License-Expression: Apache-2.0" in metadata, metadata
+          for name in ("LICENSE", "NOTICE"):
+              assert f"License-File: {name}" in metadata, name
+              assert any(n.endswith(f".dist-info/licenses/{name}") for n in names), name
+          assert any(n.endswith("dashboard_assets/app.js") for n in names)
+          print("wheel metadata verified")
+          PY
+      - name: Install the wheel in a fresh environment
+        shell: bash
+        run: |
+          python -m venv fresh
+          if [ "$RUNNER_OS" = Windows ]; then bin=fresh/Scripts; else bin=fresh/bin; fi
+          wheel=$(ls dist/*.whl)
+          "$bin/python" -m pip install --disable-pip-version-check --no-input "$wheel[api,multi-provider]"
+          "$bin/python" -m pip check
+          "$bin/aolab" version

@@ -1,0 +1,12 @@
+Agent Optimizer Lab
+Copyright 2026 Mustafa Doğruer
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+It does not include third-party source code. Third-party packages installed
+as dependencies are listed with their licenses in THIRD_PARTY_NOTICES.md.
+
+The research package in docs/research/banking77-pilot/ refers to the BANKING77
+dataset (c) PolyAI, licensed under CC BY 4.0
+(https://creativecommons.org/licenses/by/4.0/). No BANKING77 text is included.
+Citation: Casanueva et al. (2020), arXiv:2003.04807.
