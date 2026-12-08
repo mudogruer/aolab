@@ -28,3 +28,13 @@ Everything below is planned, not implemented. An item becomes scope only when it
 - Process isolation for untrusted plugins.
 - Multi-user identity and automatic browser sign-in.
 - Packaged releases on PyPI and production deployment guidance.
+
+## Comparative research sequence
+
+1. Review the comparative pilot and confirmatory approval packets, then run a separately authorized feasibility pilot before freezing confirmation.
+2. Compare fixed models on paired cases and replay a declared routing policy before adding live routing.
+3. Compare bounded read-only tool workflows on controlled sources.
+4. Compare full context with one pinned selector before adding managed retrieval.
+5. Evaluate fixed compositions and deterministic fallback before adding workflow search.
+
+See the [research foundations](RESEARCH_FOUNDATIONS.md) and [Experiment 001-B draft](research/comparative-prompt-optimization/PROTOCOL_DRAFT.md).

@@ -626,6 +626,7 @@ def configure_optimization(
     project_cost: Decimal = Decimal("5"),
     connection_cost: Decimal = Decimal("5"),
     reasoning: bool = False,
+    request_limit: int = 500,
 ) -> None:
     """Register an offline project with an evaluated task and a generation task.
 
@@ -652,7 +653,9 @@ def configure_optimization(
             adapter_ids=(ADAPTER_ID,),
             task_families=("answer", "candidate-generation"),
             limits=ProjectLimits(
-                max_requests=500, max_model_calls=500, max_cost_usd=project_cost
+                max_requests=request_limit,
+                max_model_calls=request_limit,
+                max_cost_usd=project_cost,
             ),
         )
     )
@@ -693,7 +696,7 @@ def configure_optimization(
         projects=(project,),
         allowed_models=("sample-001",),
         limits=ProviderLimits(
-            max_requests=500,
+            max_requests=request_limit,
             max_cost_usd=connection_cost,
             max_input_tokens=8192,
             max_output_tokens=512,

@@ -46,6 +46,14 @@ from agent_optimizer_lab.runtime.registry import (
     StrategyDefinition,
     TaskDefinition,
 )
+from agent_optimizer_lab.service.comparative import (
+    ComparisonApproval,
+    ComparisonHistoryEntry,
+    ComparisonProgress,
+    ComparisonSubmission,
+    FreezeComparison,
+)
+from agent_optimizer_lab.service.comparative_metrics import ComparisonReport
 from agent_optimizer_lab.service.fixture_optimization import (
     FixtureOptimizationRequest,
     HeldOutReview,
@@ -365,6 +373,57 @@ class AOLAB:
 
     def register_provider_price(self, price: PricingProfile) -> PricingProfile:
         return self._request("POST", "/v1/provider-prices", PricingProfile, body=price)
+
+    def comparison_history(self, project_id: str) -> tuple[ComparisonHistoryEntry, ...]:
+        return self._request(
+            "GET",
+            "/v1/comparisons",
+            TypeAdapter(tuple[ComparisonHistoryEntry, ...]),
+            query={"project_id": project_id},
+        )
+
+    def preflight_comparison(
+        self, submission: ComparisonSubmission
+    ) -> ComparisonProgress:
+        return self._request(
+            "POST", "/v1/comparisons/preflight", ComparisonProgress, body=submission
+        )
+
+    def freeze_comparison(self, submission: FreezeComparison) -> ComparisonProgress:
+        return self._request(
+            "POST", "/v1/comparisons/freeze", ComparisonProgress, body=submission
+        )
+
+    def approve_comparison(
+        self, project_id: str, comparison_id: str, approval: ComparisonApproval
+    ) -> JobReceipt:
+        return self._request(
+            "POST",
+            f"/v1/comparisons/{_ID.validate_python(comparison_id)}/approve",
+            JobReceipt,
+            query={"project_id": project_id},
+            body=approval,
+        )
+
+    def comparison_progress(
+        self, project_id: str, comparison_id: str
+    ) -> ComparisonProgress:
+        return self._request(
+            "GET",
+            f"/v1/comparisons/{_ID.validate_python(comparison_id)}/progress",
+            ComparisonProgress,
+            query={"project_id": project_id},
+        )
+
+    def comparison_report(
+        self, project_id: str, comparison_id: str
+    ) -> ComparisonReport:
+        return self._request(
+            "GET",
+            f"/v1/comparisons/{_ID.validate_python(comparison_id)}/report",
+            ComparisonReport,
+            query={"project_id": project_id},
+        )
 
     def provider_study_suites(self, project_id: str) -> tuple[SuiteAvailability, ...]:
         return self._request(

@@ -34,6 +34,10 @@ from agent_optimizer_lab.runtime.gateway import RuntimeGateway
 from agent_optimizer_lab.runtime.ledger import SQLiteExecutionLedger
 from agent_optimizer_lab.runtime.registry import SQLiteRuntimeRegistry
 from agent_optimizer_lab.service.auth import ApiGrant, ApiKeyError, SQLiteApiKeys
+from agent_optimizer_lab.service.comparative import (
+    COMPARATIVE_HANDLER,
+    ComparativeEvaluations,
+)
 from agent_optimizer_lab.service.jobs import JobStore, JobWorker
 from agent_optimizer_lab.service.jobs import run_worker as run_worker
 from agent_optimizer_lab.service.provider_holdout import (
@@ -73,6 +77,7 @@ class RuntimeHost:
     optimizations: ProviderOptimizations
     holdouts: HoldoutEvaluations
     playground: ResearchPlayground
+    comparisons: ComparativeEvaluations
 
     def app(self) -> "FastAPI":
         from agent_optimizer_lab.service.api import create_app
@@ -92,6 +97,7 @@ class RuntimeHost:
             optimizations=self.optimizations,
             holdouts=self.holdouts,
             playground=self.playground,
+            comparisons=self.comparisons,
         )
 
 
@@ -184,6 +190,17 @@ def make_host(
         execution_enabled=research_enabled,
         evidence=evidence,
     )
+    comparisons = ComparativeEvaluations(
+        providers,
+        registry,
+        gateway,
+        jobs,
+        ledger,
+        studies,
+        optimizations,
+        enabled=research_enabled,
+        evidence=evidence,
+    )
     return RuntimeHost(
         registry,
         ledger,
@@ -197,8 +214,10 @@ def make_host(
                 STUDY_HANDLER: studies.run,
                 OPTIMIZATION_HANDLER: optimizations.run,
                 HOLDOUT_HANDLER: holdouts.run,
+                COMPARATIVE_HANDLER: comparisons.run,
             },
             lease_seconds=3700,
+            renewable={COMPARATIVE_HANDLER: 180},
         ),
         providers,
         discovery_transport,
@@ -211,6 +230,7 @@ def make_host(
         optimizations,
         holdouts,
         playground,
+        comparisons,
     )
 
 

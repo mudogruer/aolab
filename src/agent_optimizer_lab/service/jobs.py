@@ -384,7 +384,39 @@ class JobStore:
         with self._transaction(write=True) as connection:
             return self._expire(connection, self._now())
 
-    def _claim(self, lease_seconds: int) -> tuple[JobReceipt, str] | None:
+    def resume_interrupted(
+        self, submission: JobSubmission, *, db: sqlite3.Connection
+    ) -> JobReceipt:
+        """Requeue the same authorized job after expiration of its worker claim."""
+        now = self._now()
+        self._expire(db, now)
+        project = submission.scope.project_id
+        existing = self._get(db, project, submission.job_id)
+        if existing is None:
+            raise JobError("job-not-found")
+        if existing.submission != submission:
+            raise JobError("job-identity-conflict")
+        if existing.status != "interrupted" or existing.cancel_requested:
+            return existing
+        pending = db.execute(
+            "SELECT count(*) FROM service_jobs WHERE project_id = ? "
+            "AND status IN ('queued', 'running')",
+            (project,),
+        ).fetchone()[0]
+        if pending >= self._max_active_per_project:
+            raise JobError("job-quota-exhausted")
+        db.execute(
+            "UPDATE service_jobs SET status='queued', started_at=NULL, "
+            "finished_at=NULL, "
+            "lease_expires_at=NULL, claim_token=NULL, error_code=NULL, updated_at=? "
+            "WHERE project_id=? AND job_id=?",
+            (_timestamp(now), project, submission.job_id),
+        )
+        return self._required(db, project, submission.job_id)
+
+    def _claim(
+        self, lease_seconds: int, *, renewable: dict[str, int] | None = None
+    ) -> tuple[JobReceipt, str] | None:
         with self._transaction(write=True) as connection:
             now = _utc(self._now())
             self._expire(connection, now)
@@ -395,6 +427,10 @@ class JobStore:
             if row is None:
                 return None
             saved = _decode(row)
+            if renewable is not None:
+                lease_seconds = renewable.get(
+                    saved.submission.handler_id, lease_seconds
+                )
             key = secrets.token_urlsafe(32)
             connection.execute(
                 """UPDATE service_jobs SET status='running', started_at=?,
@@ -419,6 +455,25 @@ class JobStore:
                 or bool(row["cancel_requested"])
                 or row["lease_expires_at"] <= _timestamp(self._now())
             )
+
+    def _renew(self, receipt: JobReceipt, key: str, lease_seconds: int) -> bool:
+        with self._transaction(write=True) as db:
+            now = self._now()
+            cursor = db.execute(
+                "UPDATE service_jobs SET lease_expires_at=?, updated_at=? "
+                "WHERE project_id=? AND job_id=? AND claim_token=? "
+                "AND status='running' "
+                "AND cancel_requested=0 AND lease_expires_at>?",
+                (
+                    _timestamp(now + timedelta(seconds=lease_seconds)),
+                    _timestamp(now),
+                    receipt.scope.project_id,
+                    receipt.job_id,
+                    key,
+                    _timestamp(now),
+                ),
+            )
+            return cursor.rowcount == 1
 
     def _finish(
         self,
@@ -505,16 +560,20 @@ class JobWorker:
         handlers: Mapping[str, JobHandler],
         *,
         lease_seconds: int = 900,
+        renewable: dict[str, int] | None = None,
     ) -> None:
         if type(lease_seconds) is not int or not 1 <= lease_seconds <= 86_400:
             raise ValueError("lease_seconds must be an integer from 1 to 86400")
         self._store = store
         self._handlers = dict(handlers)
         self._lease_seconds = lease_seconds
+        self._renewable = dict(renewable or {})
+        if any(not 2 <= seconds <= 86_400 for seconds in self._renewable.values()):
+            raise ValueError("renewable leases must be between two seconds and one day")
 
     def run_one(self) -> JobReceipt | None:
         """Run one claimed job and commit its normalized receipt."""
-        claim = self._store._claim(self._lease_seconds)
+        claim = self._store._claim(self._lease_seconds, renewable=self._renewable)
         if claim is None:
             return None
         receipt, key = claim
@@ -527,8 +586,31 @@ class JobWorker:
 
         if cancelled():
             return self._store._finish(receipt, key, error_code="worker-stopped")
+        renewal = self._renewable.get(receipt.submission.handler_id)
+        stop_renewal = Event()
+
+        def renew() -> None:
+            assert renewal is not None
+            while not stop_renewal.wait(renewal / 3):
+                try:
+                    if not self._store._renew(receipt, key, renewal):
+                        return
+                except JobError:
+                    # A brief SQLite contention leaves time to try again.
+                    continue
+
+        heartbeat = Thread(target=renew, daemon=True) if renewal is not None else None
+        if heartbeat is not None:
+            heartbeat.start()
         try:
-            summary = JobSummary.model_validate(handler(receipt.submission, cancelled))
+            try:
+                summary = JobSummary.model_validate(
+                    handler(receipt.submission, cancelled)
+                )
+            finally:
+                stop_renewal.set()
+                if heartbeat is not None:
+                    heartbeat.join()
         except Exception:
             return self._store._finish(receipt, key, error_code="handler-failed")
         return self._store._finish(receipt, key, summary=summary)

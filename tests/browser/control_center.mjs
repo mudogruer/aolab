@@ -1580,6 +1580,64 @@ try {
     await waitText(area, "Inspect an optimization");
     await click(area + " button", "Show report");
     await waitText(area, "Recommend candidate");
+    await click("#optimizer-tabs-compare");
+    const comparisonArea = "#comparative-research";
+    await click(comparisonArea + " summary", "Prepare a comparison");
+    const comparison = {
+      draft: {
+        comparison_id: "browser-comparison",
+        experiment: {identity: "synthetic-comparative", revision: 1},
+        scope: {project_id: "fixture-optimization", project_version: 1, task_id: "answer", task_version: 1},
+        baseline: {strategy_id: "standard", version: "v1"},
+        development_suite: {identity: "synthetic-optimization-suite", revision: 1},
+        finalists: ["baseline", "manual"].map(method => ({
+          arm_id: method, method, method_version: "v1", run_id: method,
+          system_prompt: method === "manual" ? "Answer with the word fixture." : null,
+          selection_sha256: "a".repeat(64), search_budget: {}, search_used: {},
+        })),
+        labels: ["fixture", "unknown"], seed: 42, max_requests: 4, max_cost_usd: "1",
+        deadline: new Date(Date.now() + 300_000).toISOString(),
+      },
+      held_out: {title: "Fictional browser comparison", cases: ["fixture", "unknown"].map(label => ({
+        case_id: "comparative-" + label, split: "evaluation",
+        input: "Separate fictional comparative case " + label, expected: label,
+      }))},
+    };
+    await evaluate((css, value) => {
+      const field = document.querySelector(css + " input[type=file]");
+      const transfer = new DataTransfer();
+      transfer.items.add(new File([JSON.stringify(value)], "comparison.json", {type: "application/json"}));
+      field.files = transfer.files;
+      field.dispatchEvent(new Event("change", {bubbles: true}));
+    }, comparisonArea, comparison);
+    await click(comparisonArea + " button", "Preflight JSON");
+    await waitText(comparisonArea, "4 requests · Reserve USD");
+    await click(comparisonArea + " button", "Freeze reviewed comparison");
+    await set("#comparison-approval-id", "browser-comparison-holdout");
+    await click(comparisonArea + " button", "Approve held-out execution");
+    await waitText(comparisonArea, "Queued for the research worker.");
+    await until(async () => {
+      await click(comparisonArea + " button", "Inspect comparison");
+      await delay(250);
+      return includes(comparisonArea, "Complete paired schedule");
+    }, "comparative report", 30_000);
+    await waitText(comparisonArea, "Macro F1");
+    await waitText(comparisonArea, "synthetic-fixture");
+    await click(comparisonArea + " button", "Load comparison history");
+    await waitText(comparisonArea, "verified");
+    await evaluate((css) => {
+      const panel = document.querySelector(css);
+      panel.querySelector("details").open = false;
+      panel.scrollIntoView({block: "start"});
+    }, comparisonArea);
+    await capture("comparative-report");
+    for (const view of ["evidence", "analytics"]) {
+      await nav(view);
+      await click("#" + view + " button", "Load verified comparisons");
+      await click("#" + view + " button", "browser-comparison");
+      await waitText("#" + view, "browser-comparison · synthetic-fixture");
+    }
+    console.log("PASS Comparative Workstation: preflight, freeze, approval, paired report and verified history.");
     assert.deepEqual(consoleErrors, []);
     assert.deepEqual(failedRequests, []);
     console.log("PASS native Chromium optimization mode: configuration, resource review, approval, bounded iterations, rejection, recommendation, separate held-out approval, research playground and restart");

@@ -370,3 +370,7 @@ These services live in `service/provider_optimization.py`, `service/provider_hol
 - **Playground.** One input, a preview digest, explicit confirmation and a cost ceiling. The receipt stores metadata. The output is returned to the caller and not retained, and a replay returns the receipt without the output.
 
 Evidence kind follows the host mode: `synthetic-fixture` for fixture transports, `measured-provider` for the HTTPS transport, `unverified` otherwise. The Workstation labels it everywhere.
+
+## Comparative evaluation
+
+`service/comparative.py` freezes external or managed prompt finalists against a common classified task and exact-match development evaluator. It constructs a seeded paired schedule and relies on the existing worker, runtime gateway, credential vault and transactional reservations. Held-out case bodies are stored separately from exported plan summaries. `service/comparative_metrics.py` builds an independently versioned report. See the [API, custody and method details](research/comparative-prompt-optimization/IMPLEMENTATION.md).

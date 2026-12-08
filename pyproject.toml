@@ -40,6 +40,7 @@ anthropic = ["anthropic>=2.14,<3"]
 multi-provider = ["cryptography>=45,<51"]
 api = ["fastapi>=0.165,<1", "uvicorn>=0.55,<1"]
 mcp = ["mcp>=2.3,<3"]
+gepa = ["gepa==0.1.4"]
 dev = [
     "mypy>=1.13",
     "pytest>=8.3",

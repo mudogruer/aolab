@@ -167,3 +167,7 @@ These views read a derived research history (`GET /v1/research-history`), rebuil
 Use `aolab init --profile research` for real providers. That profile starts empty; see [CLI operations](CLI_OPERATIONS.md#research-profile). Paid calls require your explicit configuration and approval at every step. For a complete worked example with a public dataset, see the [BANKING77 pilot](research/banking77-pilot/README.md).
 
 The same workflow is exercised automatically by `node tests/browser/control_center.mjs --optimization` and, on the shipped CLI profile with the research views, `--product`, and by `tests/test_provider_optimization.py` and `tests/test_provider_holdout.py`.
+
+## Comparative prompt evaluation
+
+The Workstation Optimizer Compare tab can review, freeze and separately approve a multi-arm exact-match classification evaluation from the same JSON shape as the Python SDK. Start with the fictional provider fixture. Treat the held-out submission and the database backup as private. [Comparative API, SDK and method readiness](research/comparative-prompt-optimization/IMPLEMENTATION.md)

@@ -49,6 +49,7 @@ The packages below are installed as dependencies and are not redistributed in th
 | `openai` | openai (Apache-2.0), python-dotenv (BSD-3-Clause), httpx2 and httpcore2 (BSD-3-Clause), jiter (MIT), sniffio (MIT OR Apache-2.0), truststore (MIT) |
 | `anthropic` | anthropic (Apache-2.0), docstring-parser (MIT) |
 | `mcp` | mcp and mcp-types (MIT), jsonschema, jsonschema-specifications, referencing and rpds-py (MIT), attrs (MIT), pyjwt (MIT), python-multipart (Apache-2.0), sse-starlette (BSD-3-Clause), pywin32 on Windows (PSF) |
+| `gepa` | GEPA 0.1.4 (MIT), optional and hash-pinned in `ci/gepa-requirements.txt`. [Official source](https://github.com/gepa-ai/gepa/tree/8b0ce6cd99a234f6b74daf37558a2ac0ce18f975) |
 | `dev` | pytest, pluggy and iniconfig (MIT), mypy, mypy-extensions, librt and ast-serialize (MIT), ruff (MIT), httpx and httpcore (BSD-3-Clause), pygments (BSD-2-Clause), packaging (Apache-2.0 OR BSD-2-Clause), colorama (BSD), certifi and pathspec (MPL-2.0) |
 
 certifi and pathspec are MPL-2.0. They are installed unmodified as development dependencies and are not redistributed here.

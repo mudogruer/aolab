@@ -68,6 +68,7 @@ from agent_optimizer_lab.service.research_assets import (
     PromptBinding,
     RegisterManagedSuite,
     ResearchAssets,
+    normalized_case_digest,
 )
 from agent_optimizer_lab.workflow import exact_match_policy_digest
 
@@ -604,6 +605,13 @@ class ProviderStudies:
             self._assets.add_suite(db, link)
         return link
 
+    def development_input_digests(self, project_id: str) -> set[str]:
+        return {
+            normalized_case_digest(case.text)
+            for suite in self._installed_suites(project_id)
+            for case in suite.cases
+        }
+
     def _suite(self, scope: DeploymentScope, ref: RecordRef) -> DevelopmentSuite:
         suite = next(
             (
@@ -623,6 +631,17 @@ class ProviderStudies:
             or task.decision.evaluator_sha256 != suite.evaluator_digest
         ):
             raise ProviderError("study-suite-not-registered")
+        with self._providers.transaction() as db:
+            if db.execute(
+                "SELECT 1 FROM sqlite_master WHERE name = 'comparative_cases'"
+            ).fetchone():
+                sealed = db.execute(
+                    "SELECT input_digest FROM comparative_cases WHERE project = ?",
+                    (scope.project_id,),
+                )
+                inputs = {normalized_case_digest(case.text) for case in suite.cases}
+                if any(row[0] in inputs for row in sealed):
+                    raise ProviderError("study-cases-sealed-for-comparative-evaluation")
         return suite
 
     def suite(self, scope: DeploymentScope, ref: RecordRef) -> DevelopmentSuite:

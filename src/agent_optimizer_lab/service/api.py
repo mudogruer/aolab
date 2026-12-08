@@ -80,6 +80,15 @@ from agent_optimizer_lab.runtime.registry import (
     TaskDefinition,
 )
 from agent_optimizer_lab.service.auth import ApiGrant, ApiRole, SQLiteApiKeys
+from agent_optimizer_lab.service.comparative import (
+    ComparativeEvaluations,
+    ComparisonApproval,
+    ComparisonHistoryEntry,
+    ComparisonProgress,
+    ComparisonSubmission,
+    FreezeComparison,
+)
+from agent_optimizer_lab.service.comparative_metrics import ComparisonReport
 from agent_optimizer_lab.service.dashboard import mount_dashboard
 from agent_optimizer_lab.service.fixture_optimization import (
     FIXTURE_OPTIMIZATION_HANDLER,
@@ -445,6 +454,7 @@ def create_app(
     workstation: WorkstationStatus | None = None,
     optimizations: ProviderOptimizations | None = None,
     holdouts: HoldoutEvaluations | None = None,
+    comparisons: ComparativeEvaluations | None = None,
     playground: ResearchPlayground | None = None,
 ) -> FastAPI:
     """Create the private HTTP interface around host-installed dependencies."""
@@ -976,6 +986,63 @@ def create_app(
     ) -> ProviderOptimizationReport:
         _permit(key, project_id, _OWNER)
         return optimization_service().recover(project_id, optimization_id)
+
+    def comparison_service() -> ComparativeEvaluations:
+        if comparisons is None:
+            raise ProviderError("comparison-unavailable", status=404)
+        return comparisons
+
+    @app.get("/v1/comparisons")
+    def comparison_history(
+        project_id: PublicId,
+        key: Annotated[ApiGrant, Depends(principal)],
+    ) -> tuple[ComparisonHistoryEntry, ...]:
+        _permit(key, project_id, _OWNER)
+        return comparison_service().history(project_id)
+
+    @app.post("/v1/comparisons/preflight")
+    def preflight_comparison(
+        payload: ComparisonSubmission,
+        key: Annotated[ApiGrant, Depends(principal)],
+    ) -> ComparisonProgress:
+        _permit(key, payload.draft.scope.project_id, _OWNER)
+        return comparison_service().preflight(payload)
+
+    @app.post("/v1/comparisons/freeze")
+    def freeze_comparison(
+        payload: FreezeComparison,
+        key: Annotated[ApiGrant, Depends(principal)],
+    ) -> ComparisonProgress:
+        _permit(key, payload.draft.scope.project_id, _OWNER)
+        return comparison_service().freeze(payload)
+
+    @app.post("/v1/comparisons/{comparison_id}/approve", status_code=202)
+    def approve_comparison(
+        comparison_id: PublicId,
+        project_id: PublicId,
+        approval: ComparisonApproval,
+        key: Annotated[ApiGrant, Depends(principal)],
+    ) -> JobReceipt:
+        _permit(key, project_id, _OWNER)
+        return comparison_service().enqueue(project_id, comparison_id, approval)
+
+    @app.get("/v1/comparisons/{comparison_id}/progress")
+    def comparison_progress(
+        comparison_id: PublicId,
+        project_id: PublicId,
+        key: Annotated[ApiGrant, Depends(principal)],
+    ) -> ComparisonProgress:
+        _permit(key, project_id, _OWNER)
+        return comparison_service().progress(project_id, comparison_id)
+
+    @app.get("/v1/comparisons/{comparison_id}/report")
+    def comparison_report(
+        comparison_id: PublicId,
+        project_id: PublicId,
+        key: Annotated[ApiGrant, Depends(principal)],
+    ) -> ComparisonReport:
+        _permit(key, project_id, _OWNER)
+        return comparison_service().report(project_id, comparison_id)
 
     @app.post("/v1/provider-holdouts/preflight")
     def holdout_preflight(

@@ -387,6 +387,14 @@ def _quarantine_provider_credentials(path: Path) -> None:
                 is not None
             ):
                 connection.execute("UPDATE provider_studies SET quarantined = 1")
+            if (
+                connection.execute(
+                    "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ?",
+                    ("comparative_runs",),
+                ).fetchone()
+                is not None
+            ):
+                connection.execute("UPDATE comparative_runs SET quarantined = 1")
     with path.open("rb+") as handle:
         os.fsync(handle.fileno())
 
