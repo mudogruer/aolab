@@ -27,3 +27,10 @@
 - Held-out reports record total tokens per request. They do not split input and output tokens; development reports in format 2 and later do.
 - Predicted labels are not retained, so reports give per-case pass or fail only. There is no confusion matrix, macro F1 or invalid-label count. Classification studies can compute per-class accuracy from case identities.
 - "Supported" in a held-out report is a selection-policy outcome on the evaluated cases. It is not a statistical test of non-inferiority. The BANKING77 pilot (60 held-out cases) observed equal accuracy, but its 95% interval of −7.4 to +7.4 points could not establish non-inferiority at −5 points. Larger studies, repeated runs and additional models are deferred.
+
+## Comparative study limitations
+
+- External selection provenance remains owner-attested. Matched research runs use native managed search receipts. Optional GEPA and native random search are fixture-verified; live behavior is an explicit feasibility milestone.
+- A comparison uses one exact-match classification evaluator and one classifier configuration. Larger development schedules, multi-project custody, and multi-run statistical aggregation require further work.
+- Experiment Memory and Analytics show comparative reports in a separate evidence section. Existing aggregate totals omit them.
+- Comparative reports include paired estimates and descriptive intervals. Confirmatory decisions and multiplicity handling still belong in the frozen analysis protocol.

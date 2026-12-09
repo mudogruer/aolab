@@ -7,6 +7,8 @@ import {createServer} from "node:net";
 import {setTimeout as delay} from "node:timers/promises";
 
 const win = process.platform === "win32";
+const chromiumStartupTimeout = 60_000;
+const processStopTimeout = 5_000;
 const python = resolve(".venv", win ? "Scripts/python.exe" : "bin/python");
 const browsers = win ? [
   join(process.env.ProgramFiles ?? "C:/Program Files", "Google/Chrome/Application/chrome.exe"),
@@ -46,31 +48,64 @@ const statuses = new Map();
 const consoleErrors = [];
 const failedRequests = [];
 let socket;
+let acceptanceError;
 
-function start(command, args, visible = false) {
+function start(command, args, {visible = false, chromium = false} = {}) {
   const childEnv = {...env};
   if (visible && !win) {
     for (const name of ["DISPLAY", "XAUTHORITY", "WAYLAND_DISPLAY", "XDG_RUNTIME_DIR"]) {
       if (process.env[name] !== undefined) childEnv[name] = process.env[name];
     }
   }
-  const child = spawn(command, args, {env: childEnv, windowsHide: !visible, stdio: ["ignore", "ignore", "pipe"]});
+  const processGroup = chromium && !win;
+  const child = spawn(command, args, {
+    env: childEnv, windowsHide: !visible, detached: processGroup, stdio: ["ignore", "ignore", "pipe"],
+  });
   children.add(child);
+  child.processGroup = processGroup;
   child.output = "";
-  child.stderr.on("data", (chunk) => { child.output = (child.output + chunk).slice(-4000); });
-  child.on("exit", () => children.delete(child));
+  child.on("error", (error) => { child.processError = error; });
+  child.stderr.setEncoding("utf8");
+  child.stderr.on("data", (chunk) => { child.output = (child.output + chunk).slice(chromium ? -16_000 : -4_000); });
+  child.closed = new Promise((done) => child.once("close", () => {
+    if (!processGroup) children.delete(child);
+    done();
+  }));
   return child;
 }
 
+function signalProcessGroup(child, signal) {
+  try {
+    process.kill(-child.pid, signal);
+  } catch (error) {
+    if (error.code !== "ESRCH") throw error;
+  }
+}
+
+function waitForClose(child, ms) {
+  return Promise.race([child.closed.then(() => true), delay(ms, false, {ref: false})]);
+}
+
 async function stop(child) {
-  if (!child || child.exitCode !== null || child.signalCode !== null) return;
-  const stopped = new Promise((done) => child.once("exit", done));
-  if (win) {
+  if (!child) return;
+  const running = child.pid && child.exitCode === null && child.signalCode === null;
+  if (child.processGroup && child.pid) {
+    // Keep ownership of the browser's group even if its parent exits first.
+    signalProcessGroup(child, "SIGTERM");
+  } else if (win && running) {
     // The Windows virtual environment launcher has a separate Python child.
-    const tree = spawnSync("taskkill.exe", ["/PID", String(child.pid), "/T", "/F"], {env, windowsHide: true});
-    if (tree.status !== 0) child.kill();
-  } else child.kill();
-  await stopped;
+    const tree = spawnSync("taskkill.exe", ["/PID", String(child.pid), "/T", "/F"],
+      {env, windowsHide: true, timeout: processStopTimeout});
+    if (tree.status !== 0) child.kill("SIGKILL");
+  } else if (running) child.kill();
+  const closed = await waitForClose(child, processStopTimeout);
+  if (child.processGroup && child.pid) signalProcessGroup(child, "SIGKILL");
+  else if (!closed && running) child.kill("SIGKILL");
+  if (!closed && !await waitForClose(child, processStopTimeout)) {
+    child.stderr.destroy();
+    throw new Error("Process did not close after termination (PID " + child.pid + ")");
+  }
+  children.delete(child);
 }
 
 function issue(role, id = "browser-" + role, ttl) {
@@ -89,6 +124,48 @@ async function until(fn, description, ms = 15_000) {
     await delay(80);
   }
   throw new Error("Timed out waiting for " + description);
+}
+
+async function connectChromium(chrome) {
+  const startup = AbortSignal.timeout(chromiumStartupTimeout);
+  const activePort = join(profile, "DevToolsActivePort");
+  try {
+    const debugPort = await until(() => {
+      if (chrome.processError) throw chrome.processError;
+      if (chrome.exitCode !== null || chrome.signalCode !== null) {
+        throw new Error("Chromium exited before native debugging became available");
+      }
+      try {
+        return Number(readFileSync(activePort, "utf8").split("\n")[0]);
+      } catch (error) {
+        if (!["ENOENT", "EBUSY", "EACCES", "EPERM"].includes(error.code)) throw error;
+        return null;
+      }
+    }, "native Chromium debugging (" + chrome.pid + ")", chromiumStartupTimeout);
+    startup.throwIfAborted();
+    const response = await fetch(`http://127.0.0.1:${debugPort}/json/list`, {signal: startup});
+    if (!response.ok) throw new Error("Chromium debugging returned HTTP " + response.status);
+    const tabs = await response.json();
+    const url = tabs.find((tab) => tab.type === "page")?.webSocketDebuggerUrl;
+    if (!url) throw new Error("Chromium debugging returned no page target");
+    startup.throwIfAborted();
+    socket = new WebSocket(url);
+    await new Promise((done, reject) => {
+      startup.addEventListener("abort", () => reject(startup.reason), {once: true});
+      socket.addEventListener("open", done, {once: true});
+      socket.addEventListener("error", () => reject(new Error("Chromium debugging WebSocket failed")), {once: true});
+    });
+  } catch (error) {
+    if (chrome.processError || chrome.exitCode !== null || chrome.signalCode !== null) {
+      await waitForClose(chrome, 250);
+    }
+    console.error("Chromium startup failed", {
+      pid: chrome.pid ?? null, exitCode: chrome.exitCode, signal: chrome.signalCode,
+      processError: chrome.processError?.message ?? null,
+    });
+    console.error("Chromium stderr:\n" + (chrome.output || "(empty)"));
+    throw error;
+  }
 }
 
 let nextId = 0;
@@ -285,6 +362,7 @@ try {
   }
   let api;
   function listeningPort() {
+    if (api.processError) throw api.processError;
     if (api.exitCode !== null) throw new Error("Fixture API stopped: " + api.output);
     return Number(api.output.match(/127\.0\.0\.1:(\d+)/)?.[1]);
   }
@@ -300,22 +378,8 @@ try {
     "--host-resolver-rules=EXCLUDE 127.0.0.1, EXCLUDE localhost, MAP * ~NOTFOUND",
     "--window-size=1440,1000", "--remote-debugging-address=127.0.0.1", "--remote-debugging-port=0",
     "--user-data-dir=" + profile, "about:blank",
-  ], headed);
-  const activePort = join(profile, "DevToolsActivePort");
-  const debugPort = await until(() => {
-    try {
-      return Number(readFileSync(activePort, "utf8").split("\n")[0]);
-    } catch (error) {
-      if (!["ENOENT", "EBUSY", "EACCES", "EPERM"].includes(error.code)) throw error;
-      return null;
-    }
-  }, "native Chromium debugging (" + chrome.pid + ")");
-  const tabs = await fetch(`http://127.0.0.1:${debugPort}/json/list`).then((res) => res.json());
-  socket = new WebSocket(tabs.find((tab) => tab.type === "page").webSocketDebuggerUrl);
-  await new Promise((done, reject) => {
-    socket.addEventListener("open", done, {once: true});
-    socket.addEventListener("error", reject, {once: true});
-  });
+  ], {visible: headed, chromium: true});
+  await connectChromium(chrome);
   let fault;
   let heldJobList;
   const submissions = [];
@@ -1580,6 +1644,64 @@ try {
     await waitText(area, "Inspect an optimization");
     await click(area + " button", "Show report");
     await waitText(area, "Recommend candidate");
+    await click("#optimizer-tabs-compare");
+    const comparisonArea = "#comparative-research";
+    await click(comparisonArea + " summary", "Prepare a comparison");
+    const comparison = {
+      draft: {
+        comparison_id: "browser-comparison",
+        experiment: {identity: "synthetic-comparative", revision: 1},
+        scope: {project_id: "fixture-optimization", project_version: 1, task_id: "answer", task_version: 1},
+        baseline: {strategy_id: "standard", version: "v1"},
+        development_suite: {identity: "synthetic-optimization-suite", revision: 1},
+        finalists: ["baseline", "manual"].map(method => ({
+          arm_id: method, method, method_version: "v1", run_id: method,
+          system_prompt: method === "manual" ? "Answer with the word fixture." : null,
+          selection_sha256: "a".repeat(64), search_budget: {}, search_used: {},
+        })),
+        labels: ["fixture", "unknown"], seed: 42, max_requests: 4, max_cost_usd: "1",
+        deadline: new Date(Date.now() + 300_000).toISOString(),
+      },
+      held_out: {title: "Fictional browser comparison", cases: ["fixture", "unknown"].map(label => ({
+        case_id: "comparative-" + label, split: "evaluation",
+        input: "Separate fictional comparative case " + label, expected: label,
+      }))},
+    };
+    await evaluate((css, value) => {
+      const field = document.querySelector(css + " input[type=file]");
+      const transfer = new DataTransfer();
+      transfer.items.add(new File([JSON.stringify(value)], "comparison.json", {type: "application/json"}));
+      field.files = transfer.files;
+      field.dispatchEvent(new Event("change", {bubbles: true}));
+    }, comparisonArea, comparison);
+    await click(comparisonArea + " button", "Preflight JSON");
+    await waitText(comparisonArea, "4 requests · Reserve USD");
+    await click(comparisonArea + " button", "Freeze reviewed comparison");
+    await set("#comparison-approval-id", "browser-comparison-holdout");
+    await click(comparisonArea + " button", "Approve held-out execution");
+    await waitText(comparisonArea, "Queued for the research worker.");
+    await until(async () => {
+      await click(comparisonArea + " button", "Inspect comparison");
+      await delay(250);
+      return includes(comparisonArea, "Complete paired schedule");
+    }, "comparative report", 30_000);
+    await waitText(comparisonArea, "Macro F1");
+    await waitText(comparisonArea, "synthetic-fixture");
+    await click(comparisonArea + " button", "Load comparison history");
+    await waitText(comparisonArea, "verified");
+    await evaluate((css) => {
+      const panel = document.querySelector(css);
+      panel.querySelector("details").open = false;
+      panel.scrollIntoView({block: "start"});
+    }, comparisonArea);
+    await capture("comparative-report");
+    for (const view of ["evidence", "analytics"]) {
+      await nav(view);
+      await click("#" + view + " button", "Load verified comparisons");
+      await click("#" + view + " button", "browser-comparison");
+      await waitText("#" + view, "browser-comparison · synthetic-fixture");
+    }
+    console.log("PASS Comparative Workstation: preflight, freeze, approval, paired report and verified history.");
     assert.deepEqual(consoleErrors, []);
     assert.deepEqual(failedRequests, []);
     console.log("PASS native Chromium optimization mode: configuration, resource review, approval, bounded iterations, rejection, recommendation, separate held-out approval, research playground and restart");
@@ -2204,14 +2326,28 @@ try {
   console.log("Screenshots and isolated fixture state:", directory);
   }
 } catch (error) {
+  acceptanceError = error;
   if (socket?.readyState === WebSocket.OPEN) {
-    const details = await evaluate(() => ({title: document.title, ready: document.readyState,
-      script: Boolean(document.querySelector("script[src]")), signIn: document.querySelector("#sign-in")?.open}));
-    console.error("Browser state", details, {consoleErrors, failedRequests, statuses: [...statuses]});
+    try {
+      const details = await Promise.race([
+        evaluate(() => ({title: document.title, ready: document.readyState,
+          script: Boolean(document.querySelector("script[src]")), signIn: document.querySelector("#sign-in")?.open})),
+        delay(1_000, "Browser did not respond", {ref: false}),
+      ]);
+      console.error("Browser state", details, {consoleErrors, failedRequests, statuses: [...statuses]});
+    } catch (diagnosticsError) {
+      console.error("Browser state unavailable", diagnosticsError);
+    }
   }
   throw error;
 } finally {
   socket?.close();
-  await Promise.all([...children].map(stop));
-  if (managedMode && managedWorkspace) manage("stop");
+  const cleanup = [...children].map(stop);
+  if (managedMode && managedWorkspace) cleanup.push(Promise.resolve().then(() => manage("stop")));
+  const errors = (await Promise.allSettled(cleanup))
+    .filter((result) => result.status === "rejected").map((result) => result.reason);
+  if (errors.length) {
+    if (acceptanceError) errors.unshift(acceptanceError);
+    throw new AggregateError(errors, "Acceptance cleanup failed");
+  }
 }

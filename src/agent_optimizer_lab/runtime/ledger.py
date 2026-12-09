@@ -3,6 +3,7 @@
 import hashlib
 import math
 import os
+import re
 import sqlite3
 from collections.abc import Callable, Iterator
 from contextlib import contextmanager
@@ -308,6 +309,7 @@ class SQLiteExecutionLedger:
             if row is not None:
                 if row["version"] != _SCHEMA_VERSION:
                     raise RuntimeLedgerError("ledger-schema-unsupported")
+                self._migrate_capacity(connection)
                 return
             connection.execute("""CREATE TABLE runtime_authorizations (
                 authorization_id TEXT PRIMARY KEY NOT NULL,
@@ -338,6 +340,144 @@ class SQLiteExecutionLedger:
             connection.execute(
                 "INSERT INTO runtime_ledger_schema VALUES (1, ?)", (_SCHEMA_VERSION,)
             )
+            self._migrate_capacity(connection)
+
+    def _migrate_capacity(self, connection: sqlite3.Connection) -> None:
+        """Backfill exact, digest-checked counters from existing receipts once."""
+        connection.execute("""CREATE TABLE IF NOT EXISTS runtime_capacity_state (
+            singleton INTEGER PRIMARY KEY CHECK (singleton = 1), dirty INTEGER NOT NULL
+        )""")
+        if connection.execute("SELECT 1 FROM runtime_capacity_state").fetchone():
+            return
+        connection.execute("""CREATE TABLE runtime_capacity_totals (
+            scope TEXT NOT NULL, identity TEXT NOT NULL, usage_json TEXT NOT NULL,
+            usage_sha256 TEXT NOT NULL, PRIMARY KEY (scope, identity)
+        )""")
+        connection.execute("INSERT INTO runtime_capacity_state VALUES (1, 0)")
+        for project, request in connection.execute(
+            "SELECT project_id, request_id FROM runtime_attempts"
+        ):
+            self._adjust_capacity(
+                connection, None, self._require_attempt(connection, project, request)
+            )
+        # Unmediated edits must not leave the quota reader using stale totals.
+        connection.execute("""CREATE TRIGGER runtime_capacity_after_insert
+            AFTER INSERT ON runtime_attempts BEGIN
+                UPDATE runtime_capacity_state SET dirty = 1 WHERE singleton = 1;
+            END""")
+        connection.execute("""CREATE TRIGGER runtime_capacity_after_update
+            AFTER UPDATE ON runtime_attempts BEGIN
+                UPDATE runtime_capacity_state SET dirty = 1 WHERE singleton = 1;
+            END""")
+        connection.execute("""CREATE TRIGGER runtime_capacity_after_delete
+            AFTER DELETE ON runtime_attempts BEGIN
+                UPDATE runtime_capacity_state SET dirty = 1 WHERE singleton = 1;
+            END""")
+        connection.execute("""CREATE TRIGGER runtime_capacity_totals_after_delete
+            AFTER DELETE ON runtime_capacity_totals BEGIN
+                UPDATE runtime_capacity_state SET dirty = 1 WHERE singleton = 1;
+            END""")
+        connection.execute("""CREATE TRIGGER runtime_capacity_totals_after_update
+            AFTER UPDATE ON runtime_capacity_totals BEGIN
+                UPDATE runtime_capacity_state SET dirty = 1 WHERE singleton = 1;
+            END""")
+        connection.execute("""CREATE TRIGGER runtime_capacity_totals_after_insert
+            AFTER INSERT ON runtime_capacity_totals BEGIN
+                UPDATE runtime_capacity_state SET dirty = 1 WHERE singleton = 1;
+            END""")
+
+    @staticmethod
+    def _check_capacity_integrity(connection: sqlite3.Connection) -> None:
+        row = connection.execute(
+            "SELECT dirty FROM runtime_capacity_state WHERE singleton = 1"
+        ).fetchone()
+        if row is None or row[0] != 0:
+            raise RuntimeLedgerError("ledger-capacity-integrity-error")
+
+    @staticmethod
+    def _capacity_usage(
+        connection: sqlite3.Connection, scope: str, identity: str
+    ) -> RuntimeUsage:
+        row = connection.execute(
+            "SELECT usage_json, usage_sha256 FROM runtime_capacity_totals "
+            "WHERE scope = ? AND identity = ?",
+            (scope, identity),
+        ).fetchone()
+        if row is None:
+            return RuntimeUsage()
+        try:
+            return RuntimeUsage.model_validate_json(_verify_json(row[0], row[1]))
+        except ValueError as exc:
+            raise RuntimeLedgerError("ledger-capacity-integrity-error") from exc
+
+    @staticmethod
+    def _namespace(request_id: str) -> str | None:
+        match = re.match(r"^(?:comparison|opt|hold|play)-[a-f0-9]{24}-", request_id)
+        return match[0] if match else None
+
+    @staticmethod
+    def _contribution(
+        attempt: RuntimeAttempt | None, *, namespace: bool
+    ) -> tuple[int, Decimal, int, int]:
+        if attempt is None:
+            return 0, Decimal(0), 0, 0
+        if (
+            namespace
+            and attempt.state == "cancelled"
+            and attempt.dispatch_sha256 is None
+        ):
+            return 0, Decimal(0), 0, 0
+        cost, calls = _accounted_provider_usage(attempt)
+        return 1, cost, calls, attempt.intent.tool_calls
+
+    def _adjust_capacity(
+        self,
+        connection: sqlite3.Connection,
+        previous: RuntimeAttempt | None,
+        updated: RuntimeAttempt,
+    ) -> None:
+        intent = updated.intent
+        keys = [("project", intent.project_id)]
+        if intent.provider is not None:
+            keys.append(("connection", intent.provider.connection.identity))
+        prefix = self._namespace(intent.request_id)
+        if prefix is not None:
+            keys.append(("namespace", intent.project_id + ":" + prefix))
+        for scope, identity in keys:
+            old_requests, old_cost, old_calls, old_tools = self._contribution(
+                previous,
+                namespace=scope == "namespace",
+            )
+            requests, cost, calls, tools = self._contribution(
+                updated,
+                namespace=scope == "namespace",
+            )
+            if (old_requests, old_cost, old_calls, old_tools) == (
+                requests,
+                cost,
+                calls,
+                tools,
+            ):
+                continue
+            current = self._capacity_usage(connection, scope, identity)
+            usage = RuntimeUsage(
+                requests_used=current.requests_used + requests - old_requests,
+                cost_usd=_add_reservation(
+                    _add_reservation(current.cost_usd, old_cost.copy_negate()), cost
+                ),
+                model_calls=current.model_calls + calls - old_calls,
+                tool_calls=current.tool_calls + tools - old_tools,
+            )
+            connection.execute(
+                "INSERT INTO runtime_capacity_totals VALUES (?, ?, ?, ?) "
+                "ON CONFLICT(scope, identity) DO UPDATE SET "
+                "usage_json = excluded.usage_json, "
+                "usage_sha256 = excluded.usage_sha256",
+                (scope, identity, *_checked_json(usage)),
+            )
+        connection.execute(
+            "UPDATE runtime_capacity_state SET dirty = 0 WHERE singleton = 1"
+        )
 
     def register_authorization(self, authorization: RuntimeAuthorization) -> bool:
         """Register a new grant; an identical registration retains its ledger."""
@@ -451,6 +591,7 @@ class SQLiteExecutionLedger:
                 created_at=now,
                 updated_at=now,
             )
+            self._check_capacity_integrity(connection)
             connection.execute(
                 "INSERT INTO runtime_attempts VALUES (?, ?, ?, ?, ?)",
                 (
@@ -460,6 +601,7 @@ class SQLiteExecutionLedger:
                     *_checked_json(attempt),
                 ),
             )
+            self._adjust_capacity(connection, None, attempt)
             self._save_usage(connection, authorization_id, updated)
             self._audit(connection, grant, "admitted", intent.request_id)
         self._dispatch_claims[(intent.project_id, intent.request_id)] = os.getpid()
@@ -675,6 +817,21 @@ class SQLiteExecutionLedger:
         """
         if not prefix or any(character in prefix for character in "%_\\"):
             raise RuntimeLedgerError("invalid-request-prefix")
+        self._check_capacity_integrity(connection)
+        if self._namespace(prefix) == prefix:
+            usage = self._capacity_usage(
+                connection, "namespace", project_id + ":" + prefix
+            )
+            if exclude_request_id is None or not exclude_request_id.startswith(prefix):
+                return usage
+            prior = self._read_attempt(connection, project_id, exclude_request_id)
+            requests, cost, calls, tools = self._contribution(prior, namespace=True)
+            return RuntimeUsage(
+                requests_used=usage.requests_used - requests,
+                cost_usd=_add_reservation(usage.cost_usd, cost.copy_negate()),
+                model_calls=usage.model_calls - calls,
+                tool_calls=usage.tool_calls - tools,
+            )
         rows = connection.execute(
             """SELECT request_id FROM runtime_attempts
             WHERE project_id = ? AND substr(request_id, 1, ?) = ?
@@ -780,27 +937,30 @@ class SQLiteExecutionLedger:
         exclude_request_id: str | None = None,
     ) -> tuple[ProviderCapacityIssue, ...]:
         """Check a schedule against one ledger snapshot without making reservations."""
-        provider_path = "$.intent.provider.connection.identity"
-        placeholders = ", ".join("?" for _ in limits_by_connection)
-        rows = connection.execute(
-            f"""SELECT project_id, request_id FROM runtime_attempts
-            WHERE project_id = ?
-            OR json_extract(snapshot_json, '{provider_path}') IN ({placeholders})""",
-            (project_id, *limits_by_connection),
-        )
-        project_used = _Capacity()
-        connection_used = {identity: _Capacity() for identity in limits_by_connection}
-        for row in rows:
-            if (row[0], row[1]) == (project_id, exclude_request_id):
-                continue
-            prior = self._require_attempt(connection, row[0], row[1])
-            cost, calls = _accounted_provider_usage(prior)
-            if prior.intent.project_id == project_id:
-                project_used.add(cost, calls)
-            if prior.intent.provider is not None:
-                used = connection_used.get(prior.intent.provider.connection.identity)
-                if used is not None:
-                    used.add(cost, calls)
+        self._check_capacity_integrity(connection)
+        used = self._capacity_usage(connection, "project", project_id)
+        project_used = _Capacity(used.requests_used, used.model_calls, used.cost_usd)
+        connection_used = {}
+        for identity in limits_by_connection:
+            used = self._capacity_usage(connection, "connection", identity)
+            connection_used[identity] = _Capacity(
+                used.requests_used, used.model_calls, used.cost_usd
+            )
+        if exclude_request_id is not None:
+            prior = self._read_attempt(connection, project_id, exclude_request_id)
+            if prior is not None:
+                cost, calls = _accounted_provider_usage(prior)
+                counters = [project_used]
+                if prior.intent.provider is not None:
+                    provider = connection_used.get(
+                        prior.intent.provider.connection.identity
+                    )
+                    if provider is not None:
+                        counters.append(provider)
+                for counter in counters:
+                    counter.requests -= 1
+                    counter.calls -= calls
+                    counter.cost = _add_reservation(counter.cost, cost.copy_negate())
 
         project_required = _Capacity()
         connection_required = {
@@ -815,7 +975,7 @@ class SQLiteExecutionLedger:
 
         capacity = []
         for identity, limits in limits_by_connection.items():
-            used = connection_used[identity]
+            used_connection = connection_used[identity]
             required = connection_required[identity]
             capacity.extend(
                 _capacity_rows(
@@ -825,13 +985,13 @@ class SQLiteExecutionLedger:
                         (
                             "requests",
                             required.requests,
-                            limits.max_requests - used.requests,
+                            limits.max_requests - used_connection.requests,
                         ),
                         (
                             "cost_usd",
                             required.cost,
                             _add_reservation(
-                                limits.max_cost_usd, used.cost.copy_negate()
+                                limits.max_cost_usd, used_connection.cost.copy_negate()
                             ),
                         ),
                     ),
@@ -1043,6 +1203,7 @@ class SQLiteExecutionLedger:
         updated = RuntimeAttempt.model_validate(
             attempt.model_copy(update={**changes, "updated_at": self._now()})
         )
+        self._check_capacity_integrity(connection)
         cursor = connection.execute(
             """UPDATE runtime_attempts SET snapshot_json = ?, snapshot_sha256 = ?
             WHERE project_id = ? AND request_id = ?""",
@@ -1054,6 +1215,7 @@ class SQLiteExecutionLedger:
         )
         if cursor.rowcount != 1:
             raise RuntimeLedgerError("ledger-integrity-error")
+        self._adjust_capacity(connection, attempt, updated)
         grant, _usage = self._require_authorization(
             connection, attempt.authorization_id
         )

@@ -35,6 +35,13 @@ from agent_optimizer_lab.contracts import (
     _money_sum,
 )
 from agent_optimizer_lab.control import input_digest
+from agent_optimizer_lab.optimization.external import sample_indices
+from agent_optimizer_lab.optimization.gepa_adapter import (
+    GEPA_REVISION,
+    GEPA_VERSION,
+    optimize_prompt,
+    verify_gepa,
+)
 from agent_optimizer_lab.optimization.selection import (
     CandidateMeasurement,
     CandidateSelection,
@@ -142,6 +149,8 @@ type StopReason = Literal[
     "candidate-limit",
     "budget-exhausted",
     "request-limit",
+    "phase-limit",
+    "search-complete",
     "model-call-limit",
     "deadline",
     "cancelled",
@@ -259,6 +268,37 @@ class ProviderOptimizationLimits(ResearchModel):
         return self
 
 
+class PhaseLimits(ResearchModel):
+    generation_calls: Count
+    reflection_calls: Count
+    evaluation_calls: Annotated[Count, Field(gt=0, le=400)]
+
+
+class SeededPromptSpace(ResearchModel):
+    seed: Annotated[Count, Field(le=2**32 - 1)]
+    # Invalid and duplicate rows intentionally stay in the frozen space;
+    # if sampled they consume a slot and get a durable rejection.
+    prompts: tuple[Annotated[str, Field(max_length=8192)], ...] = Field(
+        min_length=1, max_length=100
+    )
+
+
+class GepaSearch(ResearchModel):
+    version: Literal["0.1.4"] = GEPA_VERSION
+    revision: Literal["8b0ce6cd99a234f6b74daf37558a2ac0ce18f975"] = GEPA_REVISION
+    seed: Annotated[Count, Field(le=2**32 - 1)]
+    training_case_ids: tuple[PublicId, ...] = Field(min_length=1, max_length=31)
+    validation_case_ids: tuple[PublicId, ...] = Field(min_length=1, max_length=31)
+    max_metric_calls: Annotated[Count, Field(gt=0, le=400)]
+
+    @model_validator(mode="after")
+    def _distinct(self) -> Self:
+        ids = self.training_case_ids + self.validation_case_ids
+        if len(set(ids)) != len(ids):
+            raise ValueError("GEPA training and validation cases must be disjoint")
+        return self
+
+
 class ProviderOptimizationDraft(ResearchModel):
     optimization_id: PublicId
     scope: DeploymentScope
@@ -268,6 +308,18 @@ class ProviderOptimizationDraft(ResearchModel):
     generation_scope: DeploymentScope
     generator: StrategyRef
     allowed_operations: tuple[Operation, ...] = Field(min_length=1, max_length=6)
+    generation_mode: Literal["iterative", "single-round", "random", "gepa"] = Field(
+        default="iterative", exclude_if=lambda value: value == "iterative"
+    )
+    phase_limits: PhaseLimits | None = Field(
+        default=None, exclude_if=lambda value: value is None
+    )
+    prompt_space: SeededPromptSpace | None = Field(
+        default=None, exclude_if=lambda value: value is None
+    )
+    gepa: GepaSearch | None = Field(
+        default=None, exclude_if=lambda value: value is None
+    )
     alternatives: tuple[StrategyRef, ...] = Field(default=(), max_length=4)
     case_ids: tuple[PublicId, ...] = Field(default=(), max_length=32)
     selection: SelectionPolicy
@@ -276,6 +328,40 @@ class ProviderOptimizationDraft(ResearchModel):
 
     @model_validator(mode="after")
     def _consistent(self) -> Self:
+        if self.generation_mode == "single-round" and (
+            self.limits.max_iterations != 1
+            or self.limits.max_candidates != self.limits.candidates_per_iteration
+            or self.limits.no_improvement_patience
+        ):
+            raise ValueError("single-round requires one fixed candidate batch")
+        if (self.prompt_space is not None) != (self.generation_mode == "random") or (
+            (self.gepa is not None) != (self.generation_mode == "gepa")
+        ):
+            raise ValueError("provide settings for the selected search method")
+        if self.prompt_space is not None or self.gepa is not None:
+            if self.phase_limits is None or self.allowed_operations != (
+                "revise-instructions",
+            ):
+                raise ValueError(
+                    "external search requires phase ceilings and prompt-only proposals"
+                )
+            if self.phase_limits.generation_calls:
+                raise ValueError("use the explicit reflection allowance for GEPA")
+        if self.prompt_space is not None and (
+            self.limits.max_candidates > len(self.prompt_space.prompts)
+            or (self.phase_limits is not None and self.phase_limits.reflection_calls)
+        ):
+            raise ValueError(
+                "random search needs enough rows and no reflection allowance"
+            )
+        if (
+            self.gepa is not None
+            and self.phase_limits is not None
+            and not (
+                1 <= self.phase_limits.reflection_calls <= self.limits.max_candidates
+            )
+        ):
+            raise ValueError("GEPA reflection allowance must fit the candidate limit")
         generation = self.generation_scope
         if (generation.project_id, generation.project_version) != (
             self.scope.project_id,
@@ -364,6 +450,12 @@ class GenerationRecord(ResearchModel):
     protocol: GenerationProtocol = GENERATION_PROTOCOL
     input_sha256: Digest
     observation: RecordedStudyObservation
+    dispatch_kind: Literal["generation", "reflection", "sample"] = Field(
+        default="generation", exclude_if=lambda value: value == "generation"
+    )
+    sample_index: Count | None = Field(
+        default=None, exclude_if=lambda value: value is None
+    )
     proposal: dict[str, JsonValue] | None = None
 
 
@@ -397,6 +489,31 @@ class EvaluationRecord(ResearchModel):
 
 class StartRecord(ResearchModel):
     started_at: Timestamp
+
+
+class GepaSelection(ResearchModel):
+    candidate_id: PublicId
+    scores: tuple[float, ...]
+    metric_calls: Count | None
+
+
+class SearchConsumption(ResearchModel):
+    generation_calls: Count
+    reflection_calls: Count
+    evaluation_calls: Count
+    dispatched_requests: Count
+    failed_requests: Count
+    input_tokens: Count | None
+    output_tokens: Count | None
+    settled_cost_usd: CostUsd | None
+    reserved_usd: CostUsd
+    retained_reservation_usd: CostUsd
+    unsettled_cost_requests: Count | None = Field(
+        default=None, exclude_if=lambda value: value is None
+    )
+    approved_requests: Count
+    approved_model_calls: Count
+    approved_cost_usd: CostUsd
 
 
 class StopRecord(ResearchModel):
@@ -456,13 +573,14 @@ class ProviderOptimizationUsage(ResearchModel):
     remaining_cost_usd: CostUsd
 
 
-REPORT_FORMAT: Literal[3] = 3
+type OptimizationReportFormat = Literal[1, 2, 3, 4]
+REPORT_FORMAT: OptimizationReportFormat = 4
 
 
 class ProviderOptimizationReport(ResearchModel):
     # Format 1 reports omit this field and the arms' input and output tokens;
     # they keep verifying against their original digest.
-    format_version: Literal[1, 2, 3] = Field(
+    format_version: OptimizationReportFormat = Field(
         default=1, exclude_if=lambda value: value == 1
     )
     plan_sha256: Digest
@@ -473,6 +591,12 @@ class ProviderOptimizationReport(ResearchModel):
     iterations_completed: Count
     stopping_reason: StopReason
     usage: ProviderOptimizationUsage
+    search_consumption: SearchConsumption | None = Field(
+        default=None, exclude_if=lambda value: value is None
+    )
+    gepa_selection: GepaSelection | None = Field(
+        default=None, exclude_if=lambda value: value is None
+    )
     selection: CandidateSelection
     recommendation: Literal["recommend", "preserve-baseline", "abstain"]
     recommended_candidate_id: PublicId | None = None
@@ -605,6 +729,15 @@ class ProviderOptimizations:
         if not now < draft.deadline <= now + timedelta(hours=1):
             raise ProviderError("optimization-deadline-out-of-range")
         suite, cases = self._cases(draft)
+        if draft.gepa is not None:
+            try:
+                verify_gepa()
+            except ValueError:
+                raise ProviderError("optimization-gepa-version-unavailable") from None
+            if set(draft.gepa.training_case_ids + draft.gepa.validation_case_ids) != {
+                case.case_id for case in cases
+            }:
+                raise ProviderError("optimization-gepa-development-split-mismatch")
         project = self._registry.get_project(
             draft.scope.project_id, draft.scope.project_version
         )
@@ -694,18 +827,38 @@ class ProviderOptimizations:
                 raise ProviderError("optimization-ceiling-unavailable") from None
             ceiling = max(ceiling, probe_intent.reservation_usd)
         baseline_total = _money_sum(step.intent.reservation_usd for step in attempts)
-        per_candidate = _money_sum(
-            [generation.reservation_usd, *(ceiling for _ in cases)]
-        )
-        minimum = _money_sum([baseline_total, per_candidate])
+        candidate_block = _money_sum(ceiling for _ in cases)
         count = draft.limits.max_candidates
-        worst = _money_sum([baseline_total, *(per_candidate for _ in range(count))])
-        requests = len(cases) + count * (1 + len(cases))
+        is_random = draft.prompt_space is not None
+        generation_cost = Decimal(0) if is_random else generation.reservation_usd
+        minimum = _money_sum([baseline_total, candidate_block, generation_cost])
+        minimum_requests = 2 * len(cases) + int(not is_random)
+        proposal_calls = count if not is_random else 0
+        evaluation_calls = len(cases) * (count + 1)
+        if draft.phase_limits is not None:
+            if draft.phase_limits.evaluation_calls < 2 * len(cases):
+                raise ProviderError("optimization-evaluation-limit-insufficient")
+            evaluation_calls = min(
+                evaluation_calls, draft.phase_limits.evaluation_calls
+            )
+            proposal_calls = min(
+                count,
+                draft.phase_limits.generation_calls
+                + draft.phase_limits.reflection_calls,
+            )
+        worst = _money_sum(
+            [
+                baseline_total,
+                *[ceiling for _ in range(evaluation_calls - len(cases))],
+                *[generation_cost for _ in range(proposal_calls)],
+            ]
+        )
+        requests = evaluation_calls + proposal_calls
         if minimum > cap:
             raise ProviderError("optimization-budget-insufficient")
         if (
-            2 * len(cases) + 1 > draft.limits.max_requests
-            or 2 * len(cases) + 1 > draft.limits.max_model_calls
+            min(draft.limits.max_requests, draft.limits.max_model_calls)
+            < minimum_requests
         ):
             raise ProviderError("optimization-request-limit-insufficient")
         plan = ProviderOptimizationPlan(
@@ -714,7 +867,7 @@ class ProviderOptimizations:
             evidence=self._evidence,
             baseline_attempts=tuple(attempts),
             generator_provider=generation.provider,
-            generation_reservation_usd=generation.reservation_usd,
+            generation_reservation_usd=generation_cost,
             candidate_case_ceiling_usd=ceiling,
             baseline_reservation_usd=baseline_total,
             minimum_iteration_usd=minimum,
@@ -863,8 +1016,10 @@ class ProviderOptimizations:
                 or not plan.minimum_iteration_usd
                 <= approval.max_cost_usd
                 <= limits.max_cost_usd
-                or approval.max_requests < 2 * len(plan.baseline_attempts) + 1
-                or approval.max_model_calls < 2 * len(plan.baseline_attempts) + 1
+                or approval.max_requests
+                < 2 * len(plan.baseline_attempts) + int(plan.draft.prompt_space is None)
+                or approval.max_model_calls
+                < 2 * len(plan.baseline_attempts) + int(plan.draft.prompt_space is None)
             ):
                 raise ProviderError("optimization-approval-mismatch")
             self._gateway.check_study_capacity(
@@ -952,7 +1107,7 @@ class ProviderOptimizations:
     def _guard(
         self, plan: ProviderOptimizationPlan, approval: ProviderOptimizationApproval
     ) -> Callable[[sqlite3.Connection, RuntimeIntent], None]:
-        return namespace_guard(
+        shared = namespace_guard(
             self._ledger,
             plan.draft.scope.project_id,
             self.namespace(plan.draft.scope, plan.draft.optimization_id),
@@ -961,6 +1116,34 @@ class ProviderOptimizations:
             max_cost_usd=approval.max_cost_usd,
             code="optimization",
         )
+
+        limits = plan.draft.phase_limits
+        if limits is None:
+            return shared
+        prefix = self.namespace(plan.draft.scope, plan.draft.optimization_id)
+
+        def check(db: sqlite3.Connection, intent: RuntimeIntent) -> None:
+            shared(db, intent)
+            marker = intent.request_id.removeprefix(prefix)[0]
+            markers, limit = {
+                "b": (("b", "c"), limits.evaluation_calls),
+                "c": (("b", "c"), limits.evaluation_calls),
+                "g": (("g",), limits.generation_calls),
+                "r": (("r",), limits.reflection_calls),
+            }[marker]
+            consumed = sum(
+                self._ledger.prefix_usage(
+                    db,
+                    intent.project_id,
+                    prefix + value,
+                    exclude_request_id=intent.request_id,
+                ).requests_used
+                for value in markers
+            )
+            if consumed >= limit:
+                raise RuntimeGatewayError("optimization-phase-limit")
+
+        return check
 
     def _require(
         self,
@@ -1007,6 +1190,8 @@ class ProviderOptimizations:
             raise _Stop("uncertain-execution")
         if observation.status == "refused":
             code = observation.error_code or ""
+            if code == "optimization-phase-limit":
+                raise _Stop("phase-limit")
             if code == "optimization-budget-exhausted":
                 raise _Stop("budget-exhausted")
             if code == "study-job-cancelled":
@@ -1120,6 +1305,16 @@ class ProviderOptimizations:
             # Selection would abstain for want of baseline evidence, so a
             # generated candidate could never be compared: spend nothing more.
             raise _Stop("baseline-unavailable")
+        if draft.prompt_space is not None:
+            self._random_search(
+                plan, approval, suite, cases, records, checkpoint, cancelled
+            )
+            raise _Stop("search-complete")
+        if draft.gepa is not None:
+            self._gepa_search(
+                plan, approval, suite, cases, records, checkpoint, cancelled
+            )
+            raise _Stop("search-complete")
         produced = sum(1 for key in records if key.startswith("candidate-"))
         before, stale = "baseline", 0
         for iteration in range(1, draft.limits.max_iterations + 1):
@@ -1128,9 +1323,19 @@ class ProviderOptimizations:
                 done = IterationRecord.model_validate(records[marker])
                 before, stale = done.incumbent, done.unchanged_iterations
                 continue
+            keys = []
             for index in range(1, draft.limits.candidates_per_iteration + 1):
                 key = f"candidate-{iteration}-{index}"
-                if key in records:
+                keys.append(key)
+                if key not in records:
+                    if produced >= draft.limits.max_candidates:
+                        raise _Stop("candidate-limit")
+                    checkpoint()
+                    self._generate(
+                        plan, approval, cases, records, iteration, index, cancelled
+                    )
+                    produced += 1
+                if draft.generation_mode == "iterative":
                     self._evaluate(
                         plan,
                         approval,
@@ -1141,17 +1346,18 @@ class ProviderOptimizations:
                         checkpoint,
                         cancelled,
                     )
-                    continue
-                if produced >= draft.limits.max_candidates:
-                    raise _Stop("candidate-limit")
-                checkpoint()
-                self._generate(
-                    plan, approval, cases, records, iteration, index, cancelled
-                )
-                produced += 1
-                self._evaluate(
-                    plan, approval, suite, cases, records, key, checkpoint, cancelled
-                )
+            if draft.generation_mode == "single-round":
+                for key in keys:
+                    self._evaluate(
+                        plan,
+                        approval,
+                        suite,
+                        cases,
+                        records,
+                        key,
+                        checkpoint,
+                        cancelled,
+                    )
             after = self._incumbent(plan, records).label
             stale = stale + 1 if after == before else 0
             before = after
@@ -1167,6 +1373,246 @@ class ProviderOptimizations:
             if patience and stale >= patience:
                 raise _Stop("no-improvement")
         raise _Stop("iteration-limit")
+
+    def _random_search(
+        self,
+        plan: ProviderOptimizationPlan,
+        approval: ProviderOptimizationApproval,
+        suite: DevelopmentSuite,
+        cases: tuple[DevelopmentCase, ...],
+        records: dict[str, dict[str, Any]],
+        checkpoint: Callable[[], None],
+        cancelled: Callable[[], bool],
+    ) -> None:
+        space = plan.draft.prompt_space
+        assert space is not None
+        indices = sample_indices(
+            len(space.prompts), seed=space.seed, count=plan.draft.limits.max_candidates
+        )
+        for index, slot in enumerate(indices, start=1):
+            checkpoint()
+            request_id = (
+                self.namespace(plan.draft.scope, plan.draft.optimization_id)
+                + f"sample-{index}"
+            )
+            generation = GenerationRecord(
+                iteration=1,
+                index=index,
+                request_id=request_id,
+                generator=plan.draft.generator,
+                generator_model=plan.generator_provider,
+                protocol=plan.protocol,
+                input_sha256=input_digest(space.model_dump(mode="json")),
+                observation=RecordedStudyObservation(
+                    request_id=request_id, status="not-dispatched"
+                ),
+                proposal={
+                    "operation": "revise-instructions",
+                    **{str(key): value for key, value in UNCHANGED.items()},
+                    "system_prompt": space.prompts[slot],
+                    "rationale": "Seeded search slot.",
+                },
+                dispatch_kind="sample",
+                sample_index=slot,
+            )
+            self._register_search_candidate(plan, cases, records, generation)
+            self._evaluate(
+                plan,
+                approval,
+                suite,
+                cases,
+                records,
+                f"candidate-1-{index}",
+                checkpoint,
+                cancelled,
+            )
+
+    def _register_search_candidate(
+        self,
+        plan: ProviderOptimizationPlan,
+        cases: tuple[DevelopmentCase, ...],
+        records: dict[str, dict[str, Any]],
+        generation: GenerationRecord,
+    ) -> None:
+        suffix = f"1-{generation.index}"
+        generation_key = "generation-" + suffix
+        if generation_key not in records:
+            self._store(plan, records, generation_key, generation)
+        elif GenerationRecord.model_validate(records[generation_key]) != generation:
+            raise ProviderError("optimization-search-replay-mismatch")
+        key = "candidate-" + suffix
+        if key not in records:
+            self._store(
+                plan, records, key, self._validate(plan, cases, records, generation)
+            )
+
+    def _gepa_search(
+        self,
+        plan: ProviderOptimizationPlan,
+        approval: ProviderOptimizationApproval,
+        suite: DevelopmentSuite,
+        cases: tuple[DevelopmentCase, ...],
+        records: dict[str, dict[str, Any]],
+        checkpoint: Callable[[], None],
+        cancelled: Callable[[], bool],
+    ) -> None:
+        draft = plan.draft
+        settings = draft.gepa
+        limits = draft.phase_limits
+        schema = plan.proposal_schema
+        assert settings is not None and limits is not None and schema is not None
+        baseline = self._strategy(draft.scope, draft.baseline).system_prompt
+        by_case = {case.case_id: case for case in cases}
+        namespace = self.namespace(draft.scope, draft.optimization_id)
+        calls = 0
+
+        def evaluate(prompt: str, ids: tuple[str, ...]) -> list[float]:
+            checkpoint()
+            if prompt == baseline:
+                label = "baseline"
+            else:
+                candidate = next(
+                    (
+                        row
+                        for row in self._candidates(records)
+                        if row.accepted
+                        and row.provider is not None
+                        and row.provider.system_prompt == prompt
+                    ),
+                    None,
+                )
+                if candidate is None:
+                    return [0.0] * len(ids)
+                self._evaluate(
+                    plan,
+                    approval,
+                    suite,
+                    # GEPA can pad a minibatch with a repeated case. Dispatch
+                    # each case once and return scores in the original order.
+                    tuple(by_case[case] for case in dict.fromkeys(ids)),
+                    records,
+                    f"candidate-1-{candidate.index}",
+                    checkpoint,
+                    cancelled,
+                )
+                label = "evaluation-" + candidate.candidate_id
+            return [
+                float(
+                    EvaluationRecord.model_validate(
+                        records[f"{label}-{case}"]
+                    ).observation.passed
+                    is True
+                )
+                for case in ids
+            ]
+
+        def reflect(prompt: str) -> str:
+            nonlocal calls
+            checkpoint()
+            if calls >= limits.reflection_calls:
+                raise _Stop("phase-limit")
+            calls += 1
+            key = f"generation-1-{calls}"
+            text = self._bounded(
+                {
+                    "instruction": "Return one revise-instructions proposal "
+                    "in the registered JSON schema.",
+                    "objective": draft.objective,
+                    "reflection": prompt,
+                    "development_evidence": [],
+                }
+            )
+            request = RuntimeRequest(
+                scope=draft.generation_scope,
+                request_id=f"{namespace}r{calls}",
+                input={"text": text},
+                deadline=draft.deadline,
+            )
+            digest = input_digest(request.input)
+            if key in records:
+                generation = GenerationRecord.model_validate(records[key])
+                if generation.input_sha256 != digest:
+                    raise ProviderError("optimization-search-replay-mismatch")
+            else:
+                target = self._constrained_generator(draft, schema)
+                try:
+                    intent = self._gateway.study_intent(
+                        request,
+                        target.ref,
+                        max_cost=approval.max_cost_usd,
+                        candidate=target,
+                    )
+                except (ProviderError, RuntimeGatewayError):
+                    raise _Stop("dispatch-refused") from None
+                observation, response = self._dispatch(
+                    plan,
+                    approval,
+                    request,
+                    intent,
+                    cancelled,
+                    target,
+                )
+                output = (
+                    response.output if response and observation.valid_output else None
+                )
+                generation = GenerationRecord(
+                    iteration=1,
+                    index=calls,
+                    request_id=request.request_id,
+                    generator=draft.generator,
+                    generator_model=plan.generator_provider,
+                    protocol=plan.protocol,
+                    dispatch_kind="reflection",
+                    input_sha256=digest,
+                    proposal=output if isinstance(output, dict) else None,
+                    observation=observation,
+                )
+            self._register_search_candidate(plan, cases, records, generation)
+            self._halt(generation.observation)
+            proposed = (generation.proposal or {}).get("system_prompt")
+            return proposed if isinstance(proposed, str) else ""
+
+        if "gepa-selection" in records:
+            result = GepaSelection.model_validate(records["gepa-selection"])
+        else:
+            prompt, scores, metric_calls = optimize_prompt(
+                baseline,
+                settings.training_case_ids,
+                settings.validation_case_ids,
+                evaluate=evaluate,
+                reflect=reflect,
+                reflection_limit_reached=lambda: calls >= limits.reflection_calls,
+                max_metric_calls=settings.max_metric_calls,
+                seed=settings.seed,
+            )
+            candidate = next(
+                (
+                    row
+                    for row in self._candidates(records)
+                    if row.accepted
+                    and row.provider is not None
+                    and row.provider.system_prompt == prompt
+                ),
+                None,
+            )
+            label = candidate.candidate_id if candidate is not None else "baseline"
+            result = GepaSelection(
+                candidate_id=label, scores=tuple(scores), metric_calls=metric_calls
+            )
+            self._store(plan, records, "gepa-selection", result)
+        for candidate in self._candidates(records):
+            if candidate.candidate_id == result.candidate_id:
+                self._evaluate(
+                    plan,
+                    approval,
+                    suite,
+                    cases,
+                    records,
+                    f"candidate-1-{candidate.index}",
+                    checkpoint,
+                    cancelled,
+                )
+                break
 
     def _incumbent(
         self, plan: ProviderOptimizationPlan, records: dict[str, dict[str, Any]]
@@ -1213,19 +1659,20 @@ class ProviderOptimizations:
         baseline = self._arm(plan, records, "baseline", cases)
         baseline_prompt = self._strategy(draft.scope, draft.baseline).system_prompt
         evidence.append(_evidence("baseline", None, baseline_prompt, baseline))
-        for candidate in self._candidates(records):
-            arm = (
-                self._arm(plan, records, candidate.candidate_id, cases)
-                if candidate.accepted
-                else None
-            )
-            prompt = (
-                candidate.provider.system_prompt
-                if candidate.provider is not None
-                else None
-            )
-            entry = _evidence(candidate.candidate_id, candidate, prompt, arm)
-            evidence.append(entry)
+        if draft.generation_mode == "iterative":
+            for candidate in self._candidates(records):
+                arm = (
+                    self._arm(plan, records, candidate.candidate_id, cases)
+                    if candidate.accepted
+                    else None
+                )
+                prompt = (
+                    candidate.provider.system_prompt
+                    if candidate.provider is not None
+                    else None
+                )
+                entry = _evidence(candidate.candidate_id, candidate, prompt, arm)
+                evidence.append(entry)
         produced = len(self._candidates(records))
         if plan.protocol == GENERATION_PROTOCOL_V2:
             return self._bounded(
@@ -1406,7 +1853,10 @@ class ProviderOptimizations:
                 **fields,
             )
 
-        if proposal is None or generation.observation.status != "executed":
+        if proposal is None or (
+            generation.dispatch_kind != "sample"
+            and generation.observation.status != "executed"
+        ):
             return reject("generator-output-invalid")
         if not PROPOSAL_SCHEMA.accepts(proposal):
             return reject("proposal-schema-invalid")
@@ -1427,7 +1877,13 @@ class ProviderOptimizations:
             return reject("operation-not-allowed", ("operation",), **fields)
         if not rationale.strip() or len(rationale) > 2000:
             return reject("rationale-invalid", ("rationale",), **fields)
-        incumbent = self._incumbent(plan, records)
+        if generation.dispatch_kind == "generation":
+            incumbent = self._incumbent(plan, records)
+        else:
+            parent = draft.baseline
+            incumbent = _Incumbent(
+                "baseline", parent, self._strategy(draft.scope, parent), parent
+            )
         current = incumbent.provider
         expected = TARGET_FIELD[operation]
         values: dict[ProposalField, JsonValue] = {
@@ -1752,19 +2208,87 @@ class ProviderOptimizations:
     ) -> CandidateSelection:
         _, cases = self._cases(plan.draft)
         baseline = _measurement(self._arm(plan, records, "baseline", cases))
+        chosen = None
+        if plan.draft.gepa is not None:
+            record = records.get("gepa-selection")
+            chosen = (
+                GepaSelection.model_validate(record).candidate_id
+                if record
+                else "baseline"
+            )
         candidates = tuple(
             _measurement(self._arm(plan, records, row.candidate_id, cases))
             for row in self._candidates(records)
-            if row.accepted
+            if row.accepted and (chosen is None or row.candidate_id == chosen)
         )
         return select_candidate(baseline, candidates, plan.draft.selection)
+
+    def _search_consumption(
+        self,
+        plan: ProviderOptimizationPlan,
+        approval: ProviderOptimizationApproval,
+        format_version: OptimizationReportFormat,
+    ) -> SearchConsumption | None:
+        if plan.draft.phase_limits is None:
+            return None
+        scope = plan.draft.scope
+        prefix = self.namespace(scope, plan.draft.optimization_id)
+        rows = [
+            row
+            for row in self._ledger.project_attempts(
+                scope.project_id, scope.project_version
+            )
+            if row.intent.request_id.startswith(prefix)
+            and not (row.state == "cancelled" and row.dispatch_sha256 is None)
+        ]
+        actual = []
+        retained = []
+        inputs = []
+        outputs = []
+        failed = dispatched = 0
+        for row in rows:
+            observation = row.observation
+            if row.dispatch_sha256 is not None:
+                dispatched += 1
+            if observation is not None:
+                failed += int(observation.status != "success")
+                if observation.metrics.input_tokens is not None:
+                    inputs.append(observation.metrics.input_tokens)
+                if observation.metrics.output_tokens is not None:
+                    outputs.append(observation.metrics.output_tokens)
+            if (
+                row.state == "settled"
+                and observation is not None
+                and observation.status != "timeout"
+                and observation.metrics.cost_usd is not None
+            ):
+                actual.append(observation.metrics.cost_usd)
+            else:
+                retained.append(row.intent.reservation_usd)
+        markers = [row.intent.request_id.removeprefix(prefix)[0] for row in rows]
+        return SearchConsumption(
+            generation_calls=markers.count("g"),
+            reflection_calls=markers.count("r"),
+            evaluation_calls=markers.count("b") + markers.count("c"),
+            dispatched_requests=dispatched,
+            failed_requests=failed,
+            input_tokens=sum(inputs) if len(inputs) == len(rows) else None,
+            output_tokens=sum(outputs) if len(outputs) == len(rows) else None,
+            settled_cost_usd=_money_sum(actual) if actual or not rows else None,
+            reserved_usd=_money_sum(row.intent.reservation_usd for row in rows),
+            retained_reservation_usd=_money_sum(retained),
+            unsettled_cost_requests=len(retained) if format_version >= 4 else None,
+            approved_requests=approval.max_requests,
+            approved_model_calls=approval.max_model_calls,
+            approved_cost_usd=approval.max_cost_usd,
+        )
 
     def _report(
         self,
         plan: ProviderOptimizationPlan,
         approval: ProviderOptimizationApproval,
         records: dict[str, dict[str, Any]],
-        format_version: Literal[1, 2, 3],
+        format_version: OptimizationReportFormat,
     ) -> ProviderOptimizationReport:
         split = format_version >= 2
         errors = format_version >= 3
@@ -1810,6 +2334,10 @@ class ProviderOptimizations:
             iterations_completed=stop.iterations_completed,
             stopping_reason=stop.reason,
             usage=self._remaining(self._usage(plan), approval),
+            search_consumption=self._search_consumption(plan, approval, format_version),
+            gepa_selection=GepaSelection.model_validate(records["gepa-selection"])
+            if "gepa-selection" in records
+            else None,
             selection=selection,
             recommendation=selection.action,
             recommended_candidate_id=recommended,
@@ -1826,7 +2354,9 @@ class ProviderOptimizations:
             row = self._row(db, draft.scope.project_id, draft.optimization_id)
             if row["report"] is not None:
                 return self._read_report(row)
-            report = self._report(plan, approval, records, REPORT_FORMAT)
+            # Only phase-accounted runs expose the format 4 measurements.
+            format_version = REPORT_FORMAT if draft.phase_limits is not None else 3
+            report = self._report(plan, approval, records, format_version)
             db.execute(
                 """UPDATE provider_optimizations SET report_sha256 = ?, report = ?
                 WHERE project_id = ? AND optimization_id = ?""",
@@ -1873,9 +2403,9 @@ class ProviderOptimizations:
             raise ProviderError("optimization-recovery-not-ready")
         recorded = self._publish(plan, approval, records)
         rebuilt = self._report(plan, approval, records, recorded.format_version)
-        if rebuilt.model_dump(exclude={"usage"}) != recorded.model_dump(
-            exclude={"usage"}
-        ):
+        if rebuilt.model_dump(
+            exclude={"usage", "search_consumption"}
+        ) != recorded.model_dump(exclude={"usage", "search_consumption"}):
             raise ProviderError("optimization-report-integrity-failed")
         return recorded
 

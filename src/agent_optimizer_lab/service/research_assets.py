@@ -125,6 +125,12 @@ class PromptStrategyRegistration(ResearchModel):
     variables: PromptVariables = Field(default_factory=dict)
 
 
+def normalized_case_digest(text: str) -> str:
+    """Identify case text across punctuation, spacing and case differences."""
+    normalized = " ".join(re.sub(r"[^\w\s]", " ", text.casefold()).split())
+    return input_digest(normalized)
+
+
 class DatasetCase(ResearchModel):
     case_id: PublicId
     split: Literal["development", "evaluation"]

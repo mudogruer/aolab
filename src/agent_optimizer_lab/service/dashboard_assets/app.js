@@ -1900,6 +1900,45 @@
     await refresh();
   }
 
+  function comparativeEvidence(ctx) {
+    if (!isOwner()) return [];
+    const results = element("div");
+    const report = element("div");
+    const load = button("Load verified comparisons", async () => {
+      const query = {project_id: ctx.project.project_id};
+      try {
+        const entries = await api("/v1/comparisons", query, ctx);
+        if (ctx.signal.aborted) return;
+        const groups = new Map();
+        for (const entry of entries) {
+          if (!groups.has(entry.evidence)) groups.set(entry.evidence, []);
+          groups.get(entry.evidence).push(entry);
+        }
+        async function open(run) {
+          try {
+            const path = "/v1/comparisons/" + encodeURIComponent(run.comparison_id) + "/report";
+            const value = await api(path, query, ctx);
+            if (!ctx.signal.aborted) report.replaceChildren(element("h3", run.comparison_id + " · " + value.evidence), table(
+              ["Arm", "Accuracy", "Macro F1", "Coverage", "Input tokens", "Output tokens", "Inference USD"],
+              value.arms.map(arm => [arm.method, arm.accuracy, arm.macro_f1, arm.coverage,
+                arm.input_tokens, arm.output_tokens, arm.cost_usd]), "No arm observations"));
+          } catch (error) {
+            if (!ctx.signal.aborted) report.replaceChildren(empty(optimizationError(error)));
+          }
+        }
+        results.replaceChildren(...(groups.size ? [...groups].map(([evidence, runs]) =>
+          append(element("section"), element("h3", evidence), table(
+            ["Comparison", "Integrity", "Coverage"],
+            runs.map(run => [run.integrity === "verified" ? button(run.comparison_id, () => open(run)) : run.comparison_id,
+              run.integrity, run.complete === null ? null : run.complete ? "Complete" : "Incomplete"]),
+            "No comparisons"))) : [empty("No comparisons")]));
+      } catch (error) {
+        if (!ctx.signal.aborted) results.replaceChildren(empty(optimizationError(error)));
+      }
+    });
+    return [panel("Comparative research evidence", load, results, report)];
+  }
+
   async function loadEvidence(ctx) {
     const [records] = await Promise.all([allPages("/v1/evidence", ctx.query, ctx), loadResearchMemory(ctx)]);
     const target = scoped(ctx, "evidence-list");
@@ -1935,7 +1974,7 @@
     }
     search.addEventListener("input", () => update());
     dimensions.forEach(({control}) => control.addEventListener("change", () => update()));
-    target.replaceChildren(panel("Legacy experiment records",
+    target.replaceChildren(...comparativeEvidence(ctx), panel("Legacy experiment records",
       element("p", "Offline benchmark evidence records. Provider studies, optimizations and held-out evaluations are listed in the research history above.", "subhead"),
       ...(records.length ? [append(element("div", null, "fields filters"),
         field("Search", search), ...dimensions.map(({label, control}) => field(label, control))), results] :
@@ -3835,7 +3874,7 @@
         graph("Execution latency", samples.map((item, index) => ["Execution " + (index + 1), item.latency_ms]), latency),
         table(["Observation", "Latency", "Input", "Output", "Model calls", "Tool calls", "Cost"], measured, "No measurements are available for these executions."));
     });
-    target.replaceChildren(...(history ? [researchOverview(history)] : []), panel("Compare compatible experiments",
+    target.replaceChildren(...(history ? [researchOverview(history)] : []), ...comparativeEvidence(ctx), panel("Compare compatible experiments",
       records.length > 1 ? append(element("div", null, "fields filters"), field("First evidence record", left), field("Second evidence record", right)) :
         append(element("div"), empty("Comparisons need at least two compatible legacy evidence records. Provider research is summarized in the research overview above."),
           button("Open Experiments", () => navigate("jobs"))), comparison),
@@ -6833,6 +6872,168 @@
     return found.filter(Boolean);
   }
 
+  function comparisonInspector(ctx) {
+    const target = scoped(ctx, "comparative-research");
+    if (!target) return;
+    if (!isOwner()) {
+      target.replaceChildren();
+      return;
+    }
+    const identity = element("input");
+    identity.id = "comparison-id";
+    identity.maxLength = 128;
+    const result = element("div");
+    result.setAttribute("aria-live", "polite");
+    const inspect = button("Inspect comparison", async () => {
+      const id = identity.value.trim();
+      if (!id) {
+        result.replaceChildren(empty("Enter a comparison ID."));
+        return;
+      }
+      const path = "/v1/comparisons/" + encodeURIComponent(id);
+      inspect.disabled = true;
+      try {
+        const query = {project_id: ctx.project.project_id};
+        const progress = await api(path + "/progress", query, ctx);
+        if (ctx.signal.aborted) return;
+        result.replaceChildren(element("p",
+          progress.observed + " / " + progress.planned + " observed · " + progress.evidence +
+          " · Reserved USD " + progress.reservation_usd));
+        if (!progress.report_available) return;
+        const report = await api(path + "/report", query, ctx);
+        if (ctx.signal.aborted) return;
+        result.append(table(
+          ["Method", "Provenance", "Accuracy", "Macro F1", "Reliability", "Coverage", "Input tokens",
+            "Output tokens", "Inference USD", "Search USD", "Median ms", "P95 ms"],
+          report.arms.map(arm => [arm.method, arm.origin, arm.accuracy, arm.macro_f1, arm.reliability,
+            arm.coverage, arm.input_tokens, arm.output_tokens, arm.cost_usd,
+            arm.optimization_overhead_usd, arm.median_ms, arm.p95_ms]),
+          "No arm observations"));
+        for (const arm of report.arms) {
+          const details = append(element("details"),
+            element("summary", "Confusion matrix · " + arm.method),
+            table(["Actual label", ...report.labels, "Invalid or missing"],
+              arm.confusion.map((row, index) => [report.labels[index], ...row]),
+              "No classification observations"));
+          result.append(details);
+        }
+        result.append(table(
+          ["Arm vs baseline", "Pairs", "Accuracy difference", "Paired 95% interval", "Holm-adjusted p"],
+          report.paired.map(pair => [pair.arm_id, pair.pairs, pair.difference,
+            pair.interval_95?.join(" to "), pair.mcnemar_holm_p]),
+          "No paired observations"));
+        result.append(element("p", report.complete ?
+          "Complete paired schedule. Statistical estimates are descriptive." :
+          "Incomplete paired schedule. No confirmatory verdict."));
+      } catch (error) {
+        if (!ctx.signal.aborted) result.replaceChildren(empty(optimizationError(error)));
+      } finally {
+        inspect.disabled = false;
+      }
+    });
+    const file = element("input");
+    file.type = "file";
+    file.accept = ".json,application/json";
+    const review = element("div");
+    review.setAttribute("aria-live", "polite");
+    let reviewed = null;
+    file.addEventListener("change", () => {
+      reviewed = null;
+      review.replaceChildren();
+    });
+    const prepare = button("Preflight JSON", async () => {
+      const current = file.files?.[0];
+      if (!current) {
+        review.replaceChildren(empty("Choose an experiment submission JSON file."));
+        return;
+      }
+      prepare.disabled = true;
+      reviewed = null;
+      try {
+        const payload = JSON.parse(await current.text());
+        if (payload.draft?.scope?.project_id !== ctx.project.project_id ||
+            payload.draft?.scope?.project_version !== ctx.project.version) {
+          review.replaceChildren(empty("The submission must use the current project revision."));
+          return;
+        }
+        const prepared = await api("/v1/comparisons/preflight", {}, {...ctx, method: "POST", body: payload});
+        if (ctx.signal.aborted || current !== file.files?.[0]) return;
+        reviewed = {payload, prepared};
+        const freeze = button("Freeze reviewed comparison", async () => {
+          if (reviewed?.prepared !== prepared) return;
+          freeze.disabled = true;
+          try {
+            await api("/v1/comparisons/freeze", {}, {...ctx, method: "POST",
+              body: {...payload, plan_sha256: prepared.plan_sha256}});
+            if (ctx.signal.aborted || reviewed?.prepared !== prepared) return;
+            const id = payload.draft.comparison_id;
+            identity.value = id;
+            const approvalId = element("input");
+            approvalId.id = "comparison-approval-id";
+            approvalId.maxLength = 128;
+            const approvalStatus = element("p");
+            approvalStatus.setAttribute("aria-live", "polite");
+            const approve = button("Approve held-out execution", async () => {
+              if (reviewed?.prepared !== prepared || !approvalId.value.trim()) {
+                showStatus(approvalStatus, "Enter a separate held-out approval ID.", true);
+                return;
+              }
+              approve.disabled = true;
+              try {
+                await api("/v1/comparisons/" + encodeURIComponent(id) + "/approve",
+                  {project_id: ctx.project.project_id}, {...ctx, method: "POST", body: {
+                    approval_id: approvalId.value.trim(),
+                    plan_sha256: prepared.plan_sha256,
+                    max_requests: prepared.planned,
+                    max_cost_usd: prepared.reservation_usd,
+                    expires_at: payload.draft.deadline,
+                  }});
+                showStatus(approvalStatus, "Queued for the research worker.");
+              } catch (error) {
+                if (!ctx.signal.aborted) showStatus(approvalStatus, optimizationError(error), true);
+                approve.disabled = false;
+              }
+            });
+            review.append(field("Held-out approval ID", approvalId), approve, approvalStatus);
+          } catch (error) {
+            if (!ctx.signal.aborted) review.append(empty(optimizationError(error)));
+            freeze.disabled = false;
+          }
+        });
+        review.replaceChildren(element("p", prepared.planned + " requests · Reserve USD " +
+          prepared.reservation_usd + " · " + prepared.evidence),
+          table(["Method", "Version", "Prompt digest"],
+            prepared.finalists.map(arm => [arm.provenance.method, arm.provenance.method_version,
+              arm.prompt_sha256]), "No finalists"),
+          element("p", "Plan " + prepared.plan_sha256), freeze);
+      } catch (error) {
+        if (!ctx.signal.aborted) review.replaceChildren(empty(error instanceof SyntaxError ?
+          "The submission file is not valid JSON." : optimizationError(error)));
+      } finally {
+        prepare.disabled = false;
+      }
+    });
+    const history = element("div");
+    const list = button("Load comparison history", async () => {
+      try {
+        const entries = await api("/v1/comparisons", {project_id: ctx.project.project_id}, ctx);
+        if (!ctx.signal.aborted) history.replaceChildren(table(
+          ["Comparison", "Experiment", "Evidence", "Integrity"],
+          entries.map(entry => [button(entry.comparison_id, () => {
+            identity.value = entry.comparison_id;
+            inspect.click();
+          }), versioned(entry.experiment.identity, entry.experiment.revision),
+          entry.evidence, entry.integrity]), "No comparisons"));
+      } catch (error) {
+        if (!ctx.signal.aborted) history.replaceChildren(empty(optimizationError(error)));
+      }
+    });
+    const importForm = append(element("details"), element("summary", "Prepare a comparison"),
+      field("Comparative submission JSON", file), prepare, review);
+    target.replaceChildren(tabbed(panel("Comparative evaluation",
+      importForm, list, history, field("Comparison ID", identity), inspect, result), "compare"));
+  }
+
   async function loadProviderOptimization(ctx, opened = null) {
     const target = scoped(ctx, "provider-optimization");
     if (!target) return;
@@ -8221,6 +8422,7 @@
       tabbed(byId("provider-study"), "compare");
       tabbed(byId("job-list").parentElement, "history");
       tabbed(byId("job-result"), "history");
+      comparisonInspector(ctx);
       await loadProviderOptimization(ctx, opened);
       if (!ctx.signal.aborted) await loadStudio(ctx, "optimization");
     },
@@ -8278,7 +8480,7 @@
       node.hidden = false;
     }
     for (const id of ["research-memory", "overview", "setup", "projects", "providers", "playground", "evidence-list", "evidence-detail", "registry",
-      "prompts", "datasets", "evaluators", "studio", "provider-study", "provider-optimization", "job-list", "job-detail", "job-result", "receipt-detail", "access", "analytics", "system"]) {
+      "prompts", "datasets", "evaluators", "studio", "provider-study", "provider-optimization", "comparative-research", "job-list", "job-detail", "job-result", "receipt-detail", "access", "analytics", "system"]) {
       byId(id).replaceChildren();
     }
     fields.task.replaceChildren();

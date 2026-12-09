@@ -1,0 +1,10 @@
+cff-version: "1.2.0"
+message: "If you use Agent Optimizer Lab in research, please cite this software."
+type: software
+title: "Agent Optimizer Lab"
+authors:
+  - family-names: "Doğruer"
+    given-names: "Mustafa"
+version: "0.1.0-beta.1"
+repository-code: "https://github.com/mudogruer/aolab"
+license: "Apache-2.0"

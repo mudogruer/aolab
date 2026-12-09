@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Add owner-approved multi-arm prompt finalist evaluation, a versioned classification report, and comparative API, SDK and Workstation controls.
+- Add a native single-round generate-and-select mode and document the proposed BANKING77 comparison.
+- Add official optional GEPA and seeded random search through the governed optimizer, per-phase budget ceilings, and batched comparative resumption verified on 4,620 synthetic calls.
+
 ## 0.1.0-beta.1
 
 First public beta. Package version `0.1.0b1`.
