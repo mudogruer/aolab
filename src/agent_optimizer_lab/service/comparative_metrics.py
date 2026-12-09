@@ -2,7 +2,7 @@
 
 import math
 from collections import Counter
-from decimal import ROUND_CEILING
+from fractions import Fraction
 from typing import TYPE_CHECKING, Literal
 
 from agent_optimizer_lab.contracts import CostUsd, Count, _money_sum
@@ -12,6 +12,7 @@ from agent_optimizer_lab.service.comparative import (
     ComparisonObservation,
     ComparisonPlan,
     Method,
+    SearchResources,
     fingerprint,
 )
 from agent_optimizer_lab.service.provider_optimization import EvidenceKind
@@ -79,7 +80,7 @@ class PairedObservation(ResearchModel):
 
 
 class ComparisonReport(ResearchModel):
-    format_version: Literal[1] = 1
+    format_version: Literal[1, 2] = 1
     plan_sha256: Digest
     evidence: EvidenceKind
     labels: tuple[PublicId, ...]
@@ -116,6 +117,7 @@ def _arm(
     planned: int,
     rows: dict[tuple[str, int], ComparisonObservation],
     cases: dict[str, "DevelopmentCase"],
+    search_used: SearchResources,
 ) -> ArmMetrics:
     frozen = next(
         value for value in plan.finalists if value.provenance.arm_id == arm_id
@@ -191,7 +193,16 @@ def _arm(
         reasoning_tokens=_total([row.reasoning_tokens for row in values], complete),
         cost_usd=cost,
         cost_per_request_usd=cost / planned if cost is not None else None,
-        optimization_overhead_usd=finalist.search_used.settled_usd,
+        optimization_overhead_usd=search_used.settled_usd
+        if search_used.uncertain_usd == 0
+        and (
+            search_used.unsettled_cost_requests == 0
+            or (
+                frozen.origin != "managed-optimizer"
+                and search_used.unsettled_cost_requests is None
+            )
+        )
+        else None,
         median_ms=_percentile(latencies, 0.5)
         if complete and len(latencies) == planned
         else None,
@@ -260,9 +271,9 @@ def _pair(
         2 * sum(math.comb(discordant, i) for i in range(min(b, c) + 1)) / 2**discordant,
     )
     overhead = arm.optimization_overhead_usd
-    base_cost, candidate_cost = base_arm.cost_per_request_usd, arm.cost_per_request_usd
+    base_cost, candidate_cost = base_arm.cost_usd, arm.cost_usd
     savings = (
-        base_cost - candidate_cost
+        Fraction(base_cost) - Fraction(candidate_cost)
         if base_cost is not None and candidate_cost is not None
         else None
     )
@@ -276,9 +287,7 @@ def _pair(
         difference=(b - c) / n if n else None,
         interval_95=_paired_interval(a, b, c, d) if n and infer else None,
         mcnemar_exact_p=p if n and infer else None,
-        break_even_requests=int(
-            (overhead / savings).to_integral_value(rounding=ROUND_CEILING)
-        )
+        break_even_requests=math.ceil(Fraction(overhead) * arm.planned / savings)
         if overhead is not None and savings is not None and savings > 0
         else None,
     )
@@ -306,6 +315,7 @@ def build_report(
     cases: dict[str, "DevelopmentCase"],
     observations: dict[str, ComparisonObservation],
     usage: RuntimeUsage,
+    search_resources: dict[str, SearchResources],
 ) -> ComparisonReport:
     groups: dict[str, dict[tuple[str, int], ComparisonObservation]] = {
         arm.provenance.arm_id: {} for arm in plan.finalists
@@ -326,7 +336,8 @@ def build_report(
                 groups[step.arm_id][step.case_id, step.repetition] = row
     per_arm = len(cases) * plan.draft.repetitions
     arms = tuple(
-        _arm(plan, arm_id, per_arm, rows, cases) for arm_id, rows in groups.items()
+        _arm(plan, arm_id, per_arm, rows, cases, search_resources[arm_id])
+        for arm_id, rows in groups.items()
     )
     complete = all(arm.settled == arm.planned for arm in arms)
     baseline = next(arm for arm in arms if arm.method == "baseline")
@@ -342,6 +353,7 @@ def build_report(
         if arm.method != "baseline"
     )
     return ComparisonReport(
+        format_version=2,
         plan_sha256=plan.digest,
         evidence=plan.evidence,
         labels=plan.draft.labels,

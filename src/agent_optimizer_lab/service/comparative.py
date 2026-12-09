@@ -42,6 +42,7 @@ from agent_optimizer_lab.service.jobs import (
 )
 from agent_optimizer_lab.service.provider_optimization import (
     EvidenceKind,
+    ProviderOptimizationReport,
     ProviderOptimizations,
     dispatch_research,
     namespace_guard,
@@ -82,6 +83,9 @@ class SearchResources(ResearchModel):
     reserved_usd: CostUsd | None = None
     settled_usd: CostUsd | None = None
     uncertain_usd: CostUsd | None = None
+    unsettled_cost_requests: Count | None = Field(
+        default=None, exclude_if=lambda value: value is None
+    )
     wall_seconds: Count | None = None
     valid_candidates: Count | None = None
     invalid_candidates: Count | None = None
@@ -219,6 +223,40 @@ def fingerprint(record: ResearchModel) -> str:
     return input_digest(record.model_dump(mode="json"))
 
 
+def _native_search_resources(
+    arm: FinalistDraft, report: ProviderOptimizationReport
+) -> SearchResources:
+    if report.digest != arm.selection_sha256:
+        raise ProviderError("comparison-aolab-source-mismatch")
+    consumed = report.search_consumption
+    candidates = report.candidates
+    invalid = sum(not item.candidate.accepted for item in candidates)
+    verified = SearchResources(
+        requests=report.usage.requests,
+        model_calls=report.usage.model_calls,
+        valid_candidates=len(candidates) - invalid,
+        invalid_candidates=invalid,
+        rejected_candidates=invalid + len(report.selection.rejected),
+        evaluated_candidates=sum(
+            item.evaluation is not None and item.evaluation.observed > 0
+            for item in candidates
+        ),
+        generation_calls=consumed.generation_calls if consumed else None,
+        reflection_calls=consumed.reflection_calls if consumed else None,
+        evaluation_calls=consumed.evaluation_calls if consumed else None,
+        input_tokens=consumed.input_tokens if consumed else None,
+        output_tokens=consumed.output_tokens if consumed else None,
+        reserved_usd=consumed.reserved_usd if consumed else None,
+        settled_usd=consumed.settled_cost_usd if consumed else None,
+        uncertain_usd=consumed.retained_reservation_usd if consumed else None,
+        unsettled_cost_requests=consumed.unsettled_cost_requests if consumed else None,
+    )
+    for key, supplied in arm.search_used.model_dump().items():
+        if supplied is not None and supplied != getattr(verified, key):
+            raise ProviderError("comparison-native-search-usage-mismatch")
+    return verified
+
+
 def sample_prompts(
     space: tuple[Prompt, ...], *, seed: int, count: int
 ) -> tuple[str, ...]:
@@ -333,7 +371,6 @@ class ComparativeEvaluations:
                     or source.draft.scope != draft.scope
                     or source.draft.baseline != draft.baseline
                     or source.suite.digest != development_sha
-                    or report.digest != arm.selection_sha256
                     or report.evidence != self.evidence
                     or (
                         arm.method == "gepa"
@@ -353,8 +390,6 @@ class ComparativeEvaluations:
                     )
                     or set(source.draft.allowed_operations)
                     - {"revise-instructions", "compress-prompt", "restructure-prompt"}
-                    or arm.search_used.requests != report.usage.requests
-                    or arm.search_used.model_calls != report.usage.model_calls
                     or (
                         arm.search_budget.reserved_usd is not None
                         and report.usage.accounted_cost_usd
@@ -362,14 +397,14 @@ class ComparativeEvaluations:
                     )
                 ):
                     raise ProviderError("comparison-aolab-source-mismatch")
+                arm = arm.model_copy(
+                    update={"search_used": _native_search_resources(arm, report)}
+                )
                 consumed = report.search_consumption
                 if draft.search_budget_basis != "reported-only" and (
                     source.draft.phase_limits is None
                     or consumed is None
                     or source.draft.case_ids
-                    or arm.search_used.evaluation_calls != consumed.evaluation_calls
-                    or arm.search_used.reflection_calls != consumed.reflection_calls
-                    or arm.search_used.generation_calls != consumed.generation_calls
                     or (
                         draft.search_budget_basis == "evaluation-count"
                         and arm.search_budget.evaluation_calls
@@ -427,6 +462,10 @@ class ComparativeEvaluations:
             if prompt is None:
                 raise ProviderError("comparison-prompt-required")
             for key, limit in arm.search_budget.model_dump().items():
+                if key == "reserved_usd" and origin == "managed-optimizer":
+                    # The verified accounted cost was checked above. Gross historical
+                    # reservations include capacity released at settlement.
+                    continue
                 used = getattr(arm.search_used, key)
                 if limit is not None and (used is None or used > limit):
                     raise ProviderError("comparison-search-budget-mismatch")
@@ -816,6 +855,17 @@ class ComparativeEvaluations:
             or fingerprint(dataset) != plan.dataset_sha256
         ):
             raise ProviderError("comparison-storage-integrity")
+        # Older frozen plans can still run against their pinned reports. Rebind
+        # usage before dispatch without changing the original approval digest.
+        search_resources = {
+            arm.provenance.arm_id: _native_search_resources(
+                arm.provenance,
+                self.optimizations.report(project, arm.provenance.run_id),
+            )
+            if arm.origin == "managed-optimizer"
+            else arm.provenance.search_used
+            for arm in plan.finalists
+        }
         cases = {
             case.case_id: case for case in scored_cases(dataset.cases, structured=False)
         }
@@ -903,7 +953,7 @@ class ComparativeEvaluations:
             accounted = self.ledger.prefix_usage(
                 db, project, self._namespace(plan.draft)
             )
-        report = build_report(plan, cases, observations, accounted)
+        report = build_report(plan, cases, observations, accounted, search_resources)
         with self.providers.transaction(write=True) as db:
             db.execute(
                 "UPDATE comparative_runs SET report_digest = ?, report = ? "

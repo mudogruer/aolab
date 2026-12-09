@@ -508,6 +508,9 @@ class SearchConsumption(ResearchModel):
     settled_cost_usd: CostUsd | None
     reserved_usd: CostUsd
     retained_reservation_usd: CostUsd
+    unsettled_cost_requests: Count | None = Field(
+        default=None, exclude_if=lambda value: value is None
+    )
     approved_requests: Count
     approved_model_calls: Count
     approved_cost_usd: CostUsd
@@ -570,13 +573,14 @@ class ProviderOptimizationUsage(ResearchModel):
     remaining_cost_usd: CostUsd
 
 
-REPORT_FORMAT: Literal[3] = 3
+type OptimizationReportFormat = Literal[1, 2, 3, 4]
+REPORT_FORMAT: OptimizationReportFormat = 4
 
 
 class ProviderOptimizationReport(ResearchModel):
     # Format 1 reports omit this field and the arms' input and output tokens;
     # they keep verifying against their original digest.
-    format_version: Literal[1, 2, 3] = Field(
+    format_version: OptimizationReportFormat = Field(
         default=1, exclude_if=lambda value: value == 1
     )
     plan_sha256: Digest
@@ -1483,7 +1487,9 @@ class ProviderOptimizations:
                     plan,
                     approval,
                     suite,
-                    tuple(by_case[case] for case in ids),
+                    # GEPA can pad a minibatch with a repeated case. Dispatch
+                    # each case once and return scores in the original order.
+                    tuple(by_case[case] for case in dict.fromkeys(ids)),
                     records,
                     f"candidate-1-{candidate.index}",
                     checkpoint,
@@ -2218,7 +2224,10 @@ class ProviderOptimizations:
         return select_candidate(baseline, candidates, plan.draft.selection)
 
     def _search_consumption(
-        self, plan: ProviderOptimizationPlan, approval: ProviderOptimizationApproval
+        self,
+        plan: ProviderOptimizationPlan,
+        approval: ProviderOptimizationApproval,
+        format_version: OptimizationReportFormat,
     ) -> SearchConsumption | None:
         if plan.draft.phase_limits is None:
             return None
@@ -2268,6 +2277,7 @@ class ProviderOptimizations:
             settled_cost_usd=_money_sum(actual) if actual or not rows else None,
             reserved_usd=_money_sum(row.intent.reservation_usd for row in rows),
             retained_reservation_usd=_money_sum(retained),
+            unsettled_cost_requests=len(retained) if format_version >= 4 else None,
             approved_requests=approval.max_requests,
             approved_model_calls=approval.max_model_calls,
             approved_cost_usd=approval.max_cost_usd,
@@ -2278,7 +2288,7 @@ class ProviderOptimizations:
         plan: ProviderOptimizationPlan,
         approval: ProviderOptimizationApproval,
         records: dict[str, dict[str, Any]],
-        format_version: Literal[1, 2, 3],
+        format_version: OptimizationReportFormat,
     ) -> ProviderOptimizationReport:
         split = format_version >= 2
         errors = format_version >= 3
@@ -2324,7 +2334,7 @@ class ProviderOptimizations:
             iterations_completed=stop.iterations_completed,
             stopping_reason=stop.reason,
             usage=self._remaining(self._usage(plan), approval),
-            search_consumption=self._search_consumption(plan, approval),
+            search_consumption=self._search_consumption(plan, approval, format_version),
             gepa_selection=GepaSelection.model_validate(records["gepa-selection"])
             if "gepa-selection" in records
             else None,

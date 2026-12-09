@@ -398,22 +398,34 @@ def test_new_reports_split_tokens_and_old_formats_still_verify(
     tmp_path: Path,
 ) -> None:
     fixture = Fixture(tmp_path)
-    value = draft(limits=ONE)
+    value = draft(
+        limits=ONE,
+        phase_limits={
+            "generation_calls": 1,
+            "reflection_calls": 0,
+            "evaluation_calls": 6,
+        },
+    )
     _, report = run(fixture.host, value)
-    assert report.format_version == 3
+    assert report.format_version == 4
+    assert report.search_consumption is not None
+    assert report.search_consumption.unsettled_cost_requests == 0
     assert report.baseline.input_tokens is not None
     assert report.baseline.output_tokens is not None
     assert report.baseline.total_tokens == (
         report.baseline.input_tokens + report.baseline.output_tokens
     )
     optimizations = fixture.host.optimizations
-    # Store a format 1 report, as written before this change, and verify it.
+    # Verify the fields and digests of the previous report formats.
     plan = optimizations.plan(OPTIMIZATION_PROJECT, value.optimization_id)
     records = optimizations._records(plan)
     with optimizations._providers.transaction() as db:
         approval = optimizations._approval(
             optimizations._row(db, OPTIMIZATION_PROJECT, value.optimization_id)
         )
+    three = optimizations._report(plan, approval, records, 3)
+    three_payload = three.model_dump(mode="json")
+    assert "unsettled_cost_requests" not in three_payload["search_consumption"]
     # Format 2 omits case error codes; a stored format 2 report still verifies.
     two = optimizations._report(plan, approval, records, 2)
     assert two.model_dump(mode="json")["format_version"] == 2
@@ -425,22 +437,26 @@ def test_new_reports_split_tokens_and_old_formats_still_verify(
     dumped = old.model_dump(mode="json")
     assert "format_version" not in dumped
     assert "input_tokens" not in dumped["baseline"]
-    with optimizations._providers.transaction(write=True) as db:
-        db.execute(
-            """UPDATE provider_optimizations SET report_sha256 = ?, report = ?
-            WHERE project_id = ? AND optimization_id = ?""",
-            (
-                old.digest,
-                old.model_dump_json(),
-                OPTIMIZATION_PROJECT,
-                value.optimization_id,
-            ),
+    for historical in (three, two, old):
+        with optimizations._providers.transaction(write=True) as db:
+            db.execute(
+                """UPDATE provider_optimizations SET report_sha256 = ?, report = ?
+                WHERE project_id = ? AND optimization_id = ?""",
+                (
+                    historical.digest,
+                    historical.model_dump_json(),
+                    OPTIMIZATION_PROJECT,
+                    value.optimization_id,
+                ),
+            )
+        assert (
+            optimizations.report(OPTIMIZATION_PROJECT, value.optimization_id)
+            == historical
         )
-    assert optimizations.report(OPTIMIZATION_PROJECT, value.optimization_id) == old
-    assert (
-        optimizations.recover(OPTIMIZATION_PROJECT, value.optimization_id).digest
-        == old.digest
-    )
+        assert (
+            optimizations.recover(OPTIMIZATION_PROJECT, value.optimization_id).digest
+            == historical.digest
+        )
 
 
 def test_proposal_schema_endpoint_serves_the_canonical_schema(tmp_path: Path) -> None:

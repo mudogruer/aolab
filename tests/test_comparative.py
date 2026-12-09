@@ -1,5 +1,6 @@
 import json
 from datetime import UTC, datetime, timedelta
+from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
@@ -7,11 +8,13 @@ import pytest
 from fastapi.testclient import TestClient
 
 from agent_optimizer_lab.control import input_digest
-from agent_optimizer_lab.providers.vault import CredentialVault
+from agent_optimizer_lab.providers.vault import CredentialVault, ProviderError
 from agent_optimizer_lab.service.auth import ApiGrant
 from agent_optimizer_lab.service.comparative import (
     ComparisonApproval,
     ComparisonSubmission,
+    FreezeComparison,
+    fingerprint,
     sample_prompts,
 )
 from agent_optimizer_lab.service.comparative_metrics import ComparisonReport
@@ -54,8 +57,13 @@ class ComparativeFixture(Fixture):
         return reply
 
 
-def _submission(fixture: ComparativeFixture) -> ComparisonSubmission:
-    value = draft(allowed_operations=("revise-instructions", "compress-prompt"))
+def _submission(
+    fixture: ComparativeFixture, **optimization_changes: Any
+) -> ComparisonSubmission:
+    value = draft(
+        allowed_operations=("revise-instructions", "compress-prompt"),
+        **optimization_changes,
+    )
     _, optimized = run(fixture.host, value)
     arms: list[dict[str, Any]] = [
         {
@@ -88,12 +96,7 @@ def _submission(fixture: ComparativeFixture) -> ComparisonSubmission:
                 if method == "aolab"
                 else input_digest(method),
                 "search_budget": {},
-                "search_used": {
-                    "requests": optimized.usage.requests,
-                    "model_calls": optimized.usage.model_calls,
-                }
-                if method == "aolab"
-                else {},
+                "search_used": {},
             }
         )
     return ComparisonSubmission.model_validate(
@@ -124,6 +127,205 @@ def _submission(fixture: ComparativeFixture) -> ComparisonSubmission:
                 ],
             },
         }
+    )
+
+
+def _accounting_submission(
+    path: Path, *, timeout: bool = False
+) -> tuple[ComparativeFixture, ComparisonSubmission]:
+    def fail(fields):
+        if (
+            not timeout
+            or "operation" not in fields["text"]["format"]["schema"]["properties"]
+        ):
+            return False
+        return len(json.loads(fields["input"])["development_evidence"]) > 1
+
+    fixture = ComparativeFixture(
+        path,
+        fail=fail,
+        proposals=lambda _: {
+            "operation": "revise-instructions",
+            "system_prompt": "fixture",
+            "max_output_tokens": 0,
+            "reasoning_effort": "unchanged",
+            "strategy": "",
+            "rationale": "Fictional shorter prompt",
+        },
+    )
+    fixture.winner = "aolab"
+    return fixture, _submission(
+        fixture,
+        phase_limits={
+            "generation_calls": 2,
+            "reflection_calls": 0,
+            "evaluation_calls": 9,
+        },
+        limits={
+            "max_iterations": 2,
+            "candidates_per_iteration": 1,
+            "max_candidates": 2,
+        },
+    )
+
+
+def _with_usage(
+    submission: ComparisonSubmission, method: str, **usage: Any
+) -> ComparisonSubmission:
+    payload = submission.model_dump(mode="json")
+    arm = next(arm for arm in payload["draft"]["finalists"] if arm["method"] == method)
+    arm["search_used"].update(usage)
+    return ComparisonSubmission.model_validate(payload)
+
+
+@pytest.mark.parametrize("direction", [-1, 1], ids=["understated", "overstated"])
+def test_native_search_rejects_conflicting_measurements(
+    tmp_path: Path, direction: int
+) -> None:
+    fixture, submission = _accounting_submission(tmp_path, timeout=True)
+    comparisons = fixture.host.comparisons
+    prepared = comparisons.preflight(submission)
+    used = next(
+        arm.provenance.search_used
+        for arm in prepared.finalists
+        if arm.origin == "managed-optimizer"
+    )
+    for field in (
+        "requests",
+        "model_calls",
+        "generation_calls",
+        "evaluation_calls",
+        "settled_usd",
+        "reserved_usd",
+        "uncertain_usd",
+        "unsettled_cost_requests",
+    ):
+        value = getattr(used, field)
+        assert value > 0
+        offset = value / 2 if isinstance(value, Decimal) else 1
+        with pytest.raises(
+            ProviderError, match="comparison-native-search-usage-mismatch"
+        ):
+            comparisons.preflight(
+                _with_usage(submission, "aolab", **{field: value + direction * offset})
+            )
+    complete_fixture, complete = _accounting_submission(tmp_path / "complete")
+    comparisons = complete_fixture.host.comparisons
+    used = next(
+        arm.provenance.search_used
+        for arm in comparisons.preflight(complete).finalists
+        if arm.origin == "managed-optimizer"
+    )
+    for field in ("input_tokens", "output_tokens"):
+        value = getattr(used, field)
+        assert value > 0
+        with pytest.raises(
+            ProviderError, match="comparison-native-search-usage-mismatch"
+        ):
+            comparisons.preflight(
+                _with_usage(complete, "aolab", **{field: value + direction})
+            )
+
+
+@pytest.mark.parametrize("timeout", [False, True], ids=["settled", "retained"])
+def test_native_search_uses_verified_resources_for_economics(
+    tmp_path: Path, timeout: bool
+) -> None:
+    fixture, submission = _accounting_submission(tmp_path, timeout=timeout)
+    host = fixture.host
+    submission = _with_usage(
+        submission, "manual", settled_usd="0.0007", uncertain_usd="0"
+    )
+    prepared = host.comparisons.preflight(submission)
+    native = next(
+        arm for arm in prepared.finalists if arm.origin == "managed-optimizer"
+    )
+    source = host.optimizations.report(OPTIMIZATION_PROJECT, native.provenance.run_id)
+    consumed = source.search_consumption
+    assert consumed is not None
+    used = native.provenance.search_used
+    assert (used.requests, used.model_calls) == (
+        source.usage.requests,
+        source.usage.model_calls,
+    )
+    assert (used.generation_calls, used.reflection_calls, used.evaluation_calls) == (
+        consumed.generation_calls,
+        consumed.reflection_calls,
+        consumed.evaluation_calls,
+    )
+    assert (used.input_tokens, used.output_tokens) == (
+        consumed.input_tokens,
+        consumed.output_tokens,
+    )
+    assert used.reserved_usd == consumed.reserved_usd
+    assert used.settled_usd == consumed.settled_cost_usd
+    assert used.uncertain_usd == consumed.retained_reservation_usd
+    assert used.unsettled_cost_requests == int(timeout)
+    assert used.wall_seconds is None
+    if timeout:
+        assert used.uncertain_usd > 0
+        assert used.input_tokens is used.output_tokens is None
+        with pytest.raises(
+            ProviderError, match="comparison-native-search-usage-mismatch"
+        ):
+            host.comparisons.preflight(_with_usage(submission, "aolab", input_tokens=0))
+    else:
+        assert used.uncertain_usd == 0
+        assert used.input_tokens > 0 and used.output_tokens > 0
+    exact = _with_usage(submission, "aolab", **used.model_dump())
+    assert host.comparisons.preflight(exact).finalists == prepared.finalists
+    host.comparisons.freeze(
+        FreezeComparison(
+            draft=submission.draft,
+            held_out=submission.held_out,
+            plan_sha256=prepared.plan_sha256,
+        )
+    )
+    identity = submission.draft.comparison_id
+    host.comparisons.enqueue(
+        OPTIMIZATION_PROJECT,
+        identity,
+        ComparisonApproval(
+            approval_id="accounting-held-out",
+            plan_sha256=prepared.plan_sha256,
+            max_requests=prepared.planned,
+            max_cost_usd=prepared.reservation_usd,
+            expires_at=submission.draft.deadline,
+        ),
+    )
+    job = host.worker.run_one()
+    assert job is not None and job.status == "completed", job
+    report = host.comparisons.report(OPTIMIZATION_PROJECT, identity)
+    assert report.format_version == 2 and report.complete
+    arms = {arm.method: arm for arm in report.arms}
+    assert arms["aolab"].cost_per_request_usd < arms["baseline"].cost_per_request_usd
+    assert arms["manual"].origin == "owner-attested"
+    assert arms["manual"].optimization_overhead_usd == Decimal("0.0007")
+    assert arms["aolab"].origin == "managed-optimizer"
+    pair = next(pair for pair in report.paired if pair.arm_id == "aolab")
+    if timeout:
+        assert (
+            arms["aolab"].optimization_overhead_usd is pair.break_even_requests is None
+        )
+    else:
+        assert arms["aolab"].optimization_overhead_usd == used.settled_usd
+        assert pair.break_even_requests == 142
+    assert (
+        host.optimizations.report(OPTIMIZATION_PROJECT, native.provenance.run_id).digest
+        == source.digest
+    )
+
+    # Format 1 reports already published must still verify under their original digest.
+    historical = report.model_dump(mode="json")
+    historical["format_version"] = 1
+    digest = input_digest(historical)
+    with host.providers.transaction(write=True) as db:
+        db.execute(
+            "UPDATE comparative_runs SET report_digest = ?, report = ?",
+            (digest, json.dumps(historical)),
+        )
+    assert (
+        fingerprint(host.comparisons.report(OPTIMIZATION_PROJECT, identity)) == digest
     )
 
 
@@ -237,6 +439,8 @@ def test_comparison_through_managed_interfaces(tmp_path: Path, winner: str) -> N
             if arm.method != winner
         )
         assert all(pair.pairs == 2 for pair in report.paired)
+        assert all(arm.optimization_overhead_usd is None for arm in report.arms)
+        assert all(pair.break_even_requests is None for pair in report.paired)
     reopened.comparisons.run(job.submission, lambda: False)
     assert len(fixture.calls) == before + 10
     with reopened.providers.transaction(write=True) as db:
