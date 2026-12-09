@@ -2,7 +2,7 @@
 
 import math
 from collections import Counter
-from fractions import Fraction
+from decimal import ROUND_CEILING
 from typing import TYPE_CHECKING, Literal
 
 from agent_optimizer_lab.contracts import CostUsd, Count, _money_sum
@@ -271,9 +271,9 @@ def _pair(
         2 * sum(math.comb(discordant, i) for i in range(min(b, c) + 1)) / 2**discordant,
     )
     overhead = arm.optimization_overhead_usd
-    base_cost, candidate_cost = base_arm.cost_usd, arm.cost_usd
+    base_cost, candidate_cost = base_arm.cost_per_request_usd, arm.cost_per_request_usd
     savings = (
-        Fraction(base_cost) - Fraction(candidate_cost)
+        base_cost - candidate_cost
         if base_cost is not None and candidate_cost is not None
         else None
     )
@@ -287,7 +287,9 @@ def _pair(
         difference=(b - c) / n if n else None,
         interval_95=_paired_interval(a, b, c, d) if n and infer else None,
         mcnemar_exact_p=p if n and infer else None,
-        break_even_requests=math.ceil(Fraction(overhead) * arm.planned / savings)
+        break_even_requests=int(
+            (overhead / savings).to_integral_value(rounding=ROUND_CEILING)
+        )
         if overhead is not None and savings is not None and savings > 0
         else None,
     )

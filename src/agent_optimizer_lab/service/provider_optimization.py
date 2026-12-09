@@ -2354,7 +2354,9 @@ class ProviderOptimizations:
             row = self._row(db, draft.scope.project_id, draft.optimization_id)
             if row["report"] is not None:
                 return self._read_report(row)
-            report = self._report(plan, approval, records, REPORT_FORMAT)
+            # Only phase-accounted runs expose the format 4 measurements.
+            format_version = REPORT_FORMAT if draft.phase_limits is not None else 3
+            report = self._report(plan, approval, records, format_version)
             db.execute(
                 """UPDATE provider_optimizations SET report_sha256 = ?, report = ?
                 WHERE project_id = ? AND optimization_id = ?""",

@@ -158,6 +158,7 @@ def test_iterative_generation_selects_measured_improvement(tmp_path: Path) -> No
     value = draft()
     approval, report = run(fixture.host, value)
 
+    assert report.format_version == 3
     assert report.stopping_reason == "iteration-limit"
     assert report.iterations_completed == 2
     assert report.baseline.quality == 0
