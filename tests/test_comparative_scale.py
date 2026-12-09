@@ -1,4 +1,4 @@
-"""Synthetic Stage A pilot and opt-in acceptance of the Stage B holdout schedule."""
+"""Opt-in synthetic acceptance for the Stage A and Stage B schedules."""
 
 import json
 import os
@@ -34,19 +34,10 @@ from agent_optimizer_lab.service.provider_studies import (
 from test_provider_optimization import draft, run
 
 
-@pytest.mark.parametrize(
-    "stage_a",
-    [
-        pytest.param(True, id="stage-a"),
-        pytest.param(
-            False,
-            id="stage-b",
-            marks=pytest.mark.skipif(
-                os.environ.get("AOLAB_SCALE_TEST") != "1", reason="opt-in 4,620 calls"
-            ),
-        ),
-    ],
+@pytest.mark.skipif(
+    os.environ.get("AOLAB_SCALE_TEST") != "1", reason="opt-in comparative schedules"
 )
+@pytest.mark.parametrize("stage_a", [True, False], ids=["stage-a", "stage-b"])
 def test_frozen_comparative_schedule(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,

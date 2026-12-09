@@ -33,7 +33,7 @@ jobs:
           python -m pip install --disable-pip-version-check --no-input --no-build-isolation --no-deps -e .
           python -m pip check
       - run: python -m pytest
-      - name: Verify the full synthetic comparative schedule
+      - name: Verify the synthetic Stage A and Stage B schedules
         if: runner.os == 'Linux' && matrix.python == '3.12'
         env:
           AOLAB_SCALE_TEST: '1'
